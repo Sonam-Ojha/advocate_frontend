@@ -1,0 +1,436 @@
+{
+  "adminSystem": {
+    "nav": {
+      "health": "Health",
+      "backups": "Backups",
+      "errors": "Errors",
+      "storage": "Storage",
+      "rateLimits": "Rate limits",
+      "thresholds": "Security thresholds"
+    },
+    "common": {
+      "readOnly": "You can view this page but not change anything.",
+      "never": "Never",
+      "notMeasured": "Not measured",
+      "unknown": "Unknown",
+      "minutes": "{{count}} min",
+      "all": "All",
+      "status": "Status",
+      "saved": "Saved."
+    },
+    "statuses": {
+      "ok": "OK",
+      "warning": "Warning",
+      "critical": "Critical",
+      "not_configured": "Not configured"
+    },
+    "health": {
+      "title": "System health",
+      "description": "Checks of the database, cache, queue, scheduler, disk, real-time server, mail, backups and errors. The server runs them every 5 minutes and tells admins with system access when a check changes state.",
+      "runNow": "Run checks now",
+      "ran": "Checks finished.",
+      "overall": "Overall status",
+      "lastRun": "Last run {{date}} ({{trigger}}, {{ms}} ms)",
+      "noRun": "No checks have run yet. Run them now, or wait for the scheduler (every 5 minutes).",
+      "heartbeat": "Scheduler heartbeat: {{date}}",
+      "noHeartbeat": "The scheduler has not reported a heartbeat yet.",
+      "checksTitle": "Checks",
+      "changed": "Changed from {{from}} to {{to}} in this run",
+      "historyTitle": "Runs in the last 24 hours",
+      "historyEmpty": "No runs in the last 24 hours.",
+      "historyCaption": "Health check runs",
+      "columns": {
+        "when": "When",
+        "status": "Status",
+        "trigger": "Started by"
+      },
+      "triggers": {
+        "schedule": "Schedule",
+        "manual": "Console",
+        "command": "Command line"
+      },
+      "checks": {
+        "database": "Database",
+        "cache": "Cache",
+        "redis": "Redis",
+        "queue": "Queue",
+        "scheduler": "Scheduler",
+        "disk": "Disk space",
+        "realtime": "Real-time server",
+        "mail": "Email delivery",
+        "backups": "Backups",
+        "errors": "Errors"
+      },
+      "codes": {
+        "connected": "Connected and answering.",
+        "unreachable": "Cannot be reached. Pages that need it will fail until it is back.",
+        "round_trip": "A value was written and read back.",
+        "round_trip_failed": "A value written to the cache could not be read back.",
+        "not_used": "Not used in this setup.",
+        "sync_queue": "Jobs run immediately (no queue worker is configured).",
+        "running": "The queue is working. Failed jobs in the last 24 hours: {{value}}.",
+        "jobs_waiting": "Jobs are waiting longer than 15 minutes. Check that the queue worker is running.",
+        "failed_jobs": "{{value}} jobs failed in the last 24 hours. Check the failed jobs on the server.",
+        "heartbeat_recent": "The scheduler ran in the last few minutes.",
+        "heartbeat_late": "The scheduler has not run for {{value}} minutes. Reminders and checks may be late.",
+        "heartbeat_missing": "The scheduler has never reported. Start it on the server.",
+        "free_space": "{{value}}% of the storage disk is free.",
+        "low_space": "Only {{value}}% of the storage disk is free. Free some space or add more.",
+        "unmeasurable": "The free space of the storage disk could not be measured.",
+        "listening": "The real-time server is listening.",
+        "delivering": "Emails are sent through a delivering mailer.",
+        "development_only": "Emails are only written to the log (development setup).",
+        "not_delivering": "Emails are not delivered. Set up a delivering mailer before going live.",
+        "disabled": "Daily backups are switched off.",
+        "backup_recent": "The last successful backup is {{value}} hours old.",
+        "backup_old": "The last successful backup is {{value}} hours old. Check the Backups page.",
+        "no_backup_yet": "No successful backup yet. Back up now from the Backups page.",
+        "no_new_errors": "No new errors in the last hour.",
+        "new_errors": "A new error appeared in the last hour. Check the Errors page.",
+        "many_errors": "Many errors in the last hour ({{value}}). Check the Errors page."
+      }
+    },
+    "backups": {
+      "title": "Backups",
+      "description": "Database backups (and optionally files) kept on the server's private backup disk. Backups cannot be downloaded or restored from the console: a backup holds every practice's data.",
+      "restoreNotice": "Restoring a backup is a server procedure done by someone with access to the server (see docs/BACKUPS.md): turn maintenance on, verify the backup, keep the current database, copy the backup in, run the migrations, then check System health.",
+      "backUpNow": "Back up now",
+      "backUpTitle": "Back up now",
+      "backUpHelp": "The backup runs on the server in the background. You will be asked for your password again.",
+      "backUpConfirm": "Start backup",
+      "inProgress": "A backup is running. This page refreshes until it is done.",
+      "lastSuccess": "Last successful backup",
+      "lastSuccessValue": "{{date}} · {{size}}",
+      "noSuccess": "No successful backup yet.",
+      "schedule": "Schedule",
+      "scheduleOn": "Daily at {{hour}}:00 (platform time), kept {{days}} days",
+      "scheduleOff": "Daily backups are off",
+      "files": "Files",
+      "filesOn": "Database and files",
+      "filesOff": "Database only",
+      "driver": "Database driver: {{driver}}",
+      "caption": "Backups",
+      "empty": "No backups yet.",
+      "verify": "Verify",
+      "verified": "Verified {{date}}",
+      "filters": {
+        "status": "Status",
+        "type": "Type"
+      },
+      "columns": {
+        "when": "Started",
+        "status": "Status",
+        "type": "Type",
+        "size": "Size",
+        "checksum": "Checksum (SHA-256)",
+        "by": "Started by",
+        "verify": "Verification"
+      },
+      "statuses": {
+        "queued": "Queued",
+        "running": "Running",
+        "succeeded": "Succeeded",
+        "failed": "Failed"
+      },
+      "types": {
+        "database": "Database",
+        "files": "Files"
+      },
+      "pruned": "Removed by retention {{date}}",
+      "scheduled": "Schedule",
+      "verifyResults": {
+        "ok": "File present, checksum and integrity OK",
+        "missing": "File is missing",
+        "checksum_mismatch": "Checksum does not match",
+        "integrity_failed": "Integrity check failed"
+      },
+      "errorCodes": {
+        "backup_failed": "The backup failed.",
+        "driver_unsupported": "This database driver cannot be backed up.",
+        "files_archive_failed": "The files archive could not be made.",
+        "integrity_failed": "The copy failed its integrity check.",
+        "interrupted": "The backup stopped before it finished.",
+        "mysqldump_failed": "mysqldump reported an error.",
+        "mysqldump_unavailable": "mysqldump is not available on the server.",
+        "no_local_file_disks": "There are no local file disks to archive.",
+        "sqlite_copy_failed": "The SQLite copy could not be made.",
+        "storage_failed": "The backup file could not be stored.",
+        "zip_unavailable": "The zip extension is not available on the server."
+      },
+      "settingsTitle": "Backup schedule",
+      "settingsHelp": "When the daily backup runs and how long backup files are kept. Switching backups off asks for your password again."
+    },
+    "errors": {
+      "title": "Errors",
+      "description": "Errors from the server, the website and the apps, grouped by where they happen. Messages are cleaned before they are stored (no emails, phone numbers, tokens or ids).",
+      "summary": {
+        "open": "Open groups",
+        "new24h": "New in 24 hours",
+        "occurrences24h": "Occurrences in 24 hours"
+      },
+      "search": "Search messages",
+      "caption": "Error groups",
+      "empty": "No errors match these filters.",
+      "filters": {
+        "status": "Status",
+        "source": "Source",
+        "since": "Seen in",
+        "sort": "Sort by"
+      },
+      "since": {
+        "any": "Any time",
+        "1": "Last hour",
+        "24": "Last 24 hours",
+        "168": "Last 7 days",
+        "720": "Last 30 days"
+      },
+      "sorts": {
+        "last_seen": "Last seen",
+        "count": "Most occurrences",
+        "first_seen": "First seen"
+      },
+      "columns": {
+        "message": "Message",
+        "source": "Source",
+        "count": "Count",
+        "lastSeen": "Last seen",
+        "status": "Status"
+      },
+      "sources": {
+        "server": "Server",
+        "web": "Website",
+        "app": "App"
+      },
+      "statuses": {
+        "open": "Open",
+        "resolved": "Resolved",
+        "ignored": "Ignored"
+      },
+      "regressed": "Came back {{date}}",
+      "detail": {
+        "back": "Errors",
+        "facts": "Details",
+        "exception": "Type",
+        "location": "Where",
+        "route": "Route",
+        "httpStatus": "HTTP status",
+        "release": "Release",
+        "firstSeen": "First seen",
+        "lastSeen": "Last seen",
+        "count": "Occurrences",
+        "count24h": "In the last 24 hours",
+        "statusChanged": "Status changed {{date}} by {{name}}",
+        "statusChangedNoName": "Status changed {{date}}",
+        "note": "Note: {{note}}",
+        "occurrences": "Latest occurrences",
+        "occurrencesCaption": "Latest occurrences",
+        "occurrencesEmpty": "No occurrences kept (they are removed after 30 days).",
+        "when": "When",
+        "role": "Role",
+        "platform": "Platform",
+        "version": "App version"
+      },
+      "actions": {
+        "resolve": "Mark resolved",
+        "ignore": "Ignore",
+        "reopen": "Reopen",
+        "noteLabel": "Note (optional)",
+        "noteHint": "Kept with the status change.",
+        "resolveHelp": "If the error happens again, the group opens again and admins are told.",
+        "ignoreHelp": "Ignored errors keep counting silently, without notices.",
+        "reopenHelp": "The group is open again."
+      }
+    },
+    "storage": {
+      "title": "Storage",
+      "description": "Space on the storage volume, totals by area from the recorded file sizes, the largest practices and the log folder. A scan compares files with their records and reports differences; it never deletes anything.",
+      "volume": "Storage volume",
+      "volumeValue": "{{free}} free of {{total}}",
+      "volumeUnknown": "The volume size could not be measured.",
+      "freePercent": "{{value}}% free",
+      "recorded": "Recorded files",
+      "logs": "Log files",
+      "areasTitle": "By area",
+      "areasCaption": "Storage by area",
+      "areaColumns": {
+        "area": "Area",
+        "files": "Files",
+        "size": "Size"
+      },
+      "areas": {
+        "documents": "Documents",
+        "chat_files": "Chat files",
+        "community_files": "Community files",
+        "referral_files": "Referral files",
+        "finance_files": "Finance files",
+        "verification_files": "Verification files",
+        "support_attachments": "Support attachments",
+        "report_files": "Report files",
+        "backups": "Backups"
+      },
+      "chartTitle": "Recorded size by area",
+      "largestTitle": "Largest practices by document storage",
+      "largestCaption": "Largest practices",
+      "largestEmpty": "No documents stored yet.",
+      "largestColumns": {
+        "name": "Practice",
+        "documents": "Documents",
+        "versions": "Versions",
+        "size": "Size"
+      },
+      "scanTitle": "Storage scan",
+      "scanHelp": "Compares the files on the private disks with their records. Orphans are files without a record; missing files are records without a file. Nothing is deleted.",
+      "scanNow": "Scan now",
+      "scanned": "Scan finished.",
+      "noScan": "No scan yet. The server also scans every Sunday.",
+      "lastScan": "Last scan {{date}}",
+      "scanTotals": "{{orphans}} orphan files ({{size}}), {{missing}} missing files",
+      "scanCaption": "Scan results by disk",
+      "scanColumns": {
+        "disk": "Disk",
+        "files": "Files",
+        "orphans": "Orphans",
+        "orphanSize": "Orphan size",
+        "missing": "Missing"
+      },
+      "scanError": "Could not be read ({{code}})",
+      "uploadsTitle": "Upload limits",
+      "uploadsHelp": "The largest file people may upload, in MB. The website and the apps show these limits beside file pickers; a plan's own upload limit still applies to documents (the lower one wins)."
+    },
+    "settings": {
+      "unitMb": "MB",
+      "bounds": "Between {{min}} and {{max}}. Default {{default}}.",
+      "defaultIs": "Default: {{value}}",
+      "outOfBounds": "Enter a whole number between {{min}} and {{max}}.",
+      "reset": "Reset to default",
+      "customized": "Changed in the console",
+      "critical": "Needs your password",
+      "criticalHelp": "Changing this asks for your password again.",
+      "lastChange": "Last change {{date}} by {{name}}",
+      "lastChangeNoName": "Last change {{date}}",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "on": "On",
+      "off": "Off",
+      "fields": {
+        "uploads": {
+          "documents": "Documents",
+          "chat": "Chat files",
+          "photo": "Profile photos",
+          "verification": "Verification files",
+          "support": "Support attachments"
+        },
+        "security": {
+          "new_device_days": "New device after (days)",
+          "failed_account_threshold": "Failed sign-ins for one account",
+          "failed_window_minutes": "Counting window (minutes)",
+          "failed_network_threshold": "Failed sign-ins from one network",
+          "two_factor_failure_threshold": "Wrong two-factor codes in a row"
+        },
+        "backups": {
+          "enabled": "Daily backups",
+          "hour": "Hour of the daily backup (platform time)",
+          "retention_days": "Keep backup files (days)",
+          "include_files": "Include uploaded files"
+        }
+      },
+      "hints": {
+        "security": {
+          "new_device_days": "A sign-in from a device and network not seen for this many days is a new device.",
+          "failed_account_threshold": "This many failed sign-ins for one account within the window raise an alert.",
+          "failed_window_minutes": "The window in which failed sign-ins are counted.",
+          "failed_network_threshold": "This many failed sign-ins from one network across accounts raise an alert for admins.",
+          "two_factor_failure_threshold": "This many wrong console two-factor codes in a row raise a high alert."
+        },
+        "backups": {
+          "enabled": "Switching daily backups off asks for your password again.",
+          "hour": "0 to 23.",
+          "retention_days": "Older backup files are removed after each backup; their records are kept.",
+          "include_files": "Adds a zip of the private file disks. Needs much more space."
+        }
+      }
+    },
+    "rateLimits": {
+      "title": "Rate limits",
+      "description": "How many requests a person or network may make before the server answers \"too many requests\". The defaults are the numbers used before; nothing changes until you edit a limit. Sign-in, code, registration, password, admin and two-factor limits ask for your password again.",
+      "caption": "Rate limits",
+      "search": "Search limits",
+      "criticalOnly": "Only limits that need your password",
+      "columns": {
+        "limit": "Limit",
+        "value": "Current",
+        "default": "Default",
+        "refusals": "Refused in 24 h",
+        "actions": "Actions"
+      },
+      "perMinute": "{{value}} a minute",
+      "perHour": "{{value}} an hour",
+      "edit": "Edit",
+      "editTitle": "Change {{name}}",
+      "valueLabel": "Requests per {{unit}}",
+      "units": {
+        "minute": "minute",
+        "hour": "hour"
+      },
+      "limiter": "Limiter: {{name}}",
+      "empty": "No limits match.",
+      "limiters": {
+        "api": "API requests (each person)",
+        "auth-login": "Sign-in with password",
+        "auth-admin": "Console sign-in",
+        "auth-otp": "One-time codes",
+        "auth-register": "Registration",
+        "auth-password": "Password reset",
+        "admin-api": "Console requests",
+        "admin-reauth": "Console password confirmation",
+        "admin-2fa": "Console two-factor codes",
+        "account-sessions": "Account devices and sessions",
+        "client-errors": "Crash reports from the website and apps",
+        "billing-checkout": "Checkout",
+        "billing-export": "Billing export",
+        "billing-webhooks": "Payment webhooks",
+        "documents-upload": "Document uploads",
+        "invitations": "Client invitations",
+        "push-tokens": "Push registrations",
+        "invitations-send": "Sending invitations",
+        "chamber-invitations": "Chamber invitations",
+        "ai-chat": "Legal AI messages",
+        "ai-test": "AI provider tests",
+        "court-report": "Court board reports",
+        "court-directory": "Court directory additions",
+        "court-refresh": "Court record refresh",
+        "court-test": "Court provider tests",
+        "network-search": "Advocate directory search",
+        "network-write": "Network changes",
+        "finance-export": "Finance export",
+        "finance-remind": "Fee reminders",
+        "chat-send": "Chat messages",
+        "chat-typing": "Chat typing signals",
+        "chat-write": "Chat changes",
+        "community-write": "Community posts and comments",
+        "reports": "Content reports",
+        "email-verification": "Email verification codes sent",
+        "email-verify": "Email verification attempts",
+        "search": "Search"
+      },
+      "perNetwork": "per network",
+      "perAccount": "per account"
+    },
+    "thresholds": {
+      "title": "Security thresholds",
+      "description": "When sign-in activity raises a security alert. Alerts are listed in the Security section of the console.",
+      "formTitle": "Suspicious sign-in alerts",
+      "formHelp": "Numbers used by the security alert rules."
+    }
+  },
+  "consoleAudience": {
+    "label": "Audience",
+    "all": "Advocates and clients",
+    "advocates": "Advocates only",
+    "clients": "Clients only",
+    "selected": "Selected people",
+    "none": "Nobody yet: choose advocates, clients or both.",
+    "rolesHelp": "Tick advocates, clients or both. Clients see it in the mobile app only.",
+    "appOnly": "Clients receive it in the mobile app only; advocates on the website and in the app."
+  }
+}

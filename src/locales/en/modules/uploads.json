@@ -1,0 +1,6 @@
+{
+  "uploadLimits": {
+    "upTo": "Up to {{mb}} MB per file",
+    "tooLarge": "{{name}} is larger than {{mb}} MB. Choose a smaller file."
+  }
+}

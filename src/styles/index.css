@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens (Phase 02).
+ *
+ * Values mirror src/design/tokens.json (the shared source of truth, also used
+ * by the mobile app); `src/__tests__/design-tokens.test.ts` fails if they
+ * drift. Components must use the semantic utilities generated from these
+ * tokens (`bg-surface`, `text-muted`, `bg-primary`, `rounded-card`,
+ * `shadow-card`, ...), never raw colour values.
+ */
+@theme {
+  --color-background: #f7f5ff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #faf9ff;
+  --color-foreground: #17152e;
+  --color-muted: #6b7280;
+  --color-muted-strong: #4b5563;
+  --color-border: #e7e3f5;
+  --color-border-strong: #cfc8ea;
+  --color-primary: #6542f5;
+  --color-primary-hover: #5232d9;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #ede9fe;
+  --color-secondary: #9278fa;
+  --color-lavender: #ede9fe;
+  --color-sidebar: #1b1640;
+  --color-sidebar-foreground: #d6d1f0;
+  --color-sidebar-muted: #9c95c4;
+  --color-sidebar-hover: #282160;
+  --color-sidebar-border: #332b6e;
+  --color-sidebar-active: #6542f5;
+  --color-sidebar-active-foreground: #ffffff;
+  --color-success: #16a34a;
+  --color-success-strong: #15803d;
+  --color-success-soft: #ecfdf3;
+  --color-warning: #f59e0b;
+  --color-warning-strong: #b45309;
+  --color-warning-soft: #fff7e6;
+  --color-danger: #dc2626;
+  --color-danger-strong: #b91c1c;
+  --color-danger-soft: #fdecec;
+  --color-accent: #9278fa;
+  --color-accent-strong: #5a3fcf;
+  --color-accent-soft: #f3f0ff;
+  --color-overlay: #17152e80;
+
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 3px 0 rgb(42 31 102 / 0.06), 0 1px 2px -1px rgb(42 31 102 / 0.04);
+  --shadow-raised: 0 4px 12px 0 rgb(42 31 102 / 0.08), 0 2px 4px -2px rgb(42 31 102 / 0.04);
+
+  /* English: Inter. Hindi: Noto Sans Devanagari (see :lang(hi) below). Both are
+     bundled locally via @fontsource (no external font CDN). */
+  --font-sans: 'Inter Variable', 'Noto Sans Devanagari Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hindi: 'Noto Sans Devanagari Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Phase 15 motion (tokens.json `motion`: fast 120, normal 200, slow 320 ms). Switched off for
+     prefers-reduced-motion below. */
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-slide-in-right: slide-in-right 200ms ease-out;
+  --animate-slide-in-left: slide-in-left 200ms ease-out;
+  --animate-slide-in-up: slide-in-up 200ms ease-out;
+  --animate-pop-in: pop-in 120ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes slide-in-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.98);
+    }
+  }
+}
+
+/* Dark theme (Phase 15): the same semantic tokens with the `colorDark` values from tokens.json.
+   Set by src/lib/theme.ts (light / dark / follow the system). */
+@layer base {
+  html[data-theme='dark'] {
+    --color-background: #0f0d1f;
+    --color-surface: #18152e;
+    --color-surface-muted: #201c3a;
+    --color-foreground: #eeebfa;
+    --color-muted: #a8a3c2;
+    --color-muted-strong: #c9c4de;
+    --color-border: #2c2748;
+    --color-border-strong: #3d3763;
+    --color-primary: #a08bff;
+    --color-primary-hover: #b3a2ff;
+    --color-primary-foreground: #120f26;
+    --color-primary-soft: #2a2352;
+    --color-secondary: #9278fa;
+    --color-lavender: #2a2352;
+    --color-sidebar: #0b0918;
+    --color-sidebar-foreground: #d6d1f0;
+    --color-sidebar-muted: #8f88b8;
+    --color-sidebar-hover: #1e1a3a;
+    --color-sidebar-border: #221d40;
+    --color-sidebar-active: #a08bff;
+    --color-sidebar-active-foreground: #120f26;
+    --color-success: #22c55e;
+    --color-success-strong: #4ade80;
+    --color-success-soft: #10291b;
+    --color-warning: #f59e0b;
+    --color-warning-strong: #fbbf24;
+    --color-warning-soft: #2e2208;
+    --color-danger: #ef4444;
+    --color-danger-strong: #f87171;
+    --color-danger-soft: #34141a;
+    --color-accent: #9278fa;
+    --color-accent-strong: #b9a8ff;
+    --color-accent-soft: #221c45;
+    --color-overlay: #00000099;
+    color-scheme: dark;
+  }
+}
+
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Phase 14: reader-chosen text size (Settings → Display). Every size is in rem, so the whole UI scales. */
+  html[data-font-size='small'] {
+    font-size: 87.5%;
+  }
+  html[data-font-size='large'] {
+    font-size: 112.5%;
+  }
+  html[data-font-size='xlarge'] {
+    font-size: 125%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Phase 14: soft purple blurred backdrop behind solid white cards (no glass effects). */
+    background-image:
+      radial-gradient(42rem 32rem at 0% 0%, color-mix(in srgb, var(--color-secondary) 16%, transparent), transparent 70%),
+      radial-gradient(38rem 30rem at 100% 0%, color-mix(in srgb, var(--color-lavender) 85%, transparent), transparent 70%),
+      radial-gradient(40rem 30rem at 60% 100%, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 70%);
+    background-attachment: fixed;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Phase 15: the dark theme keeps the idea of the backdrop at a lower strength (no glow behind cards). */
+  html[data-theme='dark'] body {
+    background-image:
+      radial-gradient(42rem 32rem at 0% 0%, color-mix(in srgb, var(--color-secondary) 10%, transparent), transparent 70%),
+      radial-gradient(38rem 30rem at 100% 0%, color-mix(in srgb, var(--color-primary-soft) 60%, transparent), transparent 70%),
+      radial-gradient(40rem 30rem at 60% 100%, color-mix(in srgb, var(--color-primary) 6%, transparent), transparent 70%);
+  }
+
+  html:lang(hi) body {
+    font-family: var(--font-hindi);
+  }
+
+  /* Highlighted search matches (Phase 15): text nodes wrapped in <mark>. */
+  mark {
+    background-color: var(--color-primary-soft);
+    color: inherit;
+    border-radius: 2px;
+  }
+
+  /* Phase 15: respect the reader's reduced-motion setting everywhere (transitions, animations, smooth scroll). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

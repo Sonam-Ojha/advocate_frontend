@@ -1,0 +1,19 @@
+{
+  "featureAccess": {
+    "title": "{{feature}} is not available",
+    "features": {
+      "ai_assistant": "Legal AI",
+      "billing": "Billing",
+      "network": "Advocate network",
+      "court_tracker": "Court tracker",
+      "messaging": "Messages",
+      "community": "Community"
+    },
+    "reasons": {
+      "disabled": "This feature is turned off on this platform at the moment.",
+      "restricted": "This feature is not available for your account. Contact support if you think this is a mistake.",
+      "verification_required": "This feature is available after your enrolment is verified."
+    },
+    "verify": "Go to verification"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "accountSecurity": {
+    "kinds": {
+      "app": "Mobile app",
+      "web": "Website"
+    },
+    "unknownDevice": "Unknown device",
+    "network": "Network {{network}}",
+    "endSession": "End",
+    "endSessionLabel": "End the website session on {{name}}",
+    "signOutHereLabel": "Sign out of this browser ({{name}})",
+    "sessionEnded": {
+      "title": "You have been signed out",
+      "body": "This browser session was ended from another device or after a security change. Sign in again to continue."
+    }
+  }
+}

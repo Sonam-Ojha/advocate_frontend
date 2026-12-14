@@ -1,0 +1,23 @@
+{
+  "title": "Design system",
+  "subtitle": "Reference for tokens and reusable components (development only).",
+  "colours": "Colours",
+  "typography": "Typography",
+  "buttons": "Buttons",
+  "badges": "Badges and icon tiles",
+  "forms": "Form controls",
+  "feedback": "Feedback",
+  "cards": "Cards",
+  "shellPreview": "Open the portal shell preview",
+  "sampleLabel": "Sample label",
+  "sampleHint": "Helper text explains the field.",
+  "sampleError": "Error messages appear here.",
+  "sampleBody": "Body text uses Inter for English and Noto Sans Devanagari for Hindi.",
+  "shellTitle": "Portal shell preview",
+  "shellBody": "Sidebar on tablet and desktop, bottom navigation on phones. Resize the window to compare.",
+  "overlays": "Toasts and overlays (Phase 15)",
+  "overlaysHint": "Toast, Drawer, BottomSheet and ConfirmDialog trap focus, close on Escape and return focus.",
+  "inputs": "Search, upload, progress and breadcrumbs",
+  "tables": "Table",
+  "charts": "Charts (accessible SVG with a data table)"
+}

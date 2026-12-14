@@ -1,0 +1,75 @@
+{
+  "featureBoard": {
+    "title": "Feature board",
+    "description": "Vote for the features you want next and see what is coming soon.",
+    "comingSoon": "Coming soon",
+    "comingSoonHelp": "Features being prepared now.",
+    "all": "All requests",
+    "sortLabel": "Order",
+    "sort": {
+      "top": "Most votes",
+      "new": "Newest"
+    },
+    "statusLabel": "Status",
+    "anyStatus": "Any status",
+    "statuses": {
+      "open": "Open",
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "released": "Released"
+    },
+    "expected": "Expected {{date}}",
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes",
+    "vote": "Vote",
+    "voted": "Voted",
+    "voteFor": "Vote for {{title}}",
+    "removeVote": "Remove your vote for {{title}}",
+    "closed": "Voting closed",
+    "empty": "Nothing here yet",
+    "emptyHelp": "When the team adds feature requests, you can vote on them here.",
+    "suggest": "Suggest a feature",
+    "listLabel": "Feature requests"
+  },
+  "platformNotice": {
+    "maintenanceTitle": "We are carrying out maintenance",
+    "maintenanceDefault": "The service is temporarily unavailable while we carry out maintenance. Please try again shortly.",
+    "maintenanceEnds": "Expected to end {{date}}.",
+    "maintenanceSafe": "Your data is safe. Hearing reminders continue as usual.",
+    "checkAgain": "Check again",
+    "registrationClosed": "New accounts cannot be created right now. Please try again later.",
+    "advocateRegistrationClosed": "New advocate accounts cannot be created right now.",
+    "clientRegistrationClosed": "New client accounts cannot be created right now. Please ask your advocate for an invitation.",
+    "invitationRegister": "You are joining with an invitation from your advocate. Use the mobile number or email address the invitation was sent to.",
+    "comingSoon": "Coming soon: {{label}}"
+  },
+  "clientApp": {
+    "title": "Clients use the mobile app",
+    "body": "{{appName}} has no client portal on the website. Follow your cases, hearings, documents, fees and messages in the mobile app.",
+    "storesLabel": "Get the app",
+    "store": {
+      "android": "Get it on Google Play",
+      "ios": "Download on the App Store"
+    },
+    "storesPending": "Store links will appear here once the app is published. Ask your advocate how to get the app in the meantime.",
+    "steps": {
+      "install": "Install the mobile app on your phone.",
+      "signIn": "Sign in with the same mobile number or email address.",
+      "invitation": "Got an invitation link from your advocate? In the app, open More → \"Accept an invitation\", or paste the link when you register.",
+      "password": "Forgot your password? In the app, tap \"Forgot password?\" on the sign-in screen: we email you a code to enter there."
+    },
+    "signOut": "Sign out of the website",
+    "signInRefused": "Client accounts sign in only in the mobile app. Use the app to sign in, register or reset your password.",
+    "registerTitle": "Clients register in the mobile app",
+    "registerBody": "Client accounts are created in the mobile app. Advocates can register on the website.",
+    "invitationHint": "Keep your advocate's invitation link: when you register in the app as a client, paste it in the \"Invitation link\" field.",
+    "registerHint": "Are you a client? Clients use the mobile app.",
+    "learnMore": "How to get the app",
+    "invitationTitle": "Accept in the mobile app",
+    "invitationBody": "Invitations are accepted in the mobile app; the website has no client portal.",
+    "invitationSteps": {
+      "existing": "Already have an account? Sign in, open More → \"Accept an invitation\" and paste this link.",
+      "new": "New here? Register as a client in the app and paste this link in the \"Invitation link\" field. Use the mobile number or email address the invitation was sent to."
+    }
+  }
+}

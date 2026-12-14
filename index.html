@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="%VITE_APP_NAME%" />
+    <meta name="color-scheme" content="light dark" />
+    <title>%VITE_APP_NAME%</title>
+    <script>
+      // Phase 15: apply the stored theme and text size before the first paint (no flash). Same keys as src/lib/theme.ts / fontSize.ts.
+      ;(function () {
+        try {
+          var root = document.documentElement
+          var theme = localStorage.getItem('lw.theme')
+          var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          root.setAttribute('data-theme', dark ? 'dark' : 'light')
+          root.style.colorScheme = dark ? 'dark' : 'light'
+          var size = localStorage.getItem('lw.fontSize')
+          if (size === 'small' || size === 'large' || size === 'xlarge') root.setAttribute('data-font-size', size)
+          var lang = localStorage.getItem('lw.locale')
+          if (lang === 'en' || lang === 'hi') root.lang = lang
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
