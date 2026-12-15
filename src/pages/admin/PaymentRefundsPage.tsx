@@ -31,7 +31,17 @@ export function PaymentRefundsPage() {
         label={label}
         value={tab}
         items={TABS.map((value) => ({ value, label: t(`adminPayments.refunds.${value}`) }))}
-        onChange={(value) => setParams(value === 'refunds' ? {} : { tab: value }, { replace: true })}
+        onChange={(value) =>
+          setParams(
+            (current) => {
+              const next = new URLSearchParams(current)
+              if (value === 'refunds') next.delete('tab')
+              else next.set('tab', value)
+              return next
+            },
+            { replace: true },
+          )
+        }
       />
       <TabPanel label={label} value={tab}>
         {tab === 'refunds' ? <RefundList /> : <DisputeList />}

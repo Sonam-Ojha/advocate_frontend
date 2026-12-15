@@ -17,10 +17,6 @@ export function notificationHref(link: NotificationLink | null | undefined, port
     if (link.type === 'admin_support_ticket' && id('ticket')) return paths.admin.supportTicket(id('ticket')!)
     // Phase 17 (D18): a scheduled business report is ready (download from the run history).
     if (link.type === 'report_run') return paths.admin.reports
-    // Phase 19 (W2): system notices (health check changed, error group to review, backup failed).
-    if (link.type === 'system_health') return paths.admin.systemHealth
-    if (link.type === 'system_error') return id('error') ? paths.admin.systemError(id('error')!) : paths.admin.systemErrors
-    if (link.type === 'system_backup') return paths.admin.systemBackups
     // Phase 19 (W1): a new high security alert opens it; the admin's own new console sign-in or wrong codes open two-factor.
     if (link.type === 'security_alert') return id('alert') ? paths.admin.securityAlert(id('alert')!) : paths.admin.securityAlerts
     if (link.type === 'account_security') return paths.admin.securityTwoFactor
