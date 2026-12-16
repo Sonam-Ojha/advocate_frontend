@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import type { AdvocateDashboardData, DashboardModule, QuickAction, Widget } from '@/features/dashboard/types'
-import { fallbackWidgets, layoutPayload, move, moveTo, quickActionDraft, selectedKeys } from '@/features/dashboard/layout'
+import { fallbackWidgets } from '@/features/dashboard/layout'
 import type { Preferences, WidgetPreference } from '@/features/preferences/types'
 import { bodyOf, calls, mockApi, ok } from '@/test/api'
 import { makeUser, renderRoute } from '@/test/utils'
@@ -48,7 +48,6 @@ function preferences(overrides: Partial<Preferences> = {}): Preferences {
         widget('notifications'),
         widget('pending_fees', { available: false, module: 'billing', reason: 'subscription' }),
       ],
-      is_default: true,
     },
     quick_actions: {
       selected: ['new_case', 'add_case_note'],
@@ -57,7 +56,6 @@ function preferences(overrides: Partial<Preferences> = {}): Preferences {
         { key: 'add_case_note', available: true, module: null, reason: null },
         { key: 'record_income', available: false, module: 'billing', reason: 'permission' },
       ],
-      is_default: true,
     },
     onboarding: {
       role: 'advocate',
@@ -81,8 +79,6 @@ function mockDashboard(prefs: Preferences, quickActions: QuickAction[] = []) {
   return mockApi(({ method, path, body }) => {
     if (method === 'GET' && path === '/dashboard/advocate') return ok(dashboard(quickActions))
     if (method === 'GET' && path === '/account/preferences') return ok(prefs)
-    if (method === 'PATCH' && path === '/account/preferences') return ok(prefs)
-    if (method === 'POST' && path === '/account/preferences/reset') return ok(preferences())
     if (method === 'PATCH' && path === '/account/onboarding') {
       const input = body as { action: string }
       return ok({ ...prefs, onboarding: { ...prefs.onboarding, dismissed_at: input.action === 'dismiss' ? '2026-12-11T00:00:00Z' : null } })
@@ -91,27 +87,14 @@ function mockDashboard(prefs: Preferences, quickActions: QuickAction[] = []) {
   })
 }
 
-const order = () => within(screen.getByTestId('customize-widgets')).getAllByTestId('customize-widgets-item').map((item) => item.dataset.key)
-
 describe('layout helpers', () => {
-  it('moves, drags and builds the PATCH payload', () => {
-    expect(move(['a', 'b', 'c'], 2, -1)).toEqual(['a', 'c', 'b'])
-    expect(move(['a', 'b', 'c'], 0, -1)).toEqual(['a', 'b', 'c'])
-    expect(moveTo(['a', 'b', 'c', 'd'], 0, 2)).toEqual(['b', 'c', 'a', 'd'])
-    expect(layoutPayload([widget('notifications', { visible: false, available: false, reason: 'permission' })])).toEqual([{ key: 'notifications', visible: false }])
-    const draft = quickActionDraft(['add_case_note'], preferences().quick_actions.catalogue)
-    expect(draft.map((item) => [item.key, item.selected])).toEqual([
-      ['add_case_note', true],
-      ['new_case', false],
-      ['record_income', false],
-    ])
-    expect(selectedKeys(draft)).toEqual(['add_case_note'])
+  it('falls back to every widget, visible and available', () => {
     expect(fallbackWidgets('client').every((item) => item.visible && item.available)).toBe(true)
   })
 })
 
-describe('customizable dashboard (D3/D4)', () => {
-  it('renders widgets in the saved order with locked widgets showing the reason', async () => {
+describe('fixed dashboard (no customizing)', () => {
+  it('renders widgets in the server order with locked widgets showing the reason', async () => {
     mockDashboard(preferences())
     renderRoute('/advocate', advocate())
     await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })
@@ -128,68 +111,19 @@ describe('customizable dashboard (D3/D4)', () => {
     expect(within(messages).getByRole('link', { name: /Ravi Kumar/ })).toHaveAttribute('href', '/advocate/chat/conv-1')
   })
 
-  it('reorders with the buttons, hides a widget, picks quick actions and saves them', async () => {
-    const fetchMock = mockDashboard(preferences())
+  it('has no Customize button', async () => {
+    mockDashboard(preferences())
     renderRoute('/advocate', advocate())
     await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })
-    const customize = screen.getByRole('button', { name: 'Customize' })
-    await waitFor(() => expect(customize).toBeEnabled())
-    await userEvent.click(customize)
-
-    expect(order()).toEqual(['quick_actions', 'upcoming_hearings', 'active_cases', 'unread_messages', 'notifications', 'pending_fees'])
-    await userEvent.click(screen.getByRole('button', { name: 'Move Active cases up' }))
-    expect(order()).toEqual(['quick_actions', 'active_cases', 'upcoming_hearings', 'unread_messages', 'notifications', 'pending_fees'])
-    expect(screen.getByText('Active cases moved to position 2 of 6.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Move Quick actions up' })).toBeDisabled()
-
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Show Notifications' }))
-    expect(within(screen.getByTestId('dashboard-grid')).queryByRole('region', { name: 'Notifications' })).toBeNull()
-
-    const actions = screen.getByTestId('customize-actions')
-    expect(within(actions).getAllByTestId('customize-actions-item').map((item) => item.dataset.key)).toEqual(['new_case', 'add_case_note', 'record_income'])
-    expect(actions).toHaveTextContent('Your role in this practice does not include this.')
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Include New case' }))
-
-    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    await waitFor(() => expect(calls(fetchMock, 'PATCH', '/account/preferences')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'PATCH', '/account/preferences')[0])).toEqual({
-      dashboard: {
-        widgets: [
-          { key: 'quick_actions', visible: true },
-          { key: 'active_cases', visible: true },
-          { key: 'upcoming_hearings', visible: true },
-          { key: 'unread_messages', visible: true },
-          { key: 'notifications', visible: false },
-          { key: 'pending_fees', visible: true },
-        ],
-      },
-      quick_actions: { selected: ['add_case_note'] },
-    })
-    expect(await screen.findByText('Dashboard saved.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Customize' })).toBeNull()
     expect(screen.queryByTestId('customize-panel')).toBeNull()
   })
 
-  it('resets the widgets to the default', async () => {
-    const changed = preferences()
-    changed.dashboard.widgets = [widget('notifications'), widget('active_cases', { visible: false })]
-    const fetchMock = mockDashboard(changed)
-    renderRoute('/advocate', advocate())
-    const customize = await screen.findByRole('button', { name: 'Customize' })
-    await waitFor(() => expect(customize).toBeEnabled())
-    await userEvent.click(customize)
-    expect(order()).toEqual(['notifications', 'active_cases'])
-    await userEvent.click(screen.getByRole('button', { name: 'Reset widgets' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/account/preferences/reset')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/account/preferences/reset')[0])).toEqual({ section: 'dashboard' })
-    await waitFor(() => expect(order()[0]).toBe('quick_actions'))
-  })
-
-  it('falls back to the default layout and disables Customize when preferences cannot be loaded', async () => {
+  it('falls back to the default layout when preferences cannot be loaded', async () => {
     mockApi(({ path }) => (path === '/dashboard/advocate' ? ok(dashboard()) : undefined))
     renderRoute('/advocate', advocate())
     await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })
     expect(await screen.findByRole('region', { name: 'Cases' })).toBeInTheDocument()
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Customize' })).toBeDisabled())
     expect(screen.queryByTestId('onboarding-card')).toBeNull()
   })
 })

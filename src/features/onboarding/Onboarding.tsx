@@ -125,7 +125,7 @@ function findAnchor(tip: TourTip): HTMLElement | null {
 }
 
 /**
- * Coach marks: one short tip at a time next to the control it explains (search, customize, AI, chat).
+ * Coach marks: one short tip at a time next to the control it explains (search, AI, chat).
  * A non-modal dialog; Escape or "Skip tour" ends it; finishing or skipping marks the tour as seen.
  */
 function CoachMarks({ portal, onClose }: { portal: Portal; onClose: () => void }) {

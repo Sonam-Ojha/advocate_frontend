@@ -1,23 +1,21 @@
-import { NotebookPen, ShieldCheck, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { NotebookPen, ShieldCheck, Sparkles } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { Badge, Button, Dialog, FloatingActionButton, PageHeader, useToast, type Tone } from '@/components/ui'
+import { Badge, Button, Dialog, FloatingActionButton, PageHeader, type Tone } from '@/components/ui'
 import { useAuth } from '@/features/auth/context'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import type { ChamberPermission } from '@/features/chambers/types'
-import { CustomizePanel } from '@/features/dashboard/Customize'
 import { DashboardError, DashboardLoading } from '@/features/dashboard/DashboardStates'
 import { LockedWidget } from '@/features/dashboard/ExtraWidgets'
 import { formatToday } from '@/features/dashboard/format'
-import { fallbackWidgets, layoutPayload, quickActionDraft, selectedKeys, type QuickActionDraftItem } from '@/features/dashboard/layout'
+import { fallbackWidgets } from '@/features/dashboard/layout'
 import { useAdvocateDashboard } from '@/features/dashboard/queries'
 import { renderAdvocateWidget, widgetIcons, widgetSpan } from '@/features/dashboard/registry'
 import type { AdvocateDashboardData, QuickAction, QuickActionKey } from '@/features/dashboard/types'
 import { DashboardOnboarding } from '@/features/onboarding/Onboarding'
 import { CasePicker, type PickedCase } from '@/features/practice/CasePicker'
-import { usePreferences, useResetPreferences, useSavePreferences } from '@/features/preferences/queries'
-import type { WidgetPreference } from '@/features/preferences/types'
+import { usePreferences } from '@/features/preferences/queries'
 import { paths } from '@/routes/paths'
 
 /** Quick actions that need a permission in the selected practice (Phase 08; Phase 15 additions). */
@@ -54,35 +52,25 @@ const verificationTone: Record<AdvocateDashboardData['verification_status'], Ton
   verified: 'success',
 }
 
-interface Draft {
-  widgets: WidgetPreference[]
-  actions: QuickActionDraftItem[]
-}
-
 /**
  * Advocate dashboard. Every widget shows real data from `GET /dashboard/advocate` (or an honest notice
- * for a module that is not built). Phase 15: the widgets follow the saved layout
- * (`GET /account/preferences`; the Phase 04–14 order when it cannot be loaded), "Customize" edits order,
- * visibility and quick actions (D3/D4), and the onboarding checklist and tour appear until finished (D6).
+ * for a module that is not built). The layout is fixed (owner rule 2026-12-16: no customizing): every widget of
+ * `GET /account/preferences` in the server's order with its availability (the Phase 04–14 order when it cannot be
+ * loaded), and the onboarding checklist and tour appear until finished (D6).
  *
  * Grid: one column on phones, two from 768px (tablet, beside the icon rail), three from 1280px.
  */
 export function AdvocateDashboardPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const toast = useToast()
   const { hasPermission } = useAuth()
   const query = useAdvocateDashboard()
   const preferences = usePreferences()
-  const save = useSavePreferences()
-  const reset = useResetPreferences()
   const { can } = useCurrentPractice()
-  const [draft, setDraft] = useState<Draft | null>(null)
   const [notePicker, setNotePicker] = useState(false)
   const [noteCase, setNoteCase] = useState<PickedCase | null>(null)
   const data = query.data
   const prefs = preferences.data
-  const editing = draft !== null
 
   const subtitle = [formatToday(i18n.resolvedLanguage), data?.practice ? t('dashboard.practiceLabel', { name: data.practice.name }) : null].filter(Boolean).join(' · ')
 
@@ -90,41 +78,9 @@ export function AdvocateDashboardPage() {
     const permission = actionPermission[action.key]
     return !permission || can(permission)
   }
-  const quickActions: QuickAction[] = draft
-    ? draft.actions.filter((item) => item.selected).map((item) => ({ key: item.key, available: item.available, module: null, reason: item.reason }))
-    : (data?.quick_actions ?? [])
-  const widgets = draft?.widgets ?? prefs?.dashboard.widgets ?? fallbackWidgets('advocate')
+  const quickActions: QuickAction[] = data?.quick_actions ?? []
+  const widgets = prefs?.dashboard.widgets ?? fallbackWidgets('advocate')
 
-  const startEditing = () => {
-    if (!prefs) return
-    setDraft({ widgets: prefs.dashboard.widgets, actions: quickActionDraft(prefs.quick_actions.selected, prefs.quick_actions.catalogue) })
-  }
-  const saveDraft = () => {
-    if (!draft) return
-    save.mutate(
-      { dashboard: { widgets: layoutPayload(draft.widgets) }, quick_actions: { selected: selectedKeys(draft.actions) } },
-      {
-        onSuccess: () => {
-          setDraft(null)
-          toast.show({ tone: 'success', title: t('customize.saved') })
-        },
-      },
-    )
-  }
-  const resetSection = (section: 'dashboard' | 'quick_actions') =>
-    reset.mutate(section, {
-      onSuccess: (next) => {
-        setDraft((current) =>
-          current
-            ? section === 'dashboard'
-              ? { ...current, widgets: next.dashboard.widgets }
-              : { ...current, actions: quickActionDraft(next.quick_actions.selected, next.quick_actions.catalogue) }
-            : current,
-        )
-        toast.show({ tone: 'success', title: t('customize.resetDone') })
-      },
-      onError: () => toast.show({ tone: 'danger', title: t('customize.resetFailed') }),
-    })
 
   const aiReady = data?.widgets.legal_ai.status === 'ready' && data.widgets.legal_ai.data.available && hasPermission('ai.assistant.use')
 
@@ -139,42 +95,12 @@ export function AdvocateDashboardPage() {
               <Badge tone={verificationTone[data.verification_status]} icon={ShieldCheck} data-testid="verification-badge">
                 {t(`account.verificationStatus.${data.verification_status}`)}
               </Badge>
-              <span data-tour="customize" className="inline-flex">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon={SlidersHorizontal}
-                  disabled={!prefs || editing}
-                  title={preferences.isError ? t('customize.unavailable') : undefined}
-                  onClick={startEditing}
-                >
-                  {t('customize.button')}
-                </Button>
-              </span>
             </>
           ) : null
         }
       />
 
-      {prefs && !editing ? <DashboardOnboarding portal="advocate" onboarding={prefs.onboarding} /> : null}
-
-      {draft ? (
-        <CustomizePanel
-          widgets={draft.widgets}
-          onWidgetsChange={(next) => setDraft({ ...draft, widgets: next })}
-          quickActions={draft.actions}
-          onQuickActionsChange={(next) => setDraft({ ...draft, actions: next })}
-          onSave={saveDraft}
-          onCancel={() => {
-            save.reset()
-            setDraft(null)
-          }}
-          onReset={resetSection}
-          saving={save.isPending}
-          resetting={reset.isPending}
-          error={save.error}
-        />
-      ) : null}
+      {prefs ? <DashboardOnboarding portal="advocate" onboarding={prefs.onboarding} /> : null}
 
       {query.isPending ? <DashboardLoading /> : null}
       {query.isError ? <DashboardError onRetry={() => void query.refetch()} retrying={query.isFetching} /> : null}
@@ -199,7 +125,7 @@ export function AdvocateDashboardPage() {
         </div>
       ) : null}
 
-      {aiReady && !editing ? <FloatingActionButton icon={Sparkles} label={t('dashboard.quickActions.ask_legal_ai')} to={paths.advocate.newAiConversation} extended tour="ai" /> : null}
+      {aiReady ? <FloatingActionButton icon={Sparkles} label={t('dashboard.quickActions.ask_legal_ai')} to={paths.advocate.newAiConversation} extended tour="ai" /> : null}
 
       <Dialog
         open={notePicker}

@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { authKeys, useAuth } from '@/features/auth/context'
 import type { AuthUser } from '@/features/auth/types'
-import { dashboardKeys } from '@/features/dashboard/queries'
 import { apiRequest } from '@/lib/api/client'
 import type { OnboardingAction, Preferences, PreferencesInput } from './types'
 
@@ -51,28 +50,11 @@ export function useSavePreferences() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (input: PreferencesInput) => apiRequest<Preferences>('/account/preferences', { method: 'PATCH', body: input }),
-    onSuccess: (data, input) => {
-      if (isPreferences(data)) {
-        queryClient.setQueryData(preferenceKeys.all, data)
-        syncMe(queryClient, data)
-      }
-      // The dashboard's quick actions follow the saved selection (server side).
-      if (input.quick_actions || input.dashboard) void queryClient.invalidateQueries({ queryKey: dashboardKeys.all })
-    },
-  })
-}
-
-export function useResetPreferences() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (section: 'dashboard' | 'quick_actions' | 'all') =>
-      apiRequest<Preferences>('/account/preferences/reset', { method: 'POST', body: { section } }),
     onSuccess: (data) => {
       if (isPreferences(data)) {
         queryClient.setQueryData(preferenceKeys.all, data)
         syncMe(queryClient, data)
       }
-      void queryClient.invalidateQueries({ queryKey: dashboardKeys.all })
     },
   })
 }

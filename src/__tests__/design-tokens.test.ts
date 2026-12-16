@@ -31,6 +31,7 @@ describe('design tokens', () => {
       success: '#16A34A',
       warning: '#F59E0B',
       error: '#DC2626',
+      gold: '#D4AF6A',
       accent: '#9278FA',
     })
   })
