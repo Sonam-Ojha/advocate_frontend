@@ -182,8 +182,8 @@ describe('Super Admin payments (Phase 17 group B)', () => {
     expect(screen.getByText('as***@example.com · ******3210')).toBeInTheDocument()
     expect(screen.getByTestId('payments-totals')).toHaveTextContent('1 payments')
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('link', { name: 'Transactions' })).toHaveAttribute('href', '/admin/payments')
-    expect(within(nav).getByRole('link', { name: 'Failed payments' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Payments and billing' })).toHaveAttribute('href', '/admin/payments')
+    expect(within(screen.getByRole('tablist', { name: 'Payments and billing' })).getByRole('tab', { name: 'Failed payments' })).toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'Coupons' })).toBeNull()
 
     await userEvent.selectOptions(screen.getByLabelText('Status'), 'paid')

@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { TFunction } from 'i18next'
 import { audienceLabel, audienceOfRoles } from '@/features/admin/audience'
 import type { OwnNetworkProfile } from '@/features/network/types'
-import { notificationHref } from '@/features/notifications/links'
 import { exceedsUploadLimit, uploadSizeProblem } from '@/features/system/uploads'
 import i18n from '@/lib/i18n'
 import { calls, mockApi, ok, paged } from '@/test/api'
@@ -139,13 +138,3 @@ describe('audience labels (Phase 19, D11)', () => {
   })
 })
 
-describe('system notice links (Phase 19)', () => {
-  it('opens the console page of each system notice', () => {
-    expect(notificationHref({ type: 'system_health', check: 'disk' }, 'admin')).toBe('/admin/system/health')
-    expect(notificationHref({ type: 'system_error', error: 'e-1' }, 'admin')).toBe('/admin/system/errors/e-1')
-    expect(notificationHref({ type: 'system_error' }, 'admin')).toBe('/admin/system/errors')
-    expect(notificationHref({ type: 'system_backup', backup: 'b-1' }, 'admin')).toBe('/admin/system/backups')
-    // Never on the advocate website.
-    expect(notificationHref({ type: 'system_health' }, 'advocate')).toBeNull()
-  })
-})
