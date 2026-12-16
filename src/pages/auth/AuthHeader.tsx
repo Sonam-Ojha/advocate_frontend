@@ -11,8 +11,8 @@ export function AuthHeader({ title, subtitle, icon }: { title: ReactNode; subtit
     <div className="flex flex-col gap-4">
       {icon ? <IconTile icon={icon} tone="primary" /> : null}
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold tracking-tight break-words text-foreground sm:text-[28px] sm:leading-9">{title}</h1>
-        {subtitle ? <p className="mt-1.5 text-sm leading-6 text-muted">{subtitle}</p> : null}
+        <h1 className="text-[28px] leading-9 font-bold tracking-tight break-words text-foreground sm:text-[32px] sm:leading-10">{title}</h1>
+        {subtitle ? <p className="mt-2 text-[15px] leading-6 text-muted">{subtitle}</p> : null}
       </div>
     </div>
   )

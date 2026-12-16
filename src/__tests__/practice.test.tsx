@@ -411,9 +411,9 @@ describe('client invitation', () => {
     expect(await screen.findByText('Asha Verma invited you to follow your cases in the mobile app.')).toBeInTheDocument()
   })
 
-  it('sends the old in-portal invitation link to the mobile app notice', async () => {
+  it('sends the old in-portal invitation link home (no client pages on the website)', async () => {
     const { router } = renderRoute('/client/invitations/tok123', clientUser())
-    await waitFor(() => expect(router.state.location.pathname).toBe('/client-app'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
   })
 
   it('explains a revoked link', async () => {

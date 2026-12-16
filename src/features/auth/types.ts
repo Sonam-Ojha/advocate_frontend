@@ -102,15 +102,15 @@ export interface AuthContextValue {
 export const ROLE_HOME: Record<Role, string> = {
   super_admin: '/admin',
   advocate: '/advocate',
-  // KNOWN_ISSUES #190: no client portal on the website; a signed-in client sees "use the mobile app".
-  client: '/client-app',
+  // No client portal on the website (clients use the mobile app only).
+  client: '/',
 }
 
 /** Account settings page of each role's portal. */
 export const ROLE_SETTINGS: Record<Role, string> = {
   super_admin: '/admin/settings',
   advocate: '/advocate/settings',
-  client: '/client-app',
+  client: '/',
 }
 
 export function homeFor(user: Pick<AuthUser, 'roles'>): string {

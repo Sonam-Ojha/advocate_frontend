@@ -29,23 +29,16 @@ describe('routing, layouts and guards', () => {
     }
   })
 
-  // KNOWN_ISSUES #190: there is no client portal on the website; old /client links lead to the "use the mobile app" page.
+  // No client pages on the website (clients use the mobile app only): old client links go to the home page.
   it.each([
     ['client', '/client/documents'],
     ['client', '/client'],
     ['advocate', '/client/cases/case-1'],
-  ] as const)('sends a %s opening %s to the mobile app notice, never a client portal', async (role, path) => {
-    const { router, container } = renderRoute(path, makeUser([role]))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/client-app'))
-    expect(await screen.findByTestId('client-app-notice')).toHaveTextContent('Clients use the mobile app')
+    [null, '/client-app'],
+  ] as const)('sends a %s opening %s home, never to a client portal', async (role, path) => {
+    const { router, container } = renderRoute(path, role ? makeUser([role]) : undefined)
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
     expect(container.querySelector('[data-layout="portal-client"]')).toBeNull()
-  })
-
-  it('shows the mobile app notice, not a portal, to a signed-out visitor of /client-app', async () => {
-    renderRoute('/client-app')
-    expect(await screen.findByTestId('client-app-notice')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Sign out of the website' })).toBeNull()
-    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
   })
 
   it('shows the Super Admin panel only to super admins', async () => {

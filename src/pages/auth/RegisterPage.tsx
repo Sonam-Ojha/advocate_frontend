@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { Gift, Mail, Smartphone, UserPlus, UserRound } from 'lucide-react'
+import { Gift, Mail, Smartphone, UserPlus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
@@ -9,7 +9,6 @@ import { useAuth } from '@/features/auth/context'
 import { fieldErrors, formError } from '@/features/auth/formErrors'
 import { OtpCodeField } from '@/features/auth/OtpCodeField'
 import { useOtpRequest } from '@/features/auth/useOtpRequest'
-import { ClientAppNotice } from '@/features/clientApp/ClientAppNotice'
 import { usePublicConfig } from '@/features/system/queries'
 import { paths } from '@/routes/paths'
 import { AuthHeader } from './AuthHeader'
@@ -20,22 +19,6 @@ type Method = 'email' | 'mobile'
 function referralCodeFrom(value: string | null): string | null {
   const code = (value ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32)
   return code === '' ? null : code
-}
-
-/** "Clients use the mobile app", under the advocate form (KNOWN_ISSUES #190). */
-function ClientHint() {
-  const { t } = useTranslation()
-  return (
-    <p className="flex items-center gap-2 text-xs text-muted-strong" data-testid="register-client-hint">
-      <UserRound size={14} aria-hidden className="shrink-0" />
-      <span>
-        {t('clientApp.registerHint')}{' '}
-        <Link to={paths.clientApp} className="font-medium text-primary hover:underline">
-          {t('clientApp.learnMore')}
-        </Link>
-      </span>
-    </p>
-  )
 }
 
 /**
@@ -52,7 +35,6 @@ export function RegisterPage() {
   const otpEnabled = auth?.mobile_otp_enabled ?? true
   // Phase 18 (D6): the console's registration switch for advocates (`app.registration.advocates`) closes sign-ups here.
   const [params] = useSearchParams()
-  const clientLink = params.get('role') === 'client' || params.has('invitation')
   const advocateOpen = (auth?.advocate_self_registration ?? true) && (config?.app?.registration.advocates ?? true)
   const verificationRequired = auth?.advocate_verification_required ?? false
   const otpLength = auth?.otp_length ?? 6
@@ -110,22 +92,11 @@ export function RegisterPage() {
     registerMobile.reset()
   }
 
-  if (clientLink) {
-    return (
-      <div className="flex flex-col gap-6" data-testid="client-register-notice">
-        <ClientAppNotice title={t('clientApp.registerTitle')} body={t('clientApp.registerBody')}>
-          {params.has('invitation') ? <Alert tone="info">{t('clientApp.invitationHint')}</Alert> : null}
-        </ClientAppNotice>
-      </div>
-    )
-  }
-
   if (!advocateOpen) {
     return (
       <div className="flex flex-col gap-6" data-testid="registration-closed">
         <AuthHeader title={t('auth.registerTitle')} />
         <Alert tone="warning">{t('platformNotice.advocateRegistrationClosed')}</Alert>
-        <ClientHint />
       </div>
     )
   }
@@ -255,7 +226,6 @@ export function RegisterPage() {
         >
           {method === 'email' ? t('auth.submitRegister') : otp.sent ? t('auth.registerWithCode') : t('auth.sendCode')}
         </Button>
-        <ClientHint />
       </form>
 
       <p className="border-t border-border pt-5 text-center text-sm text-muted">

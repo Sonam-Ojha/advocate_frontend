@@ -145,8 +145,8 @@ describe('registration switches and coming-soon labels', () => {
     renderRoute('/register')
     expect(await screen.findByTestId('registration-closed')).toHaveTextContent('New advocate accounts cannot be created right now.')
     expect(screen.queryByRole('button', { name: /Create account/ })).toBeNull()
-    // The website registers advocates only (KNOWN_ISSUES #190); clients are pointed to the app.
-    expect(screen.getByTestId('register-client-hint')).toBeInTheDocument()
+    // The website registers advocates only and says nothing about clients.
+    expect(screen.queryByTestId('register-client-hint')).toBeNull()
   })
 
   it('keeps advocate sign-up open when only client registration is closed (that switch is for the mobile app)', async () => {
@@ -155,17 +155,6 @@ describe('registration switches and coming-soon labels', () => {
     expect(await screen.findByLabelText('Full name')).toBeInTheDocument()
     expect(screen.queryByTestId('registration-closed')).toBeNull()
     expect(screen.queryByRole('radio', { name: /A client/ })).toBeNull()
-  })
-
-  it('sends an invited client from the register page to the mobile app, whatever the switches', async () => {
-    const fetchMock = mockApi(({ method, path }) => (method === 'GET' && path === '/config' ? config({ registration: { advocates: false, clients: false } }) : undefined))
-    renderRoute('/register?role=client&invitation=Ab12Cd34Ef56Gh78Ij90Kl12Mn34Op56Qr78St90Uv12Wx34&redirect=%2Fclient%2Fcases')
-    const notice = await screen.findByTestId('client-register-notice')
-    expect(notice).toHaveTextContent('Clients register in the mobile app')
-    expect(notice).toHaveTextContent('paste it in the "Invitation link" field')
-    expect(screen.queryByLabelText('Full name')).toBeNull()
-    expect(screen.queryByTestId('registration-closed')).toBeNull()
-    expect(calls(fetchMock, 'POST', '/auth/register/email')).toHaveLength(0)
   })
 
   it('adds the console’s coming-soon label to a switched-off feature', async () => {

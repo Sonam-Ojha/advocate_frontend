@@ -3,7 +3,7 @@ import { LogIn, Mail, Smartphone } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
-import { Alert, Button, ButtonLink, Checkbox, Input, SegmentedControl } from '@/components/ui'
+import { Alert, Button, Checkbox, Input, SegmentedControl } from '@/components/ui'
 import { authApi } from '@/features/auth/api'
 import { useAuth } from '@/features/auth/context'
 import { fieldErrors, formError } from '@/features/auth/formErrors'
@@ -72,10 +72,7 @@ function SignInError({ error, message }: { error: unknown; message: string | nul
     return (
       <div data-testid="sign-in-client-app">
         <Alert tone="info" role="alert" title={t('clientApp.title')}>
-          <p>{t('clientApp.signInRefused')}</p>
-          <ButtonLink to={paths.clientApp} variant="secondary" size="sm" className="mt-2">
-            {t('clientApp.learnMore')}
-          </ButtonLink>
+          {t('clientApp.signInRefused')}
         </Alert>
       </div>
     )

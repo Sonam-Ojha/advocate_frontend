@@ -132,22 +132,19 @@ describe('sign in', () => {
     const notice = await screen.findByTestId('sign-in-client-app')
     expect(notice).toHaveTextContent('Clients use the mobile app')
     expect(notice).toHaveTextContent(/sign in only in the mobile app/)
-    await userEvent.click(within(notice).getByRole('link', { name: 'How to get the app' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/client-app'))
-    expect(await screen.findByText(/Forgot your password\? In the app/)).toBeInTheDocument()
+    // No client page on the website any more: the notice has no link and the visitor stays on the sign-in page.
+    expect(within(notice).queryByRole('link')).toBeNull()
+    expect(router.state.location.pathname).toBe('/login')
   })
 
-  it('sends a client who signs in on the website to the mobile app notice, never a portal', async () => {
-    const fetchMock = mockFetchRoutes({ 'POST /auth/login': session(makeUser(['client'])), 'POST /auth/logout': ok(null) })
+  it('never opens a client portal for a client session on the website', async () => {
+    mockFetchRoutes({ 'POST /auth/login': session(makeUser(['client'])) })
     const { router } = renderRoute('/login?redirect=%2Fclient%2Fdocuments')
     await userEvent.type(await screen.findByLabelText('Email address'), 'c@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'secret-secret')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/client-app'))
-    expect(await screen.findByTestId('client-app-notice')).toHaveTextContent(/mobile app/)
-
-    await userEvent.click(screen.getByRole('button', { name: 'Sign out of the website' }))
-    await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/auth/logout'))).toBe(true))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    expect(document.querySelector('[data-layout^="portal"]')).toBeNull()
   })
 })
 
@@ -177,9 +174,9 @@ describe('registration', () => {
     const { router } = renderRoute('/register')
 
     expect(await screen.findByText(/Verification is not needed/)).toBeInTheDocument()
-    // The website registers advocates only: no role choice, a pointer to the app for clients (#190).
+    // The website registers advocates only: no role choice and nothing for clients.
     expect(screen.queryByRole('radio', { name: /A client/ })).toBeNull()
-    expect(screen.getByTestId('register-client-hint')).toHaveTextContent(/mobile app/)
+    expect(screen.queryByTestId('register-client-hint')).toBeNull()
     await userEvent.type(screen.getByLabelText('Full name'), 'Asha Rao')
     await userEvent.type(screen.getByLabelText('Email address'), 'asha@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'long-enough-1')
@@ -221,23 +218,19 @@ describe('registration', () => {
     expect(bodyOf(fetchMock, '/auth/register/mobile')).toMatchObject({ phone: '+919876543210', code: '123456', role: 'advocate', email: null })
   })
 
-  // KNOWN_ISSUES #190: clients register in the mobile app only.
-  it('shows a client registration link where to get the app instead of a form', async () => {
-    const fetchMock = mockFetchRoutes({})
+  it('shows the advocate form even for an old client registration link', async () => {
     renderRoute('/register?role=client')
-    expect(await screen.findByTestId('client-register-notice')).toHaveTextContent(/mobile app/)
-    expect(screen.queryByLabelText('Full name')).toBeNull()
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/auth/register'))).toBe(false)
+    expect(await screen.findByLabelText('Full name')).toBeInTheDocument()
+    expect(screen.queryByTestId('client-register-notice')).toBeNull()
   })
 
-  it('says advocate sign-up is closed and points clients to the app', async () => {
+  it('says advocate sign-up is closed', async () => {
     mockFetchRoutes({
       '/config': ok({ branding: {}, auth: { email_password_enabled: true, mobile_otp_enabled: true, advocate_self_registration: false } }),
     })
     renderRoute('/register')
     expect(await screen.findByTestId('registration-closed')).toHaveTextContent('New advocate accounts cannot be created right now.')
     expect(screen.queryByLabelText('Full name')).toBeNull()
-    expect(screen.getByTestId('register-client-hint')).toBeInTheDocument()
   })
 })
 
