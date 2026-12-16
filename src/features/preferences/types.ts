@@ -1,6 +1,6 @@
 /**
  * User preferences (Phase 15, D2–D6). Contract: docs/PHASE_15_PLAN.md §3, backend
- * `GET|PATCH /account/preferences`, `POST /account/preferences/reset`, `PATCH /account/onboarding`.
+ * `GET|PATCH /account/preferences`, `PATCH /account/onboarding`.
  * The app keeps a copy of these types — keep in sync.
  */
 import type { FontSize } from '@/lib/fontSize'
@@ -109,16 +109,14 @@ export interface OnboardingState {
 export interface Preferences {
   theme: ThemePreference
   font_size: FontSize
-  dashboard: { widgets: WidgetPreference[]; is_default: boolean }
-  quick_actions: { selected: QuickActionPrefKey[]; catalogue: QuickActionCatalogueItem[]; is_default: boolean }
+  dashboard: { widgets: WidgetPreference[] }
+  quick_actions: { selected: QuickActionPrefKey[]; catalogue: QuickActionCatalogueItem[] }
   onboarding: OnboardingState
 }
 
 export interface PreferencesInput {
   theme?: ThemePreference
   font_size?: FontSize
-  dashboard?: { widgets: { key: WidgetKey; visible: boolean }[] }
-  quick_actions?: { selected: QuickActionPrefKey[] }
 }
 
 export type OnboardingAction = 'dismiss' | 'resume' | 'replay' | 'complete' | 'seen'
