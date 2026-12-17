@@ -144,11 +144,6 @@ export const paths = {
     /** Phase 17 group C: "Invite and earn" — my platform referral code, invites and rewards (not the case referrals above). */
     invite: '/advocate/invite',
   },
-  /**
-   * No client portal on the website (#190): clients use the mobile app only. A client signed in on the website (or sent to an old
-   * /client link) sees this page, which points to the app.
-   */
-  clientApp: '/client-app',
   admin: {
     root: '/admin',
     users: '/admin/users',

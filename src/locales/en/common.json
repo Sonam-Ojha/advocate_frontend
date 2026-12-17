@@ -60,12 +60,53 @@
   },
   "home": {
     "title": "{{appName}}",
-    "intro": "A workspace for advocates and their clients: cases and clients, hearings and reminders, tasks, documents, fees and payments, messages, a court tracker and Legal AI. Sign in with email or a mobile OTP.",
-    "portalsHeading": "Portals",
-    "advocateDescription": "Cases, hearings, clients and documents for advocates and their teams.",
-    "clientDescription": "Clients follow their cases in the mobile app.",
-    "adminDescription": "Platform administration for users, organizations and settings.",
-    "openPortal": "Open"
+    "headline": "Your practice, organised.",
+    "intro": "Cases, hearings, tasks, documents, fees, messages, a live court tracker and Legal AI: one secure workspace for advocates and their teams.",
+    "ctaRegister": "Create your account",
+    "trustLabel": "Why advocates trust it",
+    "trust": {
+      "languages": "English and Hindi",
+      "otp": "Mobile OTP sign-in",
+      "private": "Private to your practice"
+    },
+    "featuresEyebrow": "Everything in one place",
+    "featuresHeading": "Built for the way advocates work",
+    "features": {
+      "cases": {
+        "title": "Cases and clients",
+        "body": "Every case with its parties, notes, timeline and client in one organised file."
+      },
+      "hearings": {
+        "title": "Hearings and reminders",
+        "body": "A practice diary that reminds you before every date, so no hearing is missed."
+      },
+      "documents": {
+        "title": "Documents",
+        "body": "Upload or scan petitions, orders and vakalatnamas, kept private to your practice."
+      },
+      "fees": {
+        "title": "Fees and payments",
+        "body": "Invoices, receipts, income and expenses, with what is still pending at a glance."
+      },
+      "courts": {
+        "title": "Live court tracker",
+        "body": "Follow the cause list and see where your matter stands on the board."
+      },
+      "ai": {
+        "title": "Legal AI",
+        "body": "Draft, summarise and research with an assistant that draws on Indian acts and judgments."
+      }
+    },
+    "ctaHeading": "Ready to organise your practice?",
+    "ctaBody": "Create your account in a minute and bring your cases, hearings and documents together.",
+    "adminLink": "Super Admin sign in",
+    "preview": {
+      "cases": "Cases",
+      "hearings": "Hearings",
+      "tasks": "Tasks",
+      "documents": "Documents",
+      "secure": "Secure and private"
+    }
   },
   "system": {
     "heading": "System status",
@@ -82,8 +123,8 @@
     "unreachable": "The API at {{url}} could not be reached."
   },
   "auth": {
-    "signInTitle": "Sign in",
-    "signInSubtitle": "Welcome back. Choose how you want to sign in.",
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Sign in to your practice workspace.",
     "registerTitle": "Create an account",
     "registerSubtitle": "Advocates can start right away. Professional verification is optional.",
     "methodLabel": "Sign-in method",
@@ -155,7 +196,8 @@
       "point2": "Documents, notes, tasks and the timeline, kept private to your practice.",
       "point3Title": "Clients stay informed",
       "point3": "Clients follow their own cases, documents and fees in the mobile app.",
-      "footer": "Available in English and Hindi."
+      "footer": "Available in English and Hindi.",
+      "secure": "Secure sign-in. Your practice data stays private."
     }
   },
   "account": {

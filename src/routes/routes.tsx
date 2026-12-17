@@ -43,7 +43,7 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
  *   /login, /register, /forgot-password, /reset-password, /admin/login
  *                authentication      AuthLayout (sign-in pages: GuestOnly)
  *   /advocate/*  advocate portal     AdvocateLayout (role: advocate)
- *   (no client portal: clients use the mobile app only; signed-in clients see /client-app)
+ *   (no client portal: clients use the mobile app only)
  *   /admin/*     Super Admin panel   AdminLayout    (role: super_admin)
  */
 export const routes: RouteObject[] = [
@@ -57,9 +57,9 @@ export const routes: RouteObject[] = [
           { path: paths.forbidden, element: <ForbiddenPage /> },
           // Client invitation link (public): shows who invited the client and points to the mobile app (#190).
           { path: '/invite/:token', element: <InvitationPage /> },
-          // KNOWN_ISSUES #190: no client portal on the website. Signed-in clients and old /client links land here.
-          { path: paths.clientApp, lazy: async () => ({ Component: (await import('@/pages/public/ClientAppPage')).ClientAppPage }) },
-          { path: '/client/*', element: <Navigate to={paths.clientApp} replace /> },
+          // No client anything on the website (owner rule 2026-12-16): clients use the mobile app only; old client links go home.
+          { path: '/client-app', element: <Navigate to={paths.home} replace /> },
+          { path: '/client/*', element: <Navigate to={paths.home} replace /> },
           // Phase 16: published content pages (FAQ, terms, privacy, …).
           { path: '/pages/:key', lazy: async () => ({ Component: (await import('@/pages/public/ContentPage')).ContentPage }) },
         ],
