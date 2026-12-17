@@ -77,6 +77,18 @@ function SignInError({ error, message }: { error: unknown; message: string | nul
       </div>
     )
   }
+  if (error instanceof ApiError && error.code === 'admin_sign_in_required') {
+    return (
+      <div data-testid="sign-in-admin">
+        <Alert tone="info" role="alert">
+          {message}{' '}
+          <Link to={paths.adminLogin} className="font-medium text-primary underline-offset-4 hover:underline">
+            {t('auth.adminSignInLink')}
+          </Link>
+        </Alert>
+      </div>
+    )
+  }
   if (!message) return null
 
   return (

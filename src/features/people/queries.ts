@@ -6,7 +6,6 @@ import { apiEnvelope, apiRequest } from '@/lib/api/client'
 /** Phase 16: the signed-in advocate's own verification and the account deletion request (advocates and clients). */
 export const peopleAccountKeys = {
   verification: ['account', 'verification'] as const,
-  deletion: ['account', 'deletion-request'] as const,
 }
 
 export function useMyVerification(enabled = true) {
@@ -64,22 +63,13 @@ export function useVerificationWrite() {
   })
 }
 
-export function useMyDeletionRequest() {
-  return useQuery({ queryKey: peopleAccountKeys.deletion, queryFn: () => apiRequest<{ request: DeletionRequest | null }>('/account/deletion-request') })
-}
-
+/** Closes the account (deactivated at once, every session ended). */
 export function useDeletionRequestWrite() {
-  const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (write: { kind: 'request'; reason: string } | { kind: 'cancel' }) =>
-      write.kind === 'cancel'
-        ? apiEnvelope<{ request: DeletionRequest }>('/account/deletion-request/cancel', { method: 'POST' })
-        : apiEnvelope<{ request: DeletionRequest }>('/account/deletion-request', {
-            method: 'POST',
-            body: { reason: write.reason.trim() || null, confirm: true },
-          }),
-    onSuccess: (result) => {
-      queryClient.setQueryData(peopleAccountKeys.deletion, result.data)
-    },
+    mutationFn: (write: { kind: 'request'; reason: string }) =>
+      apiEnvelope<{ request: DeletionRequest }>('/account/deletion-request', {
+        method: 'POST',
+        body: { reason: write.reason.trim() || null, confirm: true },
+      }),
   })
 }

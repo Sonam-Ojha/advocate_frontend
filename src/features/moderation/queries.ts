@@ -133,15 +133,6 @@ export function useSetPost() {
   })
 }
 
-export function useSetGroup() {
-  const invalidate = useInvalidateAll()
-  return useMutation({
-    mutationFn: ({ group, closed, reason }: { group: string; closed: boolean; reason: string }) =>
-      apiRequest<{ status: string }>(`/admin/moderation/groups/${group}`, { method: 'POST', body: { closed, reason } }),
-    onSuccess: invalidate,
-  })
-}
-
 export function useSaveGuidelines() {
   const queryClient = useQueryClient()
   return useMutation({

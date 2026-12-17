@@ -245,20 +245,3 @@ export interface AdvocateDashboardData {
   generated_at: string
 }
 
-export interface ClientDashboardData {
-  user: { name: string }
-  widgets: {
-    cases: Widget<MyCasesWidgetData>
-    next_hearing: Widget<NextHearingWidgetData>
-    case_status: Widget<CaseStatusWidgetData>
-    documents: Widget<SharedDocumentsWidgetData>
-    advocate: Widget<MyAdvocatesWidgetData>
-    /** Phase 13: `MyFeeSummary` (features/finance/types). */
-    payments: ModuleWidget
-    notifications: Widget<NotificationsData>
-    account_setup: Widget<AccountSetupData>
-    /** Phase 15 (absent from older APIs). */
-    messages?: Widget<MessagesWidgetData>
-  }
-  generated_at: string
-}

@@ -35,7 +35,6 @@
     "pendingVerification": "Verification requests",
     "needsInfo_one": "{{count}} waiting for more information",
     "needsInfo_other": "{{count}} waiting for more information",
-    "pendingDeletion": "Deletion requests",
     "openTickets": "Open support tickets",
     "waitingForUser_one": "{{count}} waiting for the user",
     "waitingForUser_other": "{{count}} waiting for the user",

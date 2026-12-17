@@ -11,12 +11,7 @@ export interface AnalyticsRange {
   days: number
 }
 
-/** `actual` = counted from rows; `estimated` = derived from admin-entered rates; `recorded` = typed by an admin. */
-export type AnalyticsLabel = 'actual' | 'estimated' | 'recorded'
-
 export const ANALYTICS_ROLES = ['advocate', 'client'] as const
-export type AnalyticsRole = (typeof ANALYTICS_ROLES)[number]
-
 export const VERIFICATION_FILTERS = ['unverified', 'pending', 'verified'] as const
 
 /** Filters of the growth and engagement reports (empty strings are left out of the query). */
@@ -161,8 +156,6 @@ export const USAGE_FEATURES = [
   'dashboard_customization',
   'search',
 ] as const
-export type UsageFeature = (typeof USAGE_FEATURES)[number]
-
 export interface FeatureRow {
   feature: string
   /** Translated by the server (Accept-Language). */
@@ -338,7 +331,6 @@ export const EXPENSE_CATEGORIES = [
   'marketing',
   'other',
 ] as const
-export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number]
 export type ExpenseStatusFilter = 'active' | 'voided' | 'all'
 
 export interface AdminPersonRef {

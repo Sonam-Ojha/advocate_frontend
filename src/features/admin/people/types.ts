@@ -1,5 +1,5 @@
 /**
- * Phase 16 group A: advocates, verification, clients and deletion requests (mirrors `App\Services\People\PeoplePayloads`).
+ * Phase 16 group A: advocates, verification and clients (mirrors `App\Services\People\PeoplePayloads`).
  * Account-level data and counts only; verification is always manual (`method: 'manual'`).
  */
 
@@ -14,11 +14,6 @@ export const ACCESS_FILTERS = ['complimentary_lifetime', 'complimentary_temporar
 
 export const VERIFICATION_REQUEST_STATUSES = ['submitted', 'needs_info', 'approved', 'rejected', 'cancelled'] as const
 export type VerificationRequestStatus = (typeof VERIFICATION_REQUEST_STATUSES)[number]
-
-export const VERIFICATION_DOCUMENT_KINDS = ['enrollment_certificate', 'bar_id_card', 'practice_certificate', 'other'] as const
-
-export const DELETION_STATUSES = ['pending', 'approved', 'declined', 'cancelled'] as const
-export type DeletionRequestStatus = (typeof DELETION_STATUSES)[number]
 
 export type PeopleKind = 'advocates' | 'clients'
 
@@ -161,22 +156,11 @@ export interface AdminVerificationDetail extends AdminVerificationRequest {
   history: VerificationRequest[]
 }
 
+/** The account holder closed the account (it is deactivated at once; nothing is erased). */
 export interface DeletionRequest {
   uuid: string
-  status: DeletionRequestStatus
   reason: string | null
-  response: string | null
   requested_at: string | null
-  decided_at: string | null
-  cancelled_at: string | null
-  /** Always false: approval deactivates the account, nothing is erased. */
-  erases_data: false
-}
-
-export interface AdminDeletionRequest extends DeletionRequest {
-  role: string
-  account: PersonAccount | null
-  decided_by: PersonRef | null
 }
 
 interface PersonDetailCommon {

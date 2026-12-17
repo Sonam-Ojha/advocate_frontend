@@ -3,7 +3,6 @@ import { adminConsoleKeys, queryString } from '@/features/admin/queries'
 import type { AdminSearchResult } from '@/features/admin/search'
 import { adminAiKeys } from '@/features/ai/adminQueries'
 import { authKeys } from '@/features/auth/context'
-import { adminBillingKeys } from '@/features/billing/adminQueries'
 import type { Paginated } from '@/features/practice/types'
 import { apiEnvelope, apiRequest } from '@/lib/api/client'
 import type {
@@ -144,5 +143,3 @@ export function usePlatformWrite<V>(request: (vars: V) => { path: string; method
 
 /** Lists that change with an AI limit or adjustment. */
 export const AI_ADMIN_KEYS: QueryKey[] = [adminAiKeys.all]
-/** Lists that change with a complimentary access change. */
-export const BILLING_ADMIN_KEYS: QueryKey[] = [adminBillingKeys.all]

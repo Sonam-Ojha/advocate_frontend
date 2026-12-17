@@ -4,9 +4,7 @@ import type { Paginated } from '@/features/practice/types'
 import { apiEnvelope, apiRequest } from '@/lib/api/client'
 import { adminConsoleKeys, queryString } from '../queries'
 import type {
-  AdminDeletionRequest,
   AdminVerificationDetail,
-  AdminVerificationRequest,
   AdvocateDetail,
   AdvocateRow,
   BulkResult,
@@ -23,7 +21,6 @@ export const adminPeopleKeys = {
   detail: (kind: PeopleKind, uuid: string) => ['admin-console', 'people', kind, 'detail', uuid] as const,
   verification: (filters: object) => ['admin-console', 'people', 'verification', 'list', filters] as const,
   verificationRequest: (uuid: string) => ['admin-console', 'people', 'verification', 'detail', uuid] as const,
-  deletions: (kind: PeopleKind, filters: object) => ['admin-console', 'people', kind, 'deletions', filters] as const,
 }
 
 export const PER_PAGE = 20
@@ -58,34 +55,11 @@ export interface VerificationQueueFilters {
   page?: number
 }
 
-export function useVerificationQueue(filters: VerificationQueueFilters) {
-  return useQuery({
-    queryKey: adminPeopleKeys.verification(filters),
-    queryFn: () =>
-      apiRequest<Paginated<AdminVerificationRequest> & { counts: Record<string, number>; method: 'manual' }>(
-        `/admin/verification${queryString({ ...filters, per_page: PER_PAGE })}`,
-      ),
-    placeholderData: keepPreviousData,
-  })
-}
-
 export function useVerificationRequest(uuid: string) {
   return useQuery({
     queryKey: adminPeopleKeys.verificationRequest(uuid),
     queryFn: () => apiRequest<AdminVerificationDetail>(`/admin/verification/${uuid}`),
     enabled: uuid !== '',
-  })
-}
-
-export function useDeletionRequests(kind: PeopleKind, filters: { status?: string; page?: number }, enabled: boolean) {
-  return useQuery({
-    queryKey: adminPeopleKeys.deletions(kind, filters),
-    queryFn: () =>
-      apiRequest<Paginated<AdminDeletionRequest> & { counts: Record<string, number> }>(
-        `/admin/${kind}/deletion-requests${queryString({ ...filters, per_page: PER_PAGE })}`,
-      ),
-    placeholderData: keepPreviousData,
-    enabled,
   })
 }
 

@@ -11,7 +11,6 @@ import {
   Scale,
   UserPlus,
   Users,
-  UserX,
   type LucideIcon,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -43,7 +42,6 @@ interface DashboardPayload {
     people?: { advocate?: PeopleCounts; client?: PeopleCounts; registrations: Partial<Record<'advocate' | 'client', { date: string; count: number }[]>> }
     locations?: { with_location: number; states: { name: string; count: number }[]; cities: { name: string; count: number }[] }
     verification?: { submitted: number; needs_info: number; approved_in_range: number }
-    deletion?: { pending: number }
     support?: { open: number; waiting_for_user: number; created_in_range: number }
     feedback?: { new: number; created_in_range: number }
     moderation?: { open_reports: number; reports_in_range: number }
@@ -179,7 +177,7 @@ export function AdminDashboardPage() {
             </section>
           ) : null}
 
-          {s.verification || s.deletion || s.support || s.feedback || s.moderation ? (
+          {s.verification || s.support || s.feedback || s.moderation ? (
             <section aria-labelledby="dash-queues" className="flex flex-col gap-4">
               <h2 id="dash-queues" className="text-lg font-semibold text-foreground">
                 {t('adminDashboard.sections.queues')}
@@ -188,7 +186,6 @@ export function AdminDashboardPage() {
                 {s.verification ? (
                   <Figure label={t('adminDashboard.pendingVerification')} value={number(s.verification.submitted)} icon={BadgeCheck} tone="warning" to={paths.admin.verification} foot={t('adminDashboard.needsInfo', { count: s.verification.needs_info })} />
                 ) : null}
-                {s.deletion ? <Figure label={t('adminDashboard.pendingDeletion')} value={number(s.deletion.pending)} icon={UserX} tone="danger" to={paths.admin.deletionRequests} /> : null}
                 {s.support ? (
                   <Figure label={t('adminDashboard.openTickets')} value={number(s.support.open)} icon={LifeBuoy} tone="primary" to={paths.admin.support} foot={t('adminDashboard.waitingForUser', { count: s.support.waiting_for_user })} />
                 ) : null}

@@ -28,13 +28,11 @@ let status: RealtimeStatus = 'off'
 let everConnected = false
 const listeners = new Set<Listener>()
 const reconnectListeners = new Set<() => void>()
-/** Tests can switch real-time on with a fake connection factory. */
-let factory: ((config: RealtimeConfig) => Echo<'reverb'>) | null = null
 
 function readConfig(): RealtimeConfig | null {
   const env = import.meta.env
   // Never in unit tests: they would try to open a socket.
-  if (env.MODE === 'test' && factory === null) return null
+  if (env.MODE === 'test') return null
   const key = env.VITE_REVERB_APP_KEY?.trim()
   if (!key) return null
   const scheme = env.VITE_REVERB_SCHEME?.trim() || 'http'
@@ -58,7 +56,6 @@ function setStatus(next: RealtimeStatus) {
 }
 
 async function create(config: RealtimeConfig): Promise<Echo<'reverb'>> {
-  if (factory) return factory(config)
   const [{ default: EchoClass }, { default: Pusher }] = await Promise.all([import('laravel-echo'), import('pusher-js')])
   return new EchoClass({
     broadcaster: 'reverb',
@@ -185,8 +182,3 @@ export function listenPrivate(channel: string, handlers: EventHandlers): () => v
   }
 }
 
-/** Test hook: a fake connection factory (null restores the default). */
-export function setRealtimeFactoryForTests(next: ((config: RealtimeConfig) => Echo<'reverb'>) | null): void {
-  disconnectRealtime()
-  factory = next
-}

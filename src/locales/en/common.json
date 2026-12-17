@@ -198,7 +198,8 @@
       "point3": "Clients follow their own cases, documents and fees in the mobile app.",
       "footer": "Available in English and Hindi.",
       "secure": "Secure sign-in. Your practice data stays private."
-    }
+    },
+    "adminSignInLink": "Open the administrator sign-in"
   },
   "account": {
     "title": "Settings",

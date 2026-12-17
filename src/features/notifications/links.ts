@@ -36,9 +36,8 @@ export function notificationHref(link: NotificationLink | null | undefined, port
   }
   if (portal !== 'advocate') return null
   switch (link.type) {
-    // Phase 16: verification decisions and deletion request answers are shown in the advocate's settings.
+    // Phase 16: verification decisions are shown in the advocate's settings.
     case 'verification':
-    case 'deletion_request':
       return paths.advocate.settings
     case 'chat':
     case 'conversation':

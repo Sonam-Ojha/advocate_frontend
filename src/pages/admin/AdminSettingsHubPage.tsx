@@ -6,22 +6,24 @@ import { AccountSettingsPage } from '@/pages/account/AccountSettingsPage'
 import { AdminAuditPage } from '@/pages/admin/AdminAuditPage'
 import { AdminRolesPage } from '@/pages/admin/AdminRolesPage'
 import { AdminsPage } from '@/pages/admin/AdminsPage'
+import { AppVersionsPage } from '@/pages/admin/AppControlPage'
 import { IntegrationsPage } from '@/pages/admin/IntegrationsPage'
 
-const TABS = ['admins', 'roles', 'integrations', 'audit', 'account'] as const
+const TABS = ['admins', 'roles', 'integrations', 'versions', 'audit', 'account'] as const
 type SettingsTab = (typeof TABS)[number]
 
 const LABEL_KEYS: Record<SettingsTab, string> = {
   admins: 'adminNav.admins',
   roles: 'adminNav.roles',
   integrations: 'adminControlNav.integrations',
+  versions: 'adminControl.app.versions.title',
   audit: 'adminNav.audit',
   account: 'nav.settings',
 }
 
 /**
  * Super Admin: one Settings page with tabs (the tab lives in `?tab=`): admins, roles and permissions,
- * integrations, audit log and the account settings. A tab is listed only when the admin may open it
+ * integrations, app versions, audit log and the account settings. A tab is listed only when the admin may open it
  * (the server still decides); each tab is the page that used to have its own sidebar entry.
  */
 export function AdminSettingsHubPage() {
@@ -33,6 +35,7 @@ export function AdminSettingsHubPage() {
     admins: can('admins.view'),
     roles: can('roles.view'),
     integrations: can('integrations.view'),
+    versions: can('app_control.view'),
     audit: can('audit.view'),
     account: true,
   }
@@ -56,6 +59,8 @@ export function AdminSettingsHubPage() {
           <AdminRolesPage />
         ) : tab === 'integrations' ? (
           <IntegrationsPage />
+        ) : tab === 'versions' ? (
+          <AppVersionsPage />
         ) : tab === 'audit' ? (
           <AdminAuditPage />
         ) : (

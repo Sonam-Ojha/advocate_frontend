@@ -35,7 +35,6 @@
     "pendingVerification": "सत्यापन अनुरोध",
     "needsInfo_one": "{{count}} अधिक जानकारी की प्रतीक्षा में",
     "needsInfo_other": "{{count}} अधिक जानकारी की प्रतीक्षा में",
-    "pendingDeletion": "खाता हटाने के अनुरोध",
     "openTickets": "खुले सहायता टिकट",
     "waitingForUser_one": "{{count}} उपयोगकर्ता की प्रतीक्षा में",
     "waitingForUser_other": "{{count}} उपयोगकर्ता की प्रतीक्षा में",

@@ -1,11 +1,3 @@
-/**
- * Phase 16 module group B (web-only): feature control, the complimentary access list and the AI management additions.
- * Contracts: docs/FEATURE_CONTROL.md, docs/COMPLIMENTARY_ACCESS.md, docs/AI_MANAGEMENT.md.
- */
-
-/** Features the server enforces, so the console may switch them (`FeatureGate::CONTROLLABLE`). */
-export const CONTROLLABLE_FEATURES = ['ai_assistant', 'billing', 'network', 'court_tracker', 'messaging', 'community'] as const
-
 export type FeatureOverrideScope = 'user' | 'role' | 'plan'
 export const OVERRIDE_SCOPES: FeatureOverrideScope[] = ['user', 'role', 'plan']
 
@@ -64,12 +56,6 @@ export interface AdminFeatureChange {
 export interface AdminFeaturePreview {
   user: { uuid: string; name: string; roles: string[] }
   features: { key: string; name: string; enabled: boolean; reason: 'disabled' | 'restricted' | 'verification_required' | null; source: string }[]
-}
-
-export interface FeatureSettingInput {
-  enabled?: boolean | null
-  requires_verification?: boolean
-  reason: string
 }
 
 export interface FeatureOverrideInput {

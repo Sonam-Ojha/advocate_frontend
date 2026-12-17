@@ -4,8 +4,6 @@ import type { Task } from '@/features/tasks/types'
 import { makeUser } from './utils'
 
 export const advocateUser = (overrides = {}) => makeUser(['advocate'], ['portal.advocate.access'], { name: 'Asha Verma', ...overrides })
-export const clientUser = (overrides = {}) => makeUser(['client'], ['portal.client.access'], { name: 'Ravi Kumar', ...overrides })
-
 export function makeHearing(overrides: Partial<Hearing> = {}): Hearing {
   return {
     uuid: 'hearing-1',
