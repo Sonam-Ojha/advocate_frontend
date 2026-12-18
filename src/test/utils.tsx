@@ -40,7 +40,6 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
   features: ['view', 'edit'],
   complimentary: ['view', 'create', 'edit'],
   ai: ['view', 'edit'],
-  announcements: ['view', 'create', 'edit', 'delete'],
   moderation: ['view', 'edit', 'suspend'],
   support: ['view', 'edit'],
   feedback: ['view', 'edit'],
@@ -61,7 +60,6 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
   reports: ['view', 'edit'],
   // Phase 18
   app_control: ['view', 'edit'],
-  feature_board: ['view', 'edit'],
   notifications: ['view', 'create', 'send'],
   integrations: ['view', 'edit'],
   // Phase 19

@@ -1,10 +1,8 @@
 /**
- * Phase 16, group C — the user side (advocates and clients): announcements meant for me, my support tickets, my feedback
- * (mirrors the user shapes of `App\Services\{Announcements,SupportTickets,Feedback}\*Payloads`).
+ * Phase 16, group C — the user side (advocates and clients): my support tickets, my feedback
+ * (mirrors the user shapes of `App\Services\{SupportTickets,Feedback}\*Payloads`).
  */
 import type {
-  AnnouncementPriority,
-  AnnouncementType,
   FeedbackCategory,
   FeedbackStatus,
   FeedbackType,
@@ -18,26 +16,6 @@ export type { FeedbackUserItem } from '@/features/admin/content/types'
 
 /** The website has no client portal (#190): clients use the mobile app, which keeps its own client screens. */
 export type ContentPortal = 'advocate'
-
-export interface UserAnnouncement {
-  uuid: string
-  type: AnnouncementType
-  type_label: string
-  priority: AnnouncementPriority
-  title: string
-  body: string
-  content_locale: 'en' | 'hi'
-  starts_at: string | null
-  ends_at: string | null
-  published_at: string | null
-  requires_acknowledgement: boolean
-  dismissible: boolean
-  seen_at: string | null
-  acknowledged_at: string | null
-  /** Phase 18: where it appears (card / banner / one-time pop-up) and an optional https link. */
-  placement?: 'card' | 'banner' | 'popup'
-  link?: { url: string; label: string } | null
-}
 
 export interface UserTicketSummary {
   uuid: string

@@ -129,18 +129,13 @@ export const paths = {
     notifications: '/advocate/notifications',
     /** Phase 15: help and support. */
     help: '/advocate/help',
-    /** Phase 16: live announcements, my support tickets and my feedback (linked from Help). */
-    announcements: '/advocate/announcements',
+    /** Phase 16: my support tickets and my feedback (linked from Help). */
     support: '/advocate/support',
     newSupportTicket: '/advocate/support/new',
     supportTicket: (uuid: string) => `/advocate/support/${uuid}`,
     feedback: '/advocate/feedback',
-    // Phase 18: the feature board (vote on requested features, see what is coming).
-    featureBoard: '/advocate/feature-board',
     newFeedback: '/advocate/feedback/new',
     feedbackItem: (uuid: string) => `/advocate/feedback/${uuid}`,
-    /** Phase 16: my moderation appeals (restrictions and removed posts or comments). */
-    appeals: '/advocate/appeals',
     /** Phase 17 group C: "Invite and earn" — my platform referral code, invites and rewards (not the case referrals above). */
     invite: '/advocate/invite',
   },
@@ -176,23 +171,17 @@ export const paths = {
     features: '/admin/features',
     // Phase 18: remote configuration and platform control.
     appControl: '/admin/app-control',
-    featureBoard: '/admin/feature-board',
-    featureRequest: (uuid: string) => `/admin/feature-board/${uuid}`,
     campaigns: (tab?: string) => (tab ? `/admin/campaigns?tab=${tab}` : '/admin/campaigns'),
     campaignNew: '/admin/campaigns/new',
     campaign: (uuid: string) => `/admin/campaigns/${uuid}`,
     integrations: '/admin/settings?tab=integrations',
     complimentary: '/admin/complimentary',
-    announcements: '/admin/announcements',
-    announcement: (uuid: string) => `/admin/announcements/${uuid}`,
     pages: '/admin/pages',
     page: (key: string) => `/admin/pages/${key}`,
     support: '/admin/support',
     supportTicket: (uuid: string) => `/admin/support/${uuid}`,
     feedback: '/admin/feedback',
     feedbackItem: (uuid: string) => `/admin/feedback/${uuid}`,
-    appeals: '/admin/moderation/appeals',
-    appeal: (uuid: string) => `/admin/moderation/appeals/${uuid}`,
     admins: '/admin/settings?tab=admins',
     roles: '/admin/settings?tab=roles',
     audit: '/admin/settings?tab=audit',

@@ -1,105 +1,11 @@
 /**
- * Phase 16, group C: content and support in the Super Admin console — announcements, support tickets, feedback and CMS
- * pages (mirrors `App\Services\{Announcements,SupportTickets,Feedback,Cms}\*Payloads` admin shapes).
+ * Phase 16, group C: content and support in the Super Admin console — support tickets, feedback and CMS
+ * pages (mirrors `App\Services\{SupportTickets,Feedback,Cms}\*Payloads` admin shapes).
  */
-
-export const ANNOUNCEMENT_TYPES = ['general', 'feature', 'maintenance', 'policy', 'security', 'event', 'promotion'] as const
-/** Phase 18: where an announcement appears. */
-export const ANNOUNCEMENT_PLACEMENTS = ['card', 'banner', 'popup'] as const
-export type AnnouncementPlacement = (typeof ANNOUNCEMENT_PLACEMENTS)[number]
-export type AnnouncementType = (typeof ANNOUNCEMENT_TYPES)[number]
-export const ANNOUNCEMENT_PRIORITIES = ['low', 'normal', 'high', 'critical'] as const
-export type AnnouncementPriority = (typeof ANNOUNCEMENT_PRIORITIES)[number]
-export const ANNOUNCEMENT_STATES = ['draft', 'scheduled', 'active', 'ended', 'archived'] as const
-export type AnnouncementState = (typeof ANNOUNCEMENT_STATES)[number]
-export const ANNOUNCEMENT_ROLES = ['advocate', 'client'] as const
-export type AnnouncementRole = (typeof ANNOUNCEMENT_ROLES)[number]
 
 export interface PersonRef {
   uuid: string
   name: string
-}
-
-export interface AdminAnnouncement {
-  uuid: string
-  type: AnnouncementType
-  priority: AnnouncementPriority
-  status: 'draft' | 'published' | 'archived'
-  state: AnnouncementState
-  title_en: string
-  title_hi: string | null
-  body_en: string
-  body_hi: string | null
-  audience: {
-    roles: AnnouncementRole[]
-    plans: { uuid: string; name: string | null; code: string | null }[]
-    verified_only: boolean
-  }
-  starts_at: string | null
-  ends_at: string | null
-  requires_acknowledgement: boolean
-  dismissible: boolean
-  notify: boolean
-  placement: AnnouncementPlacement
-  link_url: string | null
-  link_label_en: string | null
-  link_label_hi: string | null
-  notification_queued_at: string | null
-  published_at: string | null
-  published_by: PersonRef | null
-  archived_at: string | null
-  created_by: PersonRef | null
-  created_at: string | null
-  updated_at: string | null
-}
-
-export interface AnnouncementStats {
-  audience_estimate: number
-  seen: number
-  acknowledged: number
-  dismissed: number
-}
-
-export interface AdminAnnouncementDetail extends AdminAnnouncement {
-  stats?: AnnouncementStats
-}
-
-/** What a user receives (one language), as returned by the preview. */
-export interface AnnouncementPreviewItem {
-  uuid: string
-  type: AnnouncementType
-  type_label: string
-  priority: AnnouncementPriority
-  title: string
-  body: string
-  content_locale: 'en' | 'hi'
-}
-
-export interface AnnouncementPreview {
-  state: AnnouncementState
-  locales: { en: AnnouncementPreviewItem; hi: AnnouncementPreviewItem }
-  audience_estimate: number
-}
-
-export interface AnnouncementInput {
-  type: AnnouncementType
-  priority: AnnouncementPriority
-  title_en: string
-  title_hi: string | null
-  body_en: string
-  body_hi: string | null
-  audience_roles: AnnouncementRole[]
-  audience_plans: string[]
-  verified_only: boolean
-  requires_acknowledgement: boolean
-  dismissible: boolean
-  notify: boolean
-  starts_at: string | null
-  ends_at: string | null
-  placement: AnnouncementPlacement
-  link_url: string | null
-  link_label_en: string | null
-  link_label_hi: string | null
 }
 
 // ── Support tickets ──

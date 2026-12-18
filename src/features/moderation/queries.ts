@@ -3,8 +3,6 @@ import { apiRequest } from '@/lib/api/client'
 import type {
   ModAction,
   ModActivity,
-  ModAppeal,
-  ModAppealList,
   ModModerator,
   ModPriority,
   ModQueueState,
@@ -33,8 +31,6 @@ export const moderationKeys = {
   categories: ['moderation', 'categories'] as const,
   moderators: ['moderation', 'moderators'] as const,
   activity: (range: { from: string; to: string }) => ['moderation', 'activity', range] as const,
-  appeals: (params: Record<string, string | number>) => ['moderation', 'appeals', params] as const,
-  appeal: (uuid: string) => ['moderation', 'appeal', uuid] as const,
 }
 
 function query(params: Record<string, string | number | undefined>): string {
@@ -156,7 +152,7 @@ export function useSaveCategory() {
   })
 }
 
-// ── Phase 16: priority, assignment, moderator activity, appeals ──
+// ── Phase 16: priority, assignment, moderator activity ──
 
 /** Active admins who may act on reports (assignment targets). */
 export function useModerators(enabled = true) {
@@ -192,25 +188,5 @@ export function useModActivity(range: { from: string; to: string }) {
     queryKey: moderationKeys.activity(range),
     queryFn: () => apiRequest<ModActivity>(`/admin/moderation/activity${query(range)}`),
     placeholderData: keepPreviousData,
-  })
-}
-
-export function useModAppeals(params: { status: string; subject: string; page: number }) {
-  return useQuery({
-    queryKey: moderationKeys.appeals(params),
-    queryFn: () => apiRequest<ModAppealList>(`/admin/moderation/appeals${query(params)}`),
-    placeholderData: keepPreviousData,
-  })
-}
-
-export function useModAppeal(uuid: string) {
-  return useQuery({ queryKey: moderationKeys.appeal(uuid), queryFn: () => apiRequest<ModAppeal>(`/admin/moderation/appeals/${uuid}`), retry: false })
-}
-
-export function useDecideAppeal(uuid: string) {
-  const invalidate = useInvalidateAll()
-  return useMutation({
-    mutationFn: (input: { decision: 'upheld' | 'overturned'; reason: string }) => apiRequest<ModAppeal>(`/admin/moderation/appeals/${uuid}/decide`, { method: 'POST', body: input }),
-    onSuccess: invalidate,
   })
 }

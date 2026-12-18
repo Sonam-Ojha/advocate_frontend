@@ -1,36 +1,4 @@
 {
-  "featureBoard": {
-    "title": "Feature board",
-    "description": "Vote for the features you want next and see what is coming soon.",
-    "comingSoon": "Coming soon",
-    "comingSoonHelp": "Features being prepared now.",
-    "all": "All requests",
-    "sortLabel": "Order",
-    "sort": {
-      "top": "Most votes",
-      "new": "Newest"
-    },
-    "statusLabel": "Status",
-    "anyStatus": "Any status",
-    "statuses": {
-      "open": "Open",
-      "planned": "Planned",
-      "in_progress": "In progress",
-      "released": "Released"
-    },
-    "expected": "Expected {{date}}",
-    "votes_one": "{{count}} vote",
-    "votes_other": "{{count}} votes",
-    "vote": "Vote",
-    "voted": "Voted",
-    "voteFor": "Vote for {{title}}",
-    "removeVote": "Remove your vote for {{title}}",
-    "closed": "Voting closed",
-    "empty": "Nothing here yet",
-    "emptyHelp": "When the team adds feature requests, you can vote on them here.",
-    "suggest": "Suggest a feature",
-    "listLabel": "Feature requests"
-  },
   "platformNotice": {
     "maintenanceTitle": "We are carrying out maintenance",
     "maintenanceDefault": "The service is temporarily unavailable while we carry out maintenance. Please try again shortly.",

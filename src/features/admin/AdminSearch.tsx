@@ -12,7 +12,7 @@ import { adminResultHref, type AdminSearchResult } from './search'
 
 /**
  * Phase 16: the console's header search (Ctrl/⌘ K). Jumps to a module the admin may open, and searches accounts,
- * tickets, feedback and announcements through the server (which applies the admin's permissions per type).
+ * tickets and feedback through the server (which applies the admin's permissions per type).
  */
 export function AdminSearch({ items }: { items: NavItem[] }) {
   const { t } = useTranslation()

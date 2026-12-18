@@ -12,7 +12,7 @@ type Portal = 'advocate' | 'admin' // no client portal on the website (#190)
 export function notificationHref(link: NotificationLink | null | undefined, portal: Portal): string | null {
   if (!link) return null
   const id = (key: string) => (typeof link[key] === 'string' && link[key] !== '' ? link[key] : null)
-  // Phase 16 (group C): announcements, my support tickets and my feedback (advocates and clients); a ticket in the console.
+  // Phase 16 (group C): my support tickets and my feedback (advocates and clients); a ticket in the console.
   if (portal === 'admin') {
     if (link.type === 'admin_support_ticket' && id('ticket')) return paths.admin.supportTicket(id('ticket')!)
     // Phase 17 (D18): a scheduled business report is ready (download from the run history).
@@ -24,16 +24,11 @@ export function notificationHref(link: NotificationLink | null | undefined, port
     // Phase 19 (W1): a new sign-in or repeated failed sign-ins (`security_new_sign_in`, `security_failed_attempts`) open the
     // devices and sessions list in the settings.
     if (link.type === 'account_security') return `${paths[portal].settings}#devices`
-    if (link.type === 'announcement') return paths[portal].announcements
     if (link.type === 'support_ticket' && id('ticket')) return paths[portal].supportTicket(id('ticket')!)
     if (link.type === 'feedback' && id('feedback')) return paths[portal].feedbackItem(id('feedback')!)
   }
-  // Phase 16 (group D): appeal decisions (advocates and clients); library entries published or waiting for approval (console).
-  if (portal === 'admin') {
-    if (link.type === 'legal_source' || link.type === 'legal_library') return paths.admin.aiLibrary
-  } else if (link.type === 'appeal') {
-    return paths[portal].appeals
-  }
+  // Phase 16 (group D): library entries published or waiting for approval (console).
+  if (portal === 'admin' && (link.type === 'legal_source' || link.type === 'legal_library')) return paths.admin.aiLibrary
   if (portal !== 'advocate') return null
   switch (link.type) {
     // Phase 16: verification decisions are shown in the advocate's settings.

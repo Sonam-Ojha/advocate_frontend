@@ -1,8 +1,6 @@
-import type { CampaignAudience, CampaignChannel, CampaignStatus, FeatureAudience, FeatureRequestStatus } from './types'
+import type { CampaignAudience, CampaignChannel, CampaignStatus } from './types'
 
 /** Phase 18 console constants (shared by the components and pages). */
-export const BOARD_STATUSES: FeatureRequestStatus[] = ['open', 'planned', 'in_progress', 'released', 'declined', 'merged']
-export const AUDIENCES: FeatureAudience[] = ['both', 'advocates', 'clients']
 
 export const CAMPAIGN_STATUSES: CampaignStatus[] = ['draft', 'scheduled', 'sending', 'sent', 'cancelled']
 export const CAMPAIGN_AUDIENCES: CampaignAudience[] = ['all', 'advocates', 'clients', 'selected']

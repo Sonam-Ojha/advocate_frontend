@@ -1,4 +1,4 @@
-/** Phase 18 console types (web only): app control, feature board, campaigns, integrations. Mirrors the Laravel payloads. */
+/** Phase 18 console types (web only): app control, campaigns, integrations. Mirrors the Laravel payloads. */
 
 export type SettingType = 'bool' | 'text' | 'datetime' | 'version' | 'url' | 'email' | 'phone'
 
@@ -23,43 +23,6 @@ export interface PublicAppSettings {
   versions: Record<'android' | 'ios', { minimum: string | null; latest: string | null; store_url: string | null }> & { message: { en: string | null; hi: string | null } }
   registration: { advocates: boolean; clients: boolean }
   support: { email: string | null; phone: string | null; whatsapp: string | null; hours: { en: string | null; hi: string | null } }
-}
-
-// ── Feature board ──
-
-export type FeatureRequestStatus = 'open' | 'planned' | 'in_progress' | 'released' | 'declined' | 'merged'
-export type FeatureAudience = 'advocates' | 'clients' | 'both'
-
-export interface AdminFeatureRequest {
-  uuid: string
-  title: string
-  description: string | null
-  status: FeatureRequestStatus
-  coming_soon: boolean
-  expected: string | null
-  votes: number
-  voted: boolean
-  votable: boolean
-  released_at: string | null
-  title_en: string
-  title_hi: string | null
-  description_en: string | null
-  description_hi: string | null
-  audience: FeatureAudience
-  merged_into: string | null
-  source_feedback: { uuid: string; title: string } | null
-  created_at: string | null
-  updated_at: string | null
-  votes_by_role?: { advocates: number; clients: number }
-}
-
-export interface FeatureBoardSummary {
-  open: number
-  planned: number
-  in_progress: number
-  released: number
-  coming_soon: number
-  votes: number
 }
 
 export interface FeatureMatrix {

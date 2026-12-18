@@ -8,7 +8,6 @@ import { SUPPORTED_LOCALES } from '@/config/locales'
 import { accountApi, type Device } from '@/features/auth/api'
 import { ChatPrivacyCard, FontSizeCard } from '@/features/account/DisplayCards'
 import { AdminInvitationsCard } from '@/features/admin/AdminInvitationsCard'
-import { AppealsSettingsCard } from '@/features/appeals/AppealsPage'
 import { PeopleAccountCards } from '@/features/people/AccountCards'
 import { InviteSettingsCard } from '@/features/referrals/InviteSettingsCard'
 import { EmailVerificationCard } from '@/features/auth/EmailVerificationCard'
@@ -49,7 +48,6 @@ export function AccountSettingsPage() {
         <div className="flex flex-col gap-6">
           <FontSizeCard />
           {advocate ? <OnboardingCard portal="advocate" /> : null}
-          {advocate ? <AppealsSettingsCard portal="advocate" /> : null}
           {advocate ? <InviteSettingsCard portal="advocate" /> : null}
           <PasswordCard user={user} />
           <DevicesCard user={user} />

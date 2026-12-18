@@ -156,20 +156,15 @@ export const routes: RouteObject[] = [
           { path: 'search', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateSearchPage }) },
           { path: 'notifications', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateNotificationsPage }) },
           { path: 'help', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateHelpPage }) },
-          // Phase 16 (group C): announcements, support tickets and feedback.
-          { path: 'announcements', lazy: async () => ({ Component: (await import('@/pages/portal/AnnouncementsPages')).AdvocateAnnouncementsPage }) },
+          // Phase 16 (group C): support tickets and feedback.
           { path: 'support', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateSupportPage }) },
           { path: 'support/new', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateNewTicketPage }) },
           { path: 'support/:uuid', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateTicketPage }) },
           { path: 'feedback', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateFeedbackPage }) },
           { path: 'feedback/new', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateNewFeedbackPage }) },
           { path: 'feedback/:uuid', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateFeedbackItemPage }) },
-          // Phase 16: my moderation appeals.
-          { path: 'appeals', lazy: async () => ({ Component: (await import('@/pages/portal/AppealsPages')).AdvocateAppealsPage }) },
           // Phase 17 group C: "Invite and earn" (platform referral program; not the case referrals).
           { path: 'invite', lazy: async () => ({ Component: (await import('@/pages/portal/InvitePages')).AdvocateInvitePage }) },
-          // Phase 18: the feature board.
-          { path: 'feature-board', lazy: async () => ({ Component: (await import('@/pages/advocate/FeatureBoardPage')).FeatureBoardPage }) },
         ],
       },
       {
@@ -184,8 +179,6 @@ export const routes: RouteObject[] = [
           { path: 'complimentary', lazy: async () => ({ Component: (await import('@/pages/admin/ComplimentaryPage')).ComplimentaryPage }) },
           // Phase 18: remote configuration and platform control (docs/PHASE_18_PLAN.md).
           { path: 'app-control', lazy: async () => ({ Component: (await import('@/pages/admin/AppControlPage')).AppControlPage }) },
-          { path: 'feature-board', lazy: async () => ({ Component: (await import('@/pages/admin/FeatureBoardAdminPage')).FeatureBoardAdminPage }) },
-          { path: 'feature-board/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/FeatureRequestPage')).FeatureRequestPage }) },
           { path: 'campaigns', lazy: async () => ({ Component: (await import('@/pages/admin/CampaignsPage')).CampaignsPage }) },
           { path: 'campaigns/new', lazy: async () => ({ Component: (await import('@/pages/admin/CampaignPage')).CampaignPage }) },
           { path: 'campaigns/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/CampaignPage')).CampaignPage }) },
@@ -245,9 +238,7 @@ export const routes: RouteObject[] = [
           { path: 'admins', element: <Navigate to={paths.admin.admins} replace /> },
           { path: 'roles', element: <Navigate to={paths.admin.roles} replace /> },
           { path: 'audit', element: <Navigate to={paths.admin.audit} replace /> },
-          // Phase 16 (group C): announcements, support tickets, feedback, content pages.
-          { path: 'announcements', lazy: async () => ({ Component: (await import('@/pages/admin/AdminAnnouncementsPage')).AdminAnnouncementsPage }) },
-          { path: 'announcements/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/AdminAnnouncementPage')).AdminAnnouncementPage }) },
+          // Phase 16 (group C): support tickets, feedback, content pages.
           { path: 'support', lazy: async () => ({ Component: (await import('@/pages/admin/SupportTicketsPage')).SupportTicketsPage }) },
           { path: 'support/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/SupportTicketPage')).SupportTicketPage }) },
           { path: 'feedback', lazy: async () => ({ Component: (await import('@/pages/admin/FeedbackListPage')).FeedbackListPage }) },
@@ -262,12 +253,6 @@ export const routes: RouteObject[] = [
           { path: 'billing', lazy: async () => ({ Component: (await import('@/pages/admin/BillingPage')).BillingPage }), },
           { path: 'courts', lazy: async () => ({ Component: (await import('@/pages/admin/CourtsPage')).CourtsPage }), },
           { path: 'moderation', lazy: async () => ({ Component: (await import('@/pages/admin/ModerationPage')).ModerationPage }), },
-          // Phase 16: appeals are a tab of the moderation page; one appeal has its own page.
-          { path: 'moderation/appeals', element: <Navigate to={paths.admin.moderation('appeals')} replace /> },
-          {
-            path: 'moderation/appeals/:uuid',
-            lazy: async () => ({ Component: (await import('@/pages/admin/ModerationAppealPage')).ModerationAppealPage }),
-          },
           {
             path: 'moderation/reports/:uuid',
             lazy: async () => ({ Component: (await import('@/pages/admin/ModerationReportPage')).ModerationReportPage }),

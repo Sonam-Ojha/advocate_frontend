@@ -178,14 +178,12 @@ describe('Super Admin console (Phase 16)', () => {
     const base = { admin: { uuid: 'u-1', name: 'Asha Rao', email: 'asha@example.test' }, admin_level: 'admin' as const, admin_role: 'support_admin', target_type: null, target_uuid: null, changes: null, reason: null, result: 'succeeded' as const, request_id: null, ip_address: null, created_at: '2026-12-12T06:00:00+00:00' }
     const entries: AdminAuditEntry[] = [
       { ...base, uuid: 'e-1', action: 'support.note', module: 'support' },
-      { ...base, uuid: 'e-2', action: 'moderation.appeal.upheld', module: 'moderation' },
       { ...base, uuid: 'e-3', action: 'api.v1.admin.ai.providers.update', module: 'ai' },
       { ...base, uuid: 'e-4', action: 'unknown.thing', module: 'support' },
     ]
     mockApi(({ path }) => (path === '/admin/audit' ? ok({ ...paged(entries), modules: ['support'] }) : undefined))
     renderRoute('/admin/audit', makeUser(['super_admin'], [], { admin: summary(['dashboard.view', 'audit.view']) }))
     expect(await screen.findByRole('button', { name: 'Support: Added an internal note' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Moderation: Appeal refused (decision upheld)' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'AI management: Changed' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'unknown.thing' })).toBeInTheDocument()
   })

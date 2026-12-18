@@ -35,20 +35,20 @@ import { useAdminAccess } from '@/features/admin/access'
 import { HistoryList } from '@/features/moderation/components'
 import { reportStatusTone } from '@/features/moderation/format'
 import { useModCategories, useModerators, useModGuidelines, useModHistory, useModOverview, useModPosts, useModReports, useSaveCategory, useSaveGuidelines, useSetPost } from '@/features/moderation/queries'
-import { ActivityPanel, AppealsPanel, PriorityBadge } from '@/features/moderation/queue'
+import { ActivityPanel, PriorityBadge } from '@/features/moderation/queue'
 import { REPORT_PRIORITIES, type ModCategory, type ModGuidelines, type ModPost, type ModReport } from '@/features/moderation/types'
 import { useDebouncedValue } from '@/features/practice/hooks'
 import { paths } from '@/routes/paths'
 
-const TABS = ['overview', 'reports', 'appeals', 'posts', 'users', 'history', 'activity', 'guidelines', 'categories'] as const
+const TABS = ['overview', 'reports', 'posts', 'users', 'history', 'activity', 'guidelines', 'categories'] as const
 type ModerationTab = (typeof TABS)[number]
 const SUBJECTS = ['message', 'post', 'comment', 'user', 'group'] as const
 
 /**
  * Super Admin: community moderation (Phase 14). Reports, posts, people's records, the audit history,
  * guidelines (en + hi) and categories. There is no page for reading private conversations: a report
- * carries only a copy of the reported item. Phase 16 adds the queue's priority and assignment filters,
- * appeals and moderator activity; controls follow `moderation.edit` (the server still decides).
+ * carries only a copy of the reported item. Phase 16 adds the queue's priority and assignment filters
+ * and moderator activity; controls follow `moderation.edit` (the server still decides).
  */
 export function ModerationPage() {
   const { t } = useTranslation()
@@ -70,8 +70,6 @@ export function ModerationPage() {
           <Overview />
         ) : tab === 'reports' ? (
           <Reports />
-        ) : tab === 'appeals' ? (
-          <AppealsPanel />
         ) : tab === 'posts' ? (
           <Posts />
         ) : tab === 'users' ? (

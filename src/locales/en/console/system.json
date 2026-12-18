@@ -1,12 +1,5 @@
 {
   "consoleAudience": {
-    "label": "Audience",
-    "all": "Advocates and clients",
-    "advocates": "Advocates only",
-    "clients": "Clients only",
-    "selected": "Selected people",
-    "none": "Nobody yet: choose advocates, clients or both.",
-    "rolesHelp": "Tick advocates, clients or both. Clients see it in the mobile app only.",
     "appOnly": "Clients receive it in the mobile app only; advocates on the website and in the app."
   }
 }

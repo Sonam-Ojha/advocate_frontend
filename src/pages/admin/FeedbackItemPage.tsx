@@ -1,7 +1,7 @@
-import { ArrowLeft, Copy, Link2Off, Save, Vote } from 'lucide-react'
+import { ArrowLeft, Copy, Link2Off, Save } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import {
   Alert,
   Badge,
@@ -10,7 +10,6 @@ import {
   Card,
   CardBody,
   CardHeader,
-  ConfirmDialog,
   Dialog,
   FormActions,
   FormSection,
@@ -22,8 +21,6 @@ import {
   useToast,
 } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
-import { useControlWrite } from '@/features/admin/control/queries'
-import type { AdminFeatureRequest } from '@/features/admin/control/types'
 import { contentError, describeFeedbackEvent, feedbackStatusTone } from '@/features/admin/content/format'
 import { useAdminFeedbackItem, useAdminFeedbackList, useContentWrite } from '@/features/admin/content/queries'
 import { FEEDBACK_CATEGORIES, FEEDBACK_STATUSES, SUPPORT_PRIORITIES, type AdminFeedbackItem } from '@/features/admin/content/types'
@@ -100,7 +97,6 @@ function FeedbackDetail({ item }: { item: AdminFeedbackItem }) {
         }
         actions={
           <div className="flex flex-wrap gap-2">
-            {can('feature_board.edit') ? <PromoteButton uuid={item.uuid} /> : null}
             <ButtonLink to={paths.admin.feedback} variant="ghost" icon={ArrowLeft}>
               {t('adminContent.feedback.back')}
             </ButtonLink>
@@ -291,39 +287,5 @@ function DuplicatePicker({ item, onClose }: { item: AdminFeedbackItem; onClose: 
         )}
       </div>
     </Dialog>
-  )
-}
-
-/** Phase 18 (D7): a feedback item becomes a feature board item people can vote on (the feedback stays as it is). */
-function PromoteButton({ uuid }: { uuid: string }) {
-  const { t } = useTranslation()
-  const toast = useToast()
-  const navigate = useNavigate()
-  const [open, setOpen] = useState(false)
-  const promote = useControlWrite<void, AdminFeatureRequest>(() => ({ path: `/admin/feedback/${uuid}/promote`, method: 'POST', body: {} }))
-  return (
-    <>
-      <Button variant="secondary" icon={Vote} onClick={() => setOpen(true)}>
-        {t('adminControl.promote.action')}
-      </Button>
-      <ConfirmDialog
-        open={open}
-        title={t('adminControl.promote.title')}
-        description={t('adminControl.promote.help')}
-        confirmLabel={t('adminControl.promote.confirm')}
-        loading={promote.isPending}
-        onCancel={() => setOpen(false)}
-        onConfirm={() =>
-          promote.mutate(undefined, {
-            onSuccess: ({ data }) => {
-              setOpen(false)
-              toast.show({ title: t('adminControl.promote.done'), tone: 'success' })
-              void navigate(paths.admin.featureRequest(data.uuid))
-            },
-            onError: () => toast.show({ title: t('auth.genericError'), tone: 'danger' }),
-          })
-        }
-      />
-    </>
   )
 }

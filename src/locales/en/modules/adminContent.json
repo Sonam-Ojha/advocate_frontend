@@ -21,107 +21,6 @@
       "hours": "{{hours}} h {{minutes}} min",
       "days": "{{days}} d {{hours}} h"
     },
-    "announcements": {
-      "title": "Announcements",
-      "one": "Announcement",
-      "description": "Messages to advocates and clients: maintenance, new features, policy changes and events. Drafts are seen by nobody until published.",
-      "create": "New announcement",
-      "search": "Search titles",
-      "type": "Type",
-      "emptyTitle": "No announcements yet",
-      "empty": "Create one to tell advocates and clients about a change.",
-      "onPublish": "On publishing",
-      "noEnd": "no end",
-      "plansCount_one": "{{count}} plan",
-      "plansCount_other": "{{count}} plans",
-      "verifiedOnlyShort": "verified only",
-      "table": {
-        "title": "Announcement",
-        "audience": "Audience",
-        "priority": "Priority",
-        "window": "Shown",
-        "state": "State"
-      },
-      "types": {
-        "general": "General",
-        "feature": "New feature",
-        "maintenance": "Maintenance",
-        "policy": "Policy update",
-        "security": "Security",
-        "event": "Event",
-        "promotion": "Promotion"
-      },
-      "priorities": {
-        "low": "Low",
-        "normal": "Normal",
-        "high": "High",
-        "critical": "Critical"
-      },
-      "states": {
-        "draft": "Draft",
-        "scheduled": "Scheduled",
-        "active": "Live",
-        "ended": "Ended",
-        "archived": "Archived"
-      },
-      "roles": {
-        "label": "Who sees it",
-        "advocate": "Advocates",
-        "client": "Clients"
-      },
-      "sections": {
-        "kind": "Type and priority",
-        "english": "English text",
-        "hindi": "Hindi text",
-        "audience": "Audience",
-        "schedule": "When and how"
-      },
-      "titleEn": "Title (English)",
-      "bodyEn": "Message (English)",
-      "titleHi": "Title (Hindi)",
-      "bodyHi": "Message (Hindi)",
-      "hindiHelp": "Optional. Readers who use Hindi get the English text when either Hindi field is empty.",
-      "audienceHelp": "Plans and the verified-only option narrow the advocates who see it; clients are not affected by them.",
-      "verifiedOnly": "Only verified advocates",
-      "plans": "Subscription plans",
-      "plansHelp": "Leave all unticked to reach advocates on any plan.",
-      "plansNeedBilling": "Choosing plans needs access to the billing module.",
-      "scheduleHelp": "Without a start it goes live when published; without an end it stays until archived. Times are in your time zone.",
-      "startsAt": "Show from",
-      "endsAt": "Show until",
-      "requiresAck": "Ask readers to acknowledge it",
-      "dismissible": "Readers may dismiss it",
-      "notify": "Also send a notification when it goes live",
-      "draftNote": "It is saved as a draft. Nobody sees it until it is published.",
-      "saveDraft": "Save draft",
-      "preview": "Preview",
-      "previewTitle": "What readers will see",
-      "audienceEstimate_one": "Reaches about {{count}} person now.",
-      "audienceEstimate_other": "Reaches about {{count}} people now.",
-      "noHindi": "Readers who use Hindi will see the English text.",
-      "publish": "Publish",
-      "publishTitle": "Publish this announcement?",
-      "publishHelp": "It becomes visible to its audience from its start time. You will be asked for your password.",
-      "publishHelpNotify": "It becomes visible to its audience from its start time and everyone in it gets a notification. You will be asked for your password.",
-      "archive": "Archive",
-      "archiveTitle": "Archive this announcement?",
-      "archiveHelp": "Readers stop seeing it. It stays in this list with its figures and cannot be published again.",
-      "delete": "Delete draft",
-      "deleteTitle": "Delete this draft?",
-      "deleteHelp": "The draft is removed for good. Published announcements are archived instead.",
-      "archivedNotice": "This announcement is archived and can no longer be changed.",
-      "publishedEditNotice": "This announcement is published: changes reach its readers as soon as you save.",
-      "record": "Record",
-      "publishedBy": "Published",
-      "notificationQueued": "Notification sent",
-      "archivedAt": "Archived",
-      "stats": {
-        "audience": "Audience now",
-        "seen": "Seen",
-        "acknowledged": "Acknowledged",
-        "dismissed": "Dismissed"
-      }
-    },
     "support": {
       "title": "Support tickets",
       "description": "Requests from advocates and clients. Internal notes are never shown to the person who asked.",
@@ -304,12 +203,6 @@
     }
   },
   "contentErrors": {
-    "announcement_not_draft": "Only a draft can be published or deleted. Archive a published announcement instead.",
-    "announcement_archived": "This announcement is archived and can no longer be changed.",
-    "announcement_ended": "Its end time has passed. Change the end time before publishing.",
-    "announcement_acknowledge_first": "Please acknowledge this announcement before dismissing it.",
-    "announcement_not_dismissible": "This announcement cannot be dismissed.",
-    "announcement_no_acknowledgement": "This announcement does not need to be acknowledged.",
     "ticket_finished": "This ticket is resolved or closed. Reopen it to reply.",
     "ticket_not_finished": "This ticket is still open.",
     "ticket_reopen_expired": "The time to reopen this ticket has passed. Please create a new ticket.",
@@ -364,7 +257,7 @@
     "reopen": "Reopen ticket",
     "reopened": "Ticket reopened.",
     "helpCardTitle": "Requests and feedback",
-    "helpCardBody": "Create a support ticket, send feedback or an idea, and read announcements from the team.",
+    "helpCardBody": "Create a support ticket, or send feedback or an idea.",
     "categories": {
       "account": "Account and sign-in",
       "billing": "Subscription and payments",
@@ -455,20 +348,6 @@
       "completed": "Completed",
       "rejected": "Not planned"
     }
-  },
-  "announcementsUser": {
-    "title": "Announcements",
-    "description": "News from the team: new features, maintenance and policy changes.",
-    "bannerLabel": "Announcements",
-    "seeAll_one": "See the announcement",
-    "seeAll_other": "See all {{count}} announcements",
-    "acknowledge": "I have read this",
-    "acknowledged": "Acknowledged",
-    "dismiss": "Dismiss",
-    "done": "Done.",
-    "emptyTitle": "No announcements",
-    "empty": "There is nothing new right now.",
-    "publishedOn": "Published {{date}}"
   },
   "publicPages": {
     "updated": "Last updated {{date}}",

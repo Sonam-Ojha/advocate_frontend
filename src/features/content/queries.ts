@@ -1,15 +1,13 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef } from 'react'
 import { queryString } from '@/features/admin/queries'
 import type { PublicPage } from '@/features/admin/content/types'
 import type { Paginated } from '@/features/practice/types'
 import { usePublicConfig } from '@/features/system/queries'
 import { apiEnvelope, apiRequest } from '@/lib/api/client'
-import type { FeedbackOptions, FeedbackUserItem, SupportOptions, UserAnnouncement, UserTicketDetail, UserTicketSummary } from './types'
+import type { FeedbackOptions, FeedbackUserItem, SupportOptions, UserTicketDetail, UserTicketSummary } from './types'
 
-/** Query keys of the user side of announcements, support and feedback. */
+/** Query keys of the user side of support and feedback. */
 export const contentKeys = {
-  announcements: ['announcements'] as const,
   support: ['support'] as const,
   supportOptions: ['support', 'options'] as const,
   tickets: (filters: object) => ['support', 'tickets', filters] as const,
@@ -19,47 +17,6 @@ export const contentKeys = {
   feedbackItem: (uuid: string) => ['feedback', 'item', uuid] as const,
   publicPages: (locale: string) => ['public-pages', locale] as const,
   publicPage: (key: string, locale: string) => ['public-pages', key, locale] as const,
-}
-
-// ── Announcements ──
-
-export function useMyAnnouncements(enabled = true) {
-  return useQuery({
-    queryKey: contentKeys.announcements,
-    queryFn: () => apiRequest<{ items: UserAnnouncement[] }>('/announcements'),
-    enabled,
-    staleTime: 5 * 60_000,
-  })
-}
-
-/** seen / acknowledge / dismiss; refreshes the list (a dismissed announcement leaves it). */
-export function useAnnouncementReceipt() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: async ({ uuid, action }: { uuid: string; action: 'seen' | 'acknowledge' | 'dismiss' }) =>
-      (await apiEnvelope<UserAnnouncement | null>(`/announcements/${uuid}/${action}`, { method: 'POST' })).message,
-    onSuccess: (_message, { action }) => {
-      if (action !== 'seen') void queryClient.invalidateQueries({ queryKey: contentKeys.announcements })
-    },
-  })
-}
-
-/** Marks the given announcements seen, once each per page load. */
-export function useMarkSeen(items: UserAnnouncement[]) {
-  const { mutate } = useAnnouncementReceipt()
-  const marked = useRef(new Set<string>())
-  const key = items
-    .filter((item) => !item.seen_at)
-    .map((item) => item.uuid)
-    .join(',')
-  useEffect(() => {
-    if (!key) return
-    for (const uuid of key.split(',')) {
-      if (marked.current.has(uuid)) continue
-      marked.current.add(uuid)
-      mutate({ uuid, action: 'seen' })
-    }
-  }, [key, mutate])
 }
 
 // ── Support tickets ──

@@ -79,90 +79,6 @@
         "hoursHi": "Support hours (Hindi)"
       }
     },
-    "board": {
-      "title": "Feature board",
-      "description": "Feature requests that advocates and clients can see and vote on, and features marked as coming soon.",
-      "new": "New item",
-      "newTitle": "New board item",
-      "empty": "No items yet",
-      "emptyHelp": "Create an item, or promote a feedback item from the feedback list.",
-      "tableCaption": "Feature board items, most votes first",
-      "summary": {
-        "open": "Open",
-        "planned": "Planned",
-        "in_progress": "In progress",
-        "released": "Released",
-        "coming_soon": "Coming soon",
-        "votes": "Votes"
-      },
-      "filters": {
-        "status": "Status",
-        "anyStatus": "Any status",
-        "comingSoon": "Coming soon only",
-        "search": "Search titles"
-      },
-      "columns": {
-        "title": "Title",
-        "status": "Status",
-        "audience": "Shown to",
-        "votes": "Votes",
-        "expected": "Expected"
-      },
-      "statuses": {
-        "open": "Open",
-        "planned": "Planned",
-        "in_progress": "In progress",
-        "released": "Released",
-        "declined": "Declined",
-        "merged": "Merged"
-      },
-      "audiences": {
-        "advocates": "Advocates",
-        "clients": "Clients",
-        "both": "Advocates and clients"
-      },
-      "comingSoon": "Coming soon",
-      "fields": {
-        "titleEn": "Title (English)",
-        "titleHi": "Title (Hindi)",
-        "descriptionEn": "Description (English)",
-        "descriptionHi": "Description (Hindi)",
-        "audience": "Shown to",
-        "comingSoon": "Mark as coming soon",
-        "comingSoonHint": "Coming-soon items are listed first on the board.",
-        "expected": "Expected month (optional)",
-        "expectedHint": "Shown as the expected month, for example March 2027."
-      },
-      "create": "Create item",
-      "detail": {
-        "back": "Feature board",
-        "votes": "Votes",
-        "votesByRole": "{{advocates}} from advocates · {{clients}} from clients",
-        "fromFeedback": "Created from feedback",
-        "mergedInto": "Merged into another item",
-        "openMerged": "Open that item",
-        "releasedAt": "Released {{date}}",
-        "edit": "Edit details",
-        "status": "Change status",
-        "statusTitle": "Change the status",
-        "statusHelp": "Voting is open while the item is open, planned or in progress.",
-        "newStatus": "New status",
-        "merge": "Merge into another item",
-        "mergeTitle": "Merge this item",
-        "mergeHelp": "Votes move to the chosen item (each person counts once). This item is closed as merged.",
-        "mergeSearch": "Find the item to keep",
-        "mergeNoResults": "No other item matches.",
-        "mergeTarget": "Item to keep",
-        "mergeConfirm": "Merge"
-      }
-    },
-    "promote": {
-      "action": "Add to feature board",
-      "title": "Add this feedback to the feature board",
-      "help": "A new board item is created from the title and description; people can then vote on it. The feedback item stays as it is.",
-      "confirm": "Add to board",
-      "done": "Added to the feature board."
-    },
     "matrix": {
       "tab": "By plan",
       "title": "Features by plan",
@@ -430,26 +346,10 @@
         "log_driver_in_production": "Development adapter in production"
       },
       "missing": "Missing: {{fields}}"
-    },
-    "announcements": {
-      "placement": "Where it appears",
-      "placements": {
-        "card": "Card on the dashboard",
-        "banner": "Banner at the top of every page",
-        "popup": "Pop-up when the app opens"
-      },
-      "placementHint": "A pop-up is shown once per person; a banner stays until they dismiss it or it ends.",
-      "linkUrl": "Link (optional)",
-      "linkUrlHint": "https only. The apps never open payment pages.",
-      "linkLabelEn": "Link text (English)",
-      "linkLabelHi": "Link text (Hindi)",
-      "linkLabelHint": "Required when a link is set.",
-      "promotion": "Promotion"
     }
   },
   "adminControlNav": {
     "appControl": "App control",
-    "featureBoard": "Feature board",
     "campaigns": "Notification campaigns",
     "integrations": "Integrations"
   }

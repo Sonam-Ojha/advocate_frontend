@@ -4,16 +4,13 @@ import { authKeys } from '@/features/auth/context'
 import type { Paginated } from '@/features/practice/types'
 import { apiEnvelope, apiRequest } from '@/lib/api/client'
 import type {
-  AdminFeatureRequest,
   AppSettingsPayload,
   AudienceCounts,
   Campaign,
   CampaignDetail,
   CampaignPerson,
   CampaignStatus,
-  FeatureBoardSummary,
   FeatureMatrix,
-  FeatureRequestStatus,
   Integration,
   NotificationTemplate,
 } from './types'
@@ -22,8 +19,6 @@ import type {
 export const controlKeys = {
   all: ['admin-console', 'control'] as const,
   appSettings: ['admin-console', 'control', 'app-settings'] as const,
-  board: (params: object) => ['admin-console', 'control', 'board', params] as const,
-  boardItem: (uuid: string) => ['admin-console', 'control', 'board', 'item', uuid] as const,
   matrix: ['admin-console', 'control', 'matrix'] as const,
   campaigns: (params: object) => ['admin-console', 'control', 'campaigns', params] as const,
   campaign: (uuid: string) => ['admin-console', 'control', 'campaigns', 'item', uuid] as const,
@@ -34,26 +29,6 @@ export const controlKeys = {
 
 export function useAppSettings() {
   return useQuery({ queryKey: controlKeys.appSettings, queryFn: () => apiRequest<AppSettingsPayload>('/admin/app-settings') })
-}
-
-export function useFeatureBoardAdmin(params: { status?: FeatureRequestStatus | ''; coming_soon?: boolean; search?: string; page: number }, enabled = true) {
-  return useQuery({
-    queryKey: controlKeys.board(params),
-    queryFn: () =>
-      apiRequest<Paginated<AdminFeatureRequest> & { summary: FeatureBoardSummary }>(
-        `/admin/feature-board${queryString({ ...params, coming_soon: params.coming_soon ? 1 : undefined, per_page: 20 })}`,
-      ),
-    placeholderData: keepPreviousData,
-    enabled,
-  })
-}
-
-export function useFeatureRequestAdmin(uuid: string | null) {
-  return useQuery({
-    queryKey: controlKeys.boardItem(uuid ?? ''),
-    queryFn: () => apiRequest<AdminFeatureRequest>(`/admin/feature-board/${uuid}`),
-    enabled: Boolean(uuid),
-  })
 }
 
 export function useFeatureMatrix() {

@@ -1,8 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { TFunction } from 'i18next'
-import { audienceLabel, audienceOfRoles } from '@/features/admin/audience'
 import type { OwnNetworkProfile } from '@/features/network/types'
 import { exceedsUploadLimit, uploadSizeProblem } from '@/features/system/uploads'
 import i18n from '@/lib/i18n'
@@ -93,15 +91,7 @@ describe('upload limits shown to advocates (Phase 19, D6)', () => {
 })
 
 describe('audience labels (Phase 19, D11)', () => {
-  it('names announcement role lists the same way as campaign audiences', () => {
-    expect(audienceOfRoles(['advocate', 'client'])).toBe('all')
-    expect(audienceOfRoles(['advocate'])).toBe('advocates')
-    expect(audienceOfRoles(['client'])).toBe('clients')
-    expect(audienceOfRoles([])).toBeNull()
-    expect(audienceLabel(t, 'all')).toBe('Advocates and clients')
-    expect(audienceLabel(t, 'advocates')).toBe('Advocates only')
-    expect(audienceLabel(t, 'clients')).toBe('Clients only')
-    expect(audienceLabel(t, 'selected')).toBe('Selected people')
+  it('names the campaign audiences', () => {
     expect(t('adminControl.campaigns.audiences.all')).toBe('Advocates and clients')
     expect(t('adminControl.campaigns.audiences.advocates')).toBe('Advocates only')
     expect(t('adminControl.campaigns.audiences.clients')).toBe('Clients only')
@@ -121,20 +111,6 @@ describe('audience labels (Phase 19, D11)', () => {
       .getAllByRole('option')
       .map((option) => option.textContent)
     expect(options).toEqual(['Advocates and clients', 'Advocates only', 'Clients only', 'Selected people'])
-  })
-
-  it('shows the announcement audience and asks for at least one role', async () => {
-    mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/admin/announcements/plans') return ok({ items: [] })
-      return undefined
-    })
-    renderRoute('/admin/announcements/new', makeUser(['super_admin']))
-    const summary = await screen.findByTestId('announcement-audience')
-    expect(summary).toHaveTextContent('Audience: Advocates and clients')
-    await userEvent.click(screen.getByLabelText('Clients'))
-    expect(summary).toHaveTextContent('Audience: Advocates only')
-    await userEvent.click(screen.getByLabelText('Advocates'))
-    expect(summary).toHaveTextContent('Nobody yet: choose advocates, clients or both.')
   })
 })
 

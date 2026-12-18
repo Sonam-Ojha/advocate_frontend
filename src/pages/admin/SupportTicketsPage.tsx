@@ -54,7 +54,7 @@ export function SupportTicketsPage() {
           <div className="min-w-36">
             <p className="text-foreground">{ticket.requester.name}</p>
             <p className="text-xs break-words text-muted">
-              {ticket.requester.role ? t(`adminContent.announcements.roles.${ticket.requester.role}`, { defaultValue: ticket.requester.role }) : ''}
+              {ticket.requester.role ? t(`adminFeatures.roles.${ticket.requester.role}`, { defaultValue: ticket.requester.role }) : ''}
             </p>
           </div>
         ) : (

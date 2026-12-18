@@ -15,7 +15,6 @@ import { SubscriptionBanner } from '@/features/billing/SubscriptionBanner'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { PracticeSwitcher, PracticeSync } from '@/features/chambers/PracticeSwitcher'
 import { useChatUnread } from '@/features/chat/queries'
-import { AnnouncementsBanner } from '@/features/content/AnnouncementsBanner'
 import { useChatRealtime } from '@/features/chat/realtime'
 import { NotificationBell } from '@/features/notifications/Bell'
 import { MaintenanceNotice } from '@/features/platform/MaintenanceNotice'
@@ -104,8 +103,6 @@ export function PortalLayout({ portal }: PortalLayoutProps) {
         {portal.key === 'advocate' ? <PracticeSync /> : null}
         {/* Not shown on the subscription page itself: it explains the same state and offers the same actions (as in the app). */}
         {portal.key === 'advocate' ? <SubscriptionBanner hidden={pathname === paths.advocate.subscription()} /> : null}
-        {/* Phase 16: live announcements for advocates and clients (not on the announcements page, which lists them all). */}
-        {portal.key !== 'admin' ? <AnnouncementsBanner portal={portal.key} hidden={pathname === paths[portal.key].announcements} /> : null}
         {/* Phase 16: a page whose feature is off for this person explains why instead of opening (as in the app). */}
         {maintenance ? (
           <MaintenanceNotice state={maintenance} />

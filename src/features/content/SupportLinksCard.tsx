@@ -1,4 +1,4 @@
-import { FileText, LifeBuoy, Lightbulb, Megaphone, Vote } from 'lucide-react'
+import { FileText, LifeBuoy, Lightbulb } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ButtonLink, Card, CardBody, CardHeader } from '@/components/ui'
@@ -7,7 +7,7 @@ import { usePublicPages } from './queries'
 import type { ContentPortal } from './types'
 
 /**
- * Phase 16 on the Help page: support tickets, feedback, announcements and the published information pages (only the
+ * Phase 16 on the Help page: support tickets, feedback and the published information pages (only the
  * ones that have a published version; nothing is listed while loading or when the list cannot be fetched).
  */
 export function SupportLinksCard({ portal }: { portal: ContentPortal }) {
@@ -28,15 +28,6 @@ export function SupportLinksCard({ portal }: { portal: ContentPortal }) {
           <ButtonLink to={p.feedback} variant="secondary" icon={Lightbulb}>
             {t('feedbackCenter.title')}
           </ButtonLink>
-          <ButtonLink to={p.announcements} variant="ghost" icon={Megaphone}>
-            {t('announcementsUser.title')}
-          </ButtonLink>
-          {/* Phase 18: the feature board (advocates on the website; clients use the app). */}
-          {portal === 'advocate' ? (
-            <ButtonLink to={paths.advocate.featureBoard} variant="ghost" icon={Vote}>
-              {t('featureBoard.title')}
-            </ButtonLink>
-          ) : null}
         </div>
         {published.length > 0 ? (
           <nav aria-label={t('publicPages.listLabel')} className="flex flex-col gap-1 border-t border-border pt-3">

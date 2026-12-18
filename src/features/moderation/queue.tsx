@@ -1,7 +1,6 @@
-import { Activity, Scale, UserCheck, UserMinus, UserPlus } from 'lucide-react'
+import { Activity, UserCheck, UserMinus, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
 import {
   Alert,
   Badge,
@@ -11,7 +10,6 @@ import {
   CardHeader,
   FilterBar,
   Input,
-  Pagination,
   QueryStates,
   Select,
   Table,
@@ -23,10 +21,9 @@ import { useAuth } from '@/features/auth/context'
 import { fieldErrors } from '@/features/auth/formErrors'
 import { errorText } from '@/features/chat/format'
 import { formatDateTime } from '@/features/dashboard/format'
-import { paths } from '@/routes/paths'
-import { useAssignReport, useModActivity, useModAppeals, useModerators, useSetPriority } from './queries'
-import { APPEAL_TONE, PRIORITY_TONE, actionLabel, subjectLine } from './format'
-import { APPEAL_STATUSES, REPORT_PRIORITIES, type AppealStatus, type ModAppeal, type ModPriority, type ModReport } from './types'
+import { useAssignReport, useModActivity, useModerators, useSetPriority } from './queries'
+import { PRIORITY_TONE, actionLabel } from './format'
+import { REPORT_PRIORITIES, type ModPriority, type ModReport } from './types'
 
 export function PriorityBadge({ priority }: { priority: ModPriority | undefined }) {
   const { t } = useTranslation()
@@ -243,86 +240,6 @@ export function ActivityPanel() {
             empty={{ icon: Activity, title: t('adminModerationQueue.activity.empty') }}
           />
         </>
-      )}
-    </div>
-  )
-}
-
-/** Appeals waiting for a decision (oldest first) and decided ones; a decision opens the appeal's page. */
-export function AppealsPanel() {
-  const { t, i18n } = useTranslation()
-  const [params, setParams] = useSearchParams()
-  const status = (params.get('status') as AppealStatus | null) ?? 'pending'
-  const subject = params.get('subject') ?? ''
-  const page = Number(params.get('page') ?? 1) || 1
-  const query = useModAppeals({ status, subject, page })
-  const counts = query.data?.counts ?? {}
-  const set = (key: string, value: string) => {
-    const next = new URLSearchParams(params)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    if (key !== 'page') next.delete('page')
-    setParams(next, { replace: true })
-  }
-  const language = i18n.resolvedLanguage
-  const columns: TableColumn<ModAppeal>[] = [
-    {
-      key: 'appellant',
-      header: t('adminModerationQueue.appeals.appellant'),
-      cell: (appeal) => (
-        <Link to={paths.admin.appeal(appeal.uuid)} className="font-medium text-foreground hover:text-primary hover:underline">
-          {appeal.appellant?.name ?? t('adminModerationQueue.appeals.unknown')}
-        </Link>
-      ),
-    },
-    { key: 'subject', header: t('adminModerationQueue.appeals.subject'), cell: (appeal) => subjectLine(t, appeal) },
-    {
-      key: 'date',
-      header: t('adminModerationQueue.appeals.sent'),
-      hideBelow: 'sm',
-      className: 'whitespace-nowrap',
-      cell: (appeal) => <span className="text-muted-strong">{appeal.created_at ? formatDateTime(appeal.created_at, language) : '—'}</span>,
-    },
-    { key: 'status', header: t('adminModerationQueue.appeals.status'), align: 'right', cell: (appeal) => <Badge tone={APPEAL_TONE[appeal.status]}>{t(`adminModerationQueue.appealStatuses.${appeal.status}`)}</Badge> },
-  ]
-  return (
-    <div className="flex flex-col gap-4" data-testid="moderation-appeals">
-      <FilterBar>
-        <Select label={t('adminModerationQueue.appeals.status')} value={status} onChange={(event) => set('status', event.target.value === 'pending' ? '' : event.target.value)}>
-          {APPEAL_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {t('adminModerationQueue.withCount', { label: t(`adminModerationQueue.appealStatuses.${value}`), count: counts[value] ?? 0 })}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminModerationQueue.appeals.subject')} value={subject} onChange={(event) => set('subject', event.target.value)}>
-          <option value="">{t('moderation.filters.all')}</option>
-          <option value="restriction">{t('adminModerationQueue.appeals.subjects.restriction')}</option>
-          <option value="action">{t('adminModerationQueue.appeals.subjects.action')}</option>
-        </Select>
-      </FilterBar>
-      {query.isError ? (
-        <QueryStates isPending={false} isError error={query.error} onRetry={() => void query.refetch()} />
-      ) : (
-        <Table<ModAppeal>
-          caption={t('adminModerationQueue.appeals.title')}
-          columns={columns}
-          rows={query.data?.items ?? []}
-          rowKey={(appeal) => appeal.uuid}
-          loading={query.isPending}
-          empty={{ icon: Scale, title: t('adminModerationQueue.appeals.empty') }}
-          footer={
-            query.data && query.data.pagination.last_page > 1 ? (
-              <Pagination
-                page={query.data.pagination.page}
-                lastPage={query.data.pagination.last_page}
-                total={query.data.pagination.total}
-                perPage={query.data.pagination.per_page}
-                onChange={(value) => set('page', String(value))}
-              />
-            ) : undefined
-          }
-        />
       )}
     </div>
   )

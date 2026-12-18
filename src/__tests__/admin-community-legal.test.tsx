@@ -4,11 +4,10 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { AdminLibraryOverview, AdminLibraryPreview } from '@/features/ai/adminTypes'
 import type { AiLibraryEntry } from '@/features/ai/types'
 import type { MasterCourt, MasterPreview } from '@/features/courts/admin/types'
-import type { ModAppeal, ModReportDetail } from '@/features/moderation/types'
+import type { ModReportDetail } from '@/features/moderation/types'
 import { notificationHref } from '@/features/notifications/links'
 import i18n from '@/lib/i18n'
 import { bodyOf, calls, mockApi, ok, paged, type ApiHandler } from '@/test/api'
-import { advocateUser } from '@/test/fixtures'
 import { makeUser, renderRoute } from '@/test/utils'
 
 afterEach(async () => {
@@ -36,7 +35,7 @@ function withBase(handler: ApiHandler): ApiHandler {
   }
 }
 
-// ── Moderation: priority, assignment, appeals ─────────────────────────────
+// ── Moderation: priority, assignment ─────────────────────────────
 
 const report = (overrides: Partial<ModReportDetail> = {}): ModReportDetail => ({
   uuid: 'r-1',
@@ -136,145 +135,10 @@ describe('moderation queue: priority and assignment', () => {
   })
 })
 
-const appeal = (overrides: Partial<ModAppeal> = {}): ModAppeal => ({
-  uuid: 'ap-1',
-  status: 'pending',
-  subject_type: 'restriction',
-  subject: { uuid: 'rs-1', kind: 'community', reason: 'Shared a client name.', active: true, starts_at: '2026-12-10T08:00:00+00:00', ends_at: null, lifted_at: null, restricted_by: 'Neha Singh' },
-  statement: 'The name was already public in the judgment.',
-  appellant: { uuid: 'u-2', name: 'Karan Mehta', role: 'advocate' },
-  decided_by: null,
-  decided_at: null,
-  decision_reason: null,
-  withdrawn_at: null,
-  created_at: '2026-12-11T09:00:00+00:00',
-  earlier_appeals: 0,
-  ...overrides,
-})
-
-describe('moderation appeals (console)', () => {
-  it('lists waiting appeals and accepts one after confirmation', async () => {
-    let current = appeal()
-    const fetchMock = mockApi(
-      withBase(({ method, path }) => {
-        if (method === 'GET' && path === '/admin/moderation/appeals') return ok({ ...paged([current]), counts: { pending: 1, upheld: 2 } })
-        if (method === 'GET' && path === '/admin/moderation/appeals/ap-1') return ok(current)
-        if (method === 'POST' && path === '/admin/moderation/appeals/ap-1/decide') {
-          current = appeal({ status: 'overturned', decided_by: { uuid: ME, name: 'Platform Admin' }, decided_at: '2026-12-12T06:00:00+00:00', decision_reason: 'Public information.' })
-          return ok(current)
-        }
-      }),
-    )
-    const { router } = renderRoute('/admin/moderation/appeals', owner())
-
-    // The old path opens the Appeals tab of the moderation page.
-    await waitFor(() => expect(router.state.location.search).toBe('?tab=appeals'))
-    const list = await screen.findByTestId('moderation-appeals')
-    expect(await within(list).findByRole('option', { name: 'Waiting (1)' })).toBeInTheDocument()
-    await userEvent.click(await within(list).findByRole('link', { name: 'Karan Mehta' }))
-
-    expect(await screen.findByTestId('appeal-statement')).toHaveTextContent('The name was already public in the judgment.')
-    const form = screen.getByTestId('appeal-decide')
-    await userEvent.click(within(form).getByRole('radio', { name: /Accept the appeal/ }))
-    await userEvent.type(within(form).getByLabelText(/^Reason/), 'Public information.')
-    await userEvent.click(within(form).getByRole('button', { name: 'Decide' }))
-    expect(await within(form).findByText('Confirm this action')).toBeInTheDocument()
-    expect(calls(fetchMock, 'POST', '/admin/moderation/appeals/ap-1/decide')).toHaveLength(0)
-    await userEvent.click(within(form).getByRole('button', { name: 'Yes, apply' }))
-
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/moderation/appeals/ap-1/decide')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/moderation/appeals/ap-1/decide')[0])).toEqual({ decision: 'overturned', reason: 'Public information.' })
-    expect(await screen.findByText('Public information.')).toBeInTheDocument()
-    expect(screen.queryByTestId('appeal-decide')).toBeNull()
-  })
-
-  it('shows the server refusal when an admin tries to decide their own appeal', async () => {
-    mockApi(
-      withBase(({ method, path }) => {
-        if (method === 'GET' && path === '/admin/moderation/appeals/ap-1') return ok(appeal())
-        if (method === 'POST' && path === '/admin/moderation/appeals/ap-1/decide') {
-          return { status: 422, body: { success: false, code: 'own_appeal', message: 'You cannot decide your own appeal.' } }
-        }
-      }),
-    )
-    renderRoute('/admin/moderation/appeals/ap-1', owner())
-    const form = await screen.findByTestId('appeal-decide')
-    await userEvent.type(within(form).getByLabelText(/^Reason/), 'Kept as decided.')
-    await userEvent.click(within(form).getByRole('button', { name: 'Decide' }))
-    await userEvent.click(within(form).getByRole('button', { name: 'Yes, apply' }))
-    expect(await within(form).findByText('You cannot decide your own appeal.')).toBeInTheDocument()
-  })
-})
-
-describe('appeals (advocate)', () => {
-  it('sends an appeal against a restriction and lists it', async () => {
-    let sent = false
-    const fetchMock = mockApi(
-      withBase(({ method, path }) => {
-        if (method === 'GET' && path === '/appeals/appealable') {
-          return ok({
-            restrictions: [{ uuid: 'rs-1', kind: 'community', reason: 'Shared a client name.', starts_at: '2026-12-10T08:00:00+00:00', ends_at: null, open_appeal: sent ? 'ap-1' : null }],
-            removals: [],
-          })
-        }
-        if (method === 'GET' && path === '/appeals') {
-          return ok(
-            paged(
-              sent
-                ? [
-                    {
-                      uuid: 'ap-1',
-                      status: 'pending',
-                      subject_type: 'restriction',
-                      subject: 'rs-1',
-                      restriction_kind: 'community',
-                      content_type: null,
-                      statement: 'The name was already public in the judgment.',
-                      decision_reason: null,
-                      decided_at: null,
-                      withdrawn_at: null,
-                      created_at: '2026-12-12T06:00:00+00:00',
-                    },
-                  ]
-                : [],
-            ),
-          )
-        }
-        if (method === 'POST' && path === '/appeals') {
-          sent = true
-          return ok({ uuid: 'ap-1' }, 201)
-        }
-      }),
-    )
-    renderRoute('/advocate/appeals', advocateUser())
-
-    const row = await screen.findByTestId('appealable-row')
-    expect(row).toHaveTextContent('Restriction: Community')
-    expect(screen.getByText('You have not sent any appeals.')).toBeInTheDocument()
-    await userEvent.click(within(row).getByRole('button', { name: 'Appeal' }))
-    const send = within(row).getByRole('button', { name: 'Send appeal' })
-    await userEvent.type(within(row).getByLabelText(/^Why should this be reviewed/), 'Too short')
-    expect(send).toBeDisabled()
-    await userEvent.clear(within(row).getByLabelText(/^Why should this be reviewed/))
-    await userEvent.type(within(row).getByLabelText(/^Why should this be reviewed/), 'The name was already public in the judgment.')
-    await userEvent.click(send)
-
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/appeals')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/appeals')[0])).toEqual({ subject_type: 'restriction', subject: 'rs-1', statement: 'The name was already public in the judgment.' })
-    expect(await within(screen.getByTestId('appealable-row')).findByText('Appeal waiting')).toBeInTheDocument()
-    expect(await screen.findByTestId('my-appeal')).toHaveTextContent('Waiting for a moderator')
-  })
-
-  it('maps appeal and library notifications to their pages', () => {
-    expect(notificationHref({ type: 'appeal', appeal: 'ap-1' }, 'advocate')).toBe('/advocate/appeals')
+describe('library notifications (console)', () => {
+  it('maps library notifications to the library page', () => {
     expect(notificationHref({ type: 'legal_source', source: 'lib-1' }, 'admin')).toBe('/admin/ai/library')
     expect(notificationHref({ type: 'legal_library' }, 'admin')).toBe('/admin/ai/library')
-  })
-
-  it('is linked from the settings page', async () => {
-    mockApi(withBase(() => undefined))
-    renderRoute('/advocate/settings', advocateUser())
-    expect(await screen.findByRole('link', { name: 'Open appeals' })).toHaveAttribute('href', '/advocate/appeals')
   })
 })
 
@@ -583,7 +447,7 @@ describe('court master data', () => {
 describe('moderation tab labels', () => {
   it('has a label for every tab in English and Hindi', async () => {
     for (const lng of ['en', 'hi']) {
-      for (const tab of ['overview', 'reports', 'appeals', 'posts', 'users', 'history', 'activity', 'guidelines', 'categories']) {
+      for (const tab of ['overview', 'reports', 'posts', 'users', 'history', 'activity', 'guidelines', 'categories']) {
         expect(i18n.exists(`moderation.tabs.${tab}`, { lng, fallbackLng: false }), `${lng}: moderation.tabs.${tab}`).toBe(true)
       }
     }

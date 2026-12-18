@@ -12,7 +12,7 @@ const CLIENT_TOPICS = ['clientStart', 'clientCases', 'clientDocuments', 'clientC
 /**
  * Help and support (Phase 15, D13): short translated help topics, the support email when the
  * deployment has one (`BRAND_SUPPORT_EMAIL` through the public config), the community guidelines and
- * the onboarding replay. Phase 16: support tickets, feedback, announcements and published pages (`SupportLinksCard`).
+ * the onboarding replay. Phase 16: support tickets, feedback and published pages (`SupportLinksCard`).
  */
 export function HelpPage({ portal }: { portal: 'advocate' }) {
   const { t } = useTranslation()

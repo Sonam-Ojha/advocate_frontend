@@ -9,10 +9,6 @@
       "normal": "Normal",
       "low": "Low"
     },
-    "actions": {
-      "appeal_upheld": "Appeal refused (decision upheld)",
-      "appeal_overturned": "Appeal accepted (decision reversed)"
-    },
     "filters": {
       "priority": "Priority",
       "assignee": "Assigned to",
@@ -60,109 +56,7 @@
       "totals": "All moderators",
       "timezone": "Days are counted in {{timezone}}.",
       "empty": "No moderation actions in this period"
-    },
-    "appealStatuses": {
-      "pending": "Waiting",
-      "upheld": "Decision upheld",
-      "overturned": "Accepted",
-      "withdrawn": "Withdrawn"
-    },
-    "appeals": {
-      "title": "Appeals",
-      "appellant": "Appealed by",
-      "subject": "About",
-      "sent": "Sent",
-      "status": "Status",
-      "unknown": "Deleted account",
-      "empty": "No appeals here",
-      "subjects": {
-        "restriction": "A restriction",
-        "action": "Removed content"
-      },
-      "restrictionOf": "Restriction: {{kind}}",
-      "removalOf": "Removed {{type}}"
-    },
-    "appeal": {
-      "title": "Appeal by {{name}}",
-      "back": "Back to appeals",
-      "notFound": "This appeal was not found",
-      "statement": "What the person wrote",
-      "sentAt": "Sent {{date}}",
-      "subjectHint": "The decision being appealed. For removed content you see only the copy taken when it was reported.",
-      "subjectGone": "The restriction or content of this appeal no longer exists.",
-      "kind": "Restricted from",
-      "state": "Now",
-      "inForce": "In force",
-      "ended": "Ended or lifted",
-      "since": "Since",
-      "until": "Until",
-      "decidedOriginally": "Decided by",
-      "originalReason": "Reason given",
-      "action": "Action",
-      "removedAt": "Removed",
-      "decision": "Decision",
-      "decidedBy": "Decided by",
-      "decidedAt": "Decided",
-      "withdrawnAt": "Withdrawn",
-      "reason": "Reason",
-      "reasonHint": "The person is told this reason. It is kept in the moderation history.",
-      "earlier_one": "{{count}} earlier appeal",
-      "earlier_other": "{{count}} earlier appeals",
-      "choose": "Your decision",
-      "options": {
-        "upheld": "Uphold the decision",
-        "overturned": "Accept the appeal"
-      },
-      "optionHints": {
-        "upheld": "The restriction or removal stays.",
-        "overturned": "The restriction is lifted or the content is restored."
-      },
-      "confirm": {
-        "upheld": "The original decision stays and the person is told your reason.",
-        "overturned": "The restriction will be lifted or the content restored, and the person is told."
-      },
-      "submit": "Decide",
-      "decided": "Appeal decided"
     }
-  },
-  "appealsUser": {
-    "title": "Moderation appeals",
-    "description": "If a moderator restricted your account or removed your post or comment, you can ask for the decision to be reviewed.",
-    "cardDescription": "Ask for a moderation decision about your account or your content to be reviewed.",
-    "open": "Open appeals",
-    "appealableTitle": "Decisions you can appeal",
-    "appealableHint": "Restrictions in force and content of yours that was removed. One appeal per decision at a time.",
-    "nothing": "Nothing to appeal",
-    "nothingHint": "No restriction is in force on your account and none of your content was removed.",
-    "restriction": "Restriction: {{kind}}",
-    "removal": "Removed {{type}}",
-    "contentTypes": {
-      "post": "post",
-      "comment": "comment"
-    },
-    "since": "since {{date}}",
-    "until": "until {{date}}",
-    "removedAt": "removed {{date}}",
-    "reason": "Reason: {{reason}}",
-    "waiting": "Appeal waiting",
-    "appeal": "Appeal",
-    "statement": "Why should this be reviewed?",
-    "statementHint": "Between {{min}} and {{max}} characters. Do not include client details.",
-    "send": "Send appeal",
-    "sent": "Appeal sent",
-    "mineTitle": "My appeals",
-    "none": "You have not sent any appeals.",
-    "sentAt": "Sent {{date}}",
-    "decision": "Moderator's reason:",
-    "statuses": {
-      "pending": "Waiting for a moderator",
-      "upheld": "Decision kept",
-      "overturned": "Accepted",
-      "withdrawn": "Withdrawn"
-    },
-    "withdraw": "Withdraw",
-    "withdrawQuestion": "Withdraw this appeal?",
-    "withdrawn": "Appeal withdrawn"
   },
   "adminLegalWorkflow": {
     "withCount": "{{label}} ({{count}})",

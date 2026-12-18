@@ -2,17 +2,7 @@ import type { TFunction } from 'i18next'
 import type { Tone } from '@/components/ui'
 import { formError } from '@/features/auth/formErrors'
 import { ApiError } from '@/lib/api/client'
-import type { AdminFeedbackEvent, AdminTicketEvent, AnnouncementPriority, AnnouncementState, FeedbackStatus, SupportPriority, SupportStatus } from './types'
-
-export const announcementStateTone: Record<AnnouncementState, Tone> = {
-  draft: 'neutral',
-  scheduled: 'primary',
-  active: 'success',
-  ended: 'neutral',
-  archived: 'neutral',
-}
-
-export const announcementPriorityTone: Record<AnnouncementPriority, Tone> = { low: 'neutral', normal: 'primary', high: 'warning', critical: 'danger' }
+import type { AdminFeedbackEvent, AdminTicketEvent, FeedbackStatus, SupportPriority, SupportStatus } from './types'
 
 export const ticketStatusTone: Record<SupportStatus, Tone> = {
   open: 'primary',
@@ -41,12 +31,6 @@ export const feedbackStatusTone: Record<FeedbackStatus, Tone> = {
 
 /** Error codes of the content modules that get their own translated explanation (`contentErrors.<code>`). */
 const KNOWN_ERRORS = new Set([
-  'announcement_not_draft',
-  'announcement_archived',
-  'announcement_ended',
-  'announcement_acknowledge_first',
-  'announcement_not_dismissible',
-  'announcement_no_acknowledgement',
   'ticket_finished',
   'ticket_not_finished',
   'ticket_reopen_expired',

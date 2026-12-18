@@ -1452,7 +1452,7 @@
       },
       "account_updates": {
         "title": "Account and platform",
-        "description": "Admin access, verification, support replies, feedback, announcements and other account updates."
+        "description": "Admin access, verification, support replies, feedback and other account updates."
       },
       "messages": {
         "title": "Messages",
@@ -4732,7 +4732,6 @@
       "history": "History",
       "guidelines": "Guidelines",
       "categories": "Categories",
-      "appeals": "Appeals",
       "activity": "Moderator activity"
     },
     "subjects": {

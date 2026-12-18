@@ -118,7 +118,7 @@ export interface ReportActionInput {
 
 export type UserActionInput = Omit<ReportActionInput, 'action'> & { action: 'warn' | 'restrict' | 'suspend' }
 
-// ── Phase 16: queue priority and assignment, moderator activity, appeals ──
+// ── Phase 16: queue priority and assignment, moderator activity ──
 
 export const REPORT_PRIORITIES = ['urgent', 'high', 'normal', 'low'] as const
 export type ModPriority = (typeof REPORT_PRIORITIES)[number]
@@ -159,51 +159,4 @@ export interface ModActivity {
   actions: string[]
   totals: Record<string, number>
   items: { moderator: { uuid: string; name: string } | null; total: number; by_action: Record<string, number>; last_action_at: string }[]
-}
-
-export type AppealStatus = 'pending' | 'upheld' | 'overturned' | 'withdrawn'
-export const APPEAL_STATUSES: AppealStatus[] = ['pending', 'upheld', 'overturned', 'withdrawn']
-export type AppealSubjectType = 'restriction' | 'action'
-
-export interface ModAppealRestriction {
-  uuid: string
-  kind: ModRestriction['kind']
-  reason: string | null
-  active: boolean
-  starts_at: string | null
-  ends_at: string | null
-  lifted_at: string | null
-  restricted_by?: string | null
-}
-
-export interface ModAppealRemoval {
-  uuid: string
-  action: string
-  content_type: string | null
-  content: string | null
-  reason: string | null
-  created_at: string | null
-  moderator?: string | null
-  content_state?: string | null
-  /** The report's own snapshot of the removed item (never the conversation around it). */
-  report?: { uuid: string; reason: string; snapshot: Record<string, unknown> | null } | null
-}
-
-export interface ModAppeal {
-  uuid: string
-  status: AppealStatus
-  subject_type: AppealSubjectType
-  subject: ModAppealRestriction | ModAppealRemoval | null
-  statement: string
-  appellant: ModPerson | null
-  decided_by: { uuid: string; name: string } | null
-  decided_at: string | null
-  decision_reason: string | null
-  withdrawn_at: string | null
-  created_at: string | null
-  earlier_appeals?: number
-}
-
-export interface ModAppealList extends ModPage<ModAppeal> {
-  counts: Record<string, number>
 }

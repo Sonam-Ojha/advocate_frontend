@@ -9,7 +9,7 @@ import { formError } from '@/features/auth/formErrors'
 import { apiBlob, saveBlob } from '@/lib/api/client'
 import { cn } from '@/lib/cn'
 
-/** User-written text (announcements, tickets, pages) as plain paragraphs: text nodes only, never HTML. */
+/** User-written text (tickets, pages) as plain paragraphs: text nodes only, never HTML. */
 export function PlainText({ text, className }: { text: string | null | undefined; className?: string }) {
   const parts = paragraphs(text)
   return (

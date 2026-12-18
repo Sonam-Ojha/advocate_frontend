@@ -4,7 +4,6 @@ import {
   Fingerprint,
   BellRing,
   MonitorSmartphone,
-  Vote,
   TicketPercent,
   Activity,
   Award,
@@ -43,7 +42,6 @@ import {
   Wallet,
   Gift,
   LifeBuoy,
-  Megaphone,
   MessageSquareText,
   Scale,
   ToggleRight,
@@ -144,11 +142,9 @@ export const portals: Record<PortalKey, PortalDefinition> = {
       { to: paths.admin.advocates, labelKey: 'adminNav.advocates', icon: Scale, section: 'manage', group: 'users', adminPermission: 'advocates.view' },
       { to: paths.admin.clients, labelKey: 'adminNav.clients', icon: Users, section: 'manage', group: 'users', adminPermission: 'clients.view' },
       { to: paths.admin.features, labelKey: 'adminNav.features', icon: ToggleRight, section: 'manage', group: 'platform', adminPermission: 'features.view' },
-      // Phase 18: app control, feature board and notification campaigns (platform), integrations (settings).
+      // Phase 18: app control and notification campaigns (platform), integrations (settings).
       { to: paths.admin.appControl, labelKey: 'adminControlNav.appControl', icon: MonitorSmartphone, section: 'manage', group: 'platform', adminPermission: 'app_control.view' },
-      { to: paths.admin.featureBoard, labelKey: 'adminControlNav.featureBoard', icon: Vote, section: 'manage', group: 'platform', adminPermission: 'feature_board.view' },
       { to: paths.admin.campaigns(), labelKey: 'adminControlNav.campaigns', icon: BellRing, section: 'manage', group: 'platform', adminPermission: 'notifications.view' },
-      { to: paths.admin.announcements, labelKey: 'adminNav.announcements', icon: Megaphone, section: 'manage', group: 'platform', adminPermission: 'announcements.view' },
       { to: paths.admin.pages, labelKey: 'adminNav.pages', icon: FileText, section: 'manage', group: 'platform', adminPermission: 'cms.view' },
       { to: paths.admin.courts(), labelKey: 'adminNav.courts', icon: Gavel, section: 'manage', group: 'platform', adminPermission: 'courts.view' },
       { to: paths.admin.aiProviders, labelKey: 'nav.aiProviders', icon: Bot, section: 'manage', group: 'ai', adminPermission: 'ai.view' },

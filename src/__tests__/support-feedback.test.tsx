@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { UserAnnouncement, UserTicketDetail } from '@/features/content/types'
+import type { UserTicketDetail } from '@/features/content/types'
 import { notificationHref } from '@/features/notifications/links'
 import i18n from '@/lib/i18n'
 import { bodyOf, calls, mockApi, ok, paged } from '@/test/api'
@@ -13,58 +13,9 @@ afterEach(async () => {
 
 const advocate = makeUser(['advocate'], ['portal.advocate.access'])
 
-const news = (overrides: Partial<UserAnnouncement> = {}): UserAnnouncement => ({
-  uuid: 'an-1',
-  type: 'maintenance',
-  type_label: 'Maintenance',
-  priority: 'critical',
-  title: 'Planned maintenance',
-  body: 'Down on Sunday from 2 to 4.',
-  content_locale: 'en',
-  starts_at: null,
-  ends_at: null,
-  published_at: '2026-12-10T10:00:00+00:00',
-  requires_acknowledgement: true,
-  dismissible: true,
-  seen_at: null,
-  acknowledged_at: null,
-  ...overrides,
-})
-
-describe('announcements in the portal', () => {
-  it('shows the most important live announcements, marks them seen and records the acknowledgement', async () => {
-    const items = [news(), news({ uuid: 'an-2', title: 'New court board', priority: 'normal', requires_acknowledgement: false, seen_at: '2026-12-11T10:00:00+00:00' }), news({ uuid: 'an-3', title: 'Third one', priority: 'low', requires_acknowledgement: false })]
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/announcements') return ok({ items })
-      if (method === 'POST' && /^\/announcements\/an-\d\/seen$/.test(path)) return ok(null)
-      if (method === 'POST' && path === '/announcements/an-1/acknowledge') return { status: 200, body: { success: true, data: news({ acknowledged_at: 'now' }), message: 'Thank you for confirming.' } }
-      if (method === 'POST' && path === '/announcements/an-2/dismiss') return ok(null)
-      return undefined
-    })
-    renderRoute('/advocate/help', advocate)
-    const banner = await screen.findByTestId('announcements-banner')
-    expect(within(banner).getByText('Planned maintenance')).toBeInTheDocument()
-    expect(within(banner).getByText('New court board')).toBeInTheDocument()
-    expect(within(banner).queryByText('Third one')).toBeNull()
-    expect(within(banner).getByRole('link', { name: 'See all 3 announcements' })).toHaveAttribute('href', '/advocate/announcements')
-    // Seen once, only for the one not seen before; it must be acknowledged before it can be dismissed.
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/announcements/an-1/seen')).toHaveLength(1))
-    expect(calls(fetchMock, 'POST', '/announcements/an-2/seen')).toHaveLength(0)
-    const first = within(banner).getAllByTestId('announcement')[0]
-    expect(within(first).queryByRole('button', { name: 'Dismiss' })).toBeNull()
-
-    await userEvent.click(within(first).getByRole('button', { name: 'I have read this' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/announcements/an-1/acknowledge')).toHaveLength(1))
-    expect(await screen.findByText('Thank you for confirming.')).toBeInTheDocument()
-
-    const second = within(banner).getAllByTestId('announcement')[1]
-    await userEvent.click(within(second).getByRole('button', { name: 'Dismiss' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/announcements/an-2/dismiss')).toHaveLength(1))
-  })
-
-  it('the help page links to support, feedback, announcements and the published pages', async () => {
+describe('help page', () => {
+  it('links to support, feedback and the published pages', async () => {
     mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/announcements') return ok({ items: [] })
       if (method === 'GET' && path === '/pages') return ok({ items: [{ key: 'terms', title: 'Terms of use', content_locale: 'en', requested_locale: 'en', version: 2, published_at: null }] })
       return undefined
     })
@@ -72,9 +23,8 @@ describe('announcements in the portal', () => {
     const card = await screen.findByTestId('support-links')
     expect(within(card).getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/advocate/support')
     expect(within(card).getByRole('link', { name: 'Feedback' })).toHaveAttribute('href', '/advocate/feedback')
-    expect(within(card).getByRole('link', { name: 'Announcements' })).toHaveAttribute('href', '/advocate/announcements')
+    expect(within(card).queryByRole('link', { name: 'Announcements' })).toBeNull()
     expect(await within(card).findByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/pages/terms')
-    expect(screen.queryByTestId('announcements-banner')).toBeNull()
   })
 })
 
@@ -285,8 +235,8 @@ describe('public footer', () => {
 })
 
 describe('notification links (group C)', () => {
-  it('maps announcements, tickets and feedback to the right portal', () => {
-    expect(notificationHref({ type: 'announcement', announcement: 'a-1' }, 'advocate')).toBe('/advocate/announcements')
+  it('maps tickets and feedback to the right portal', () => {
+    expect(notificationHref({ type: 'announcement', announcement: 'a-1' }, 'advocate')).toBeNull()
     expect(notificationHref({ type: 'support_ticket', ticket: 't-1' }, 'advocate')).toBe('/advocate/support/t-1')
     expect(notificationHref({ type: 'feedback', feedback: 'f-1' }, 'advocate')).toBe('/advocate/feedback/f-1')
     expect(notificationHref({ type: 'admin_support_ticket', ticket: 't-1' }, 'admin')).toBe('/admin/support/t-1')
