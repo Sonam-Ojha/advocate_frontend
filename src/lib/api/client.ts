@@ -184,7 +184,7 @@ async function readEnvelope<T>(response: Response, practice: string | null): Pro
     const code = failure?.code ?? 'http_error'
     checkPracticeAvailable(response.status, code, practice)
     if (isSubscriptionRefusal(response.status, code)) reportSubscriptionRefusal(code)
-    // Phase 19: a website session ended elsewhere, or a console waiting for the two-factor code.
+    // Phase 19: a website session ended elsewhere.
     const refusal = sessionRefusal(response.status, code)
     if (refusal) reportSessionRefusal(refusal)
     if (isMaintenance(response.status, code)) {

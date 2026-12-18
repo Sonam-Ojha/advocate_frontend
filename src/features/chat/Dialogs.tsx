@@ -2,14 +2,14 @@ import { FileText, Image as ImageIcon, Mic, Search, UsersRound } from 'lucide-re
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { Alert, Button, ButtonLink, Checkbox, Dialog, EmptyState, Input, Select, SkeletonRows, Tabs, Textarea } from '@/components/ui'
+import { Alert, Button, ButtonLink, Checkbox, Dialog, EmptyState, Input, SkeletonRows, Tabs } from '@/components/ui'
 import { useDebouncedValue } from '@/features/practice/hooks'
 import { ApiError } from '@/lib/api/client'
 import { AttachmentImage, DocumentChip, VoicePlayer } from './Attachments'
 import { ChatAvatar } from './components'
 import { formatListTime, previewText } from './format'
-import { useChatSearch, useContacts, useForwardMessage, useInbox, useMedia, useOpenDirect, useReport } from './queries'
-import { REPORT_REASONS, type Contact, type Message, type ReportReason, type ReportSubject } from './types'
+import { useChatSearch, useContacts, useForwardMessage, useInbox, useMedia, useOpenDirect } from './queries'
+import type { Contact, Message } from './types'
 
 /** "New chat": the people I may message (`chat/contacts`); picking one opens the direct conversation. */
 export function ContactPicker({ open, onClose, chatPath, newGroupPath }: { open: boolean; onClose: () => void; chatPath: (uuid: string) => string; newGroupPath?: string }) {
@@ -68,77 +68,6 @@ export function ContactPicker({ open, onClose, chatPath, newGroupPath }: { open:
           </ul>
         )}
       </div>
-    </Dialog>
-  )
-}
-
-/** Report a message, person, group, post or comment (reason + optional details). */
-export function ReportDialog({ target, onClose }: { target: { type: ReportSubject; id: string; name?: string } | null; onClose: () => void }) {
-  const { t } = useTranslation()
-  const report = useReport()
-  const [reason, setReason] = useState<ReportReason>('spam')
-  const [details, setDetails] = useState('')
-  const [done, setDone] = useState(false)
-
-  const close = () => {
-    setDone(false)
-    setDetails('')
-    setReason('spam')
-    report.reset()
-    onClose()
-  }
-
-  return (
-    <Dialog
-      open={target !== null}
-      onClose={close}
-      title={t('chat.report.title')}
-      description={t(`chat.report.about.${target?.type ?? 'message'}`, { name: target?.name ?? '' })}
-      closeLabel={t('chat.close')}
-      footer={
-        done ? (
-          <Button onClick={close}>{t('chat.close')}</Button>
-        ) : (
-          <>
-            <Button variant="ghost" onClick={close}>
-              {t('chat.cancel')}
-            </Button>
-            <Button
-              variant="danger"
-              loading={report.isPending}
-              onClick={() =>
-                target &&
-                report.mutate({ type: target.type, id: target.id, reason, details: details.trim() || null }, { onSuccess: () => setDone(true) })
-              }
-            >
-              {t('chat.report.submit')}
-            </Button>
-          </>
-        )
-      }
-    >
-      {done ? (
-        <Alert tone="success" role="status">
-          {t('chat.report.done')}
-        </Alert>
-      ) : (
-        <div className="flex flex-col gap-4">
-          <Select label={t('chat.report.reason')} value={reason} onChange={(event) => setReason(event.target.value as ReportReason)}>
-            {REPORT_REASONS.map((value) => (
-              <option key={value} value={value}>
-                {t(`chat.report.reasons.${value}`)}
-              </option>
-            ))}
-          </Select>
-          <Textarea label={t('chat.report.details')} hint={t('chat.report.detailsHint')} value={details} maxLength={1000} onChange={(event) => setDetails(event.target.value)} />
-          <p className="text-xs text-muted">{t('chat.report.privacy')}</p>
-          {report.error ? (
-            <Alert tone="danger" role="alert">
-              {report.error instanceof ApiError ? report.error.message : t('chat.errors.generic')}
-            </Alert>
-          ) : null}
-        </div>
-      )}
     </Dialog>
   )
 }

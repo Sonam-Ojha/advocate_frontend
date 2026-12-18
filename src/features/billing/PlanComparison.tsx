@@ -22,7 +22,7 @@ interface PlanComparisonProps {
  * Plans side by side (Phase 11, Phase 17): a comparison table from 1280 px (four plan columns do not fit beside the
  * sidebar below that), cards below it, two per row from 768 px. Rows come from the features and limits the plans
  * have. Choosing a plan asks the server what it would do (preview) and opens the matching step: checkout with the
- * price breakdown and coupon, a scheduled downgrade, or a free plan. During free launch, or while purchases are
+ * price breakdown, a scheduled downgrade, or a free plan. During free launch, or while purchases are
  * closed, nothing can be bought and the page says so instead of showing purchase buttons.
  */
 export function PlanComparison({ data, access, invitations = [] }: PlanComparisonProps) {

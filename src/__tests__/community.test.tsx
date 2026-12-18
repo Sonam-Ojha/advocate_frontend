@@ -11,7 +11,6 @@ const me = { uuid: 'me', name: 'Asha Verma', initials: 'AV', role: 'advocate' as
 
 const overview: CommunityOverview = {
   categories: [category],
-  guidelines: { text: 'Be respectful. Never share client or case details.', version: 3 },
   limits: { max_title: 200, max_body: 10000, max_comment: 2000, max_files: 4 },
   me,
 }
@@ -57,7 +56,7 @@ function communityApi(extra?: ApiHandler): ApiHandler {
 }
 
 describe('community: feed', () => {
-  it('shows posts with the verified badge only for verified authors, and the guidelines', async () => {
+  it('shows posts with the verified badge only for verified authors', async () => {
     mockApi(communityApi())
     renderRoute('/advocate/community', advocateUser())
     const cards = await screen.findAllByTestId('post-card')
@@ -65,7 +64,6 @@ describe('community: feed', () => {
     expect(within(cards[0]).getByText('Bail practice under the BNSS')).toBeInTheDocument()
     expect(within(cards[0]).getByTestId('verified-badge')).toBeInTheDocument()
     expect(within(cards[1]).queryByTestId('verified-badge')).toBeNull()
-    expect(await screen.findByText('Be respectful. Never share client or case details.')).toBeInTheDocument()
   })
 
   it('asks the API for the chosen sort', async () => {
@@ -83,8 +81,6 @@ describe('community: new post', () => {
     renderRoute('/advocate/community/posts/new', advocateUser())
     await userEvent.type(await screen.findByLabelText('Title'), 'Adjournment practice')
     await userEvent.type(screen.getByLabelText(/^Text/), 'What do courts expect in an adjournment application?')
-    // The guidelines notice is visible on the form.
-    expect(screen.getByText('Read the guidelines before you post. Posts that break them are removed.')).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Publish' }))
     expect(await screen.findByText('Confirm that the post does not identify any client or case.')).toBeInTheDocument()

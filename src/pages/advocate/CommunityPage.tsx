@@ -1,7 +1,7 @@
 import { Newspaper, PenSquare, UserCheck, UserPlus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, ButtonLink, Card, CardBody, CardHeader, EmptyState, ErrorState, FilterBar, PageHeader, Pagination, SearchField, Select, Skeleton, Tabs } from '@/components/ui'
+import { Button, ButtonLink, Card, EmptyState, ErrorState, FilterBar, PageHeader, Pagination, SearchField, Select, Skeleton, Tabs } from '@/components/ui'
 import { FilterChips } from '@/features/chat/components'
 import { errorText } from '@/features/chat/format'
 import { AuthorLine, PostCard, PostCardSkeleton } from '@/features/community/components'
@@ -12,7 +12,7 @@ import { paths } from '@/routes/paths'
 
 const KEYS = ['category', 'kind', 'sort', 'scope', 'q', 'author'] as const
 
-/** Advocate community feed: categories, kinds, sort, scope, search, an author's posts, guidelines. */
+/** Advocate community feed: categories, kinds, sort, scope, search, an author's posts. */
 export function CommunityPage() {
   const { t } = useTranslation()
   const { values, page, set, setPage } = useListParams(KEYS, { sort: 'latest', scope: 'all' })
@@ -122,16 +122,6 @@ export function CommunityPage() {
           ) : null}
         </div>
         <aside className="flex flex-col gap-4">
-          <Card>
-            <CardHeader title={t('community.guidelines.title')} description={overview.data ? t('community.guidelines.version', { version: overview.data.guidelines.version }) : undefined} />
-            <CardBody>
-              {overview.isPending ? (
-                <Skeleton className="h-24 w-full" />
-              ) : (
-                <p className="max-h-72 overflow-y-auto text-sm break-words whitespace-pre-line text-foreground">{overview.data?.guidelines.text || t('community.guidelines.none')}</p>
-              )}
-            </CardBody>
-          </Card>
           {overview.data ? (
             <Card className="p-4">
               <p className="text-sm text-muted-strong">{t('community.myStats', { posts: overview.data.me.posts, followers: overview.data.me.followers, following: overview.data.me.following })}</p>

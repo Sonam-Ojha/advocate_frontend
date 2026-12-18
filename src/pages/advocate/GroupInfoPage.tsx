@@ -1,4 +1,4 @@
-import { ArrowLeft, Camera, Check, Crown, Flag, LogOut, MessageSquare, ShieldCheck, ShieldOff, Trash2, UserMinus, UserPlus, X } from 'lucide-react'
+import { ArrowLeft, Camera, Check, Crown, LogOut, MessageSquare, ShieldCheck, ShieldOff, Trash2, UserMinus, UserPlus, X } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
@@ -6,7 +6,6 @@ import { Alert, Badge, Breadcrumbs, Button, ButtonLink, Card, CardBody, CardHead
 import { fieldErrors } from '@/features/auth/formErrors'
 import { useAuth } from '@/features/auth/context'
 import { ChatAvatar } from '@/features/chat/components'
-import { ReportDialog } from '@/features/chat/Dialogs'
 import { errorText, presenceText } from '@/features/chat/format'
 import {
   useContacts,
@@ -23,13 +22,12 @@ import { ConfirmAction } from '@/features/practice/components'
 import { useDebouncedValue } from '@/features/practice/hooks'
 import { paths } from '@/routes/paths'
 
-/** Group info (advocates): photo, details, members and roles, invitations, join requests, leave, transfer, report. */
+/** Group info (advocates): photo, details, members and roles, invitations, join requests, leave, transfer. */
 export function GroupInfoPage() {
   const { uuid = '' } = useParams()
   const { t } = useTranslation()
   const { user } = useAuth()
   const query = useConversation(uuid)
-  const [reporting, setReporting] = useState(false)
   const data = query.data
 
   if (!data) {
@@ -90,9 +88,6 @@ export function GroupInfoPage() {
               <ButtonLink to={paths.advocate.conversation(uuid)} icon={MessageSquare} variant="secondary">
                 {t('chat.groups.openChat')}
               </ButtonLink>
-              <Button variant="ghost" icon={Flag} onClick={() => setReporting(true)}>
-                {t('chat.report.group')}
-              </Button>
             </>
           }
         />
@@ -117,7 +112,6 @@ export function GroupInfoPage() {
           <LeaveCard uuid={uuid} owner={role === 'owner'} />
         </div>
       </div>
-      <ReportDialog target={reporting ? { type: 'group', id: uuid, name: data.title } : null} onClose={() => setReporting(false)} />
     </div>
   )
 }

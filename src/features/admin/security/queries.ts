@@ -1,9 +1,8 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryString } from '@/features/admin/queries'
 import { authKeys } from '@/features/auth/context'
-import type { AdminTwoFactorState } from '@/features/auth/types'
-import { apiEnvelope, apiRequest, ensureCsrfCookie } from '@/lib/api/client'
-import type { AdminSessionItem, AlertRule, AlertSeverity, AlertStatus, PersonSessions, SecurityAlert, SecurityAlertList, TwoFactorConfirmed, TwoFactorSetup, TwoFactorVerified } from './types'
+import { apiEnvelope, apiRequest } from '@/lib/api/client'
+import type { AdminSessionItem, AlertRule, AlertSeverity, AlertStatus, PersonSessions, SecurityAlert, SecurityAlertList } from './types'
 
 /** Phase 19 console query keys, under `['admin-console', 'security', …]` so every console write refreshes them. */
 export const securityKeys = {
@@ -12,26 +11,6 @@ export const securityKeys = {
   alert: (uuid: string) => ['admin-console', 'security', 'alerts', 'item', uuid] as const,
   sessions: ['admin-console', 'security', 'sessions'] as const,
   person: (uuid: string) => ['admin-console', 'security', 'people', uuid] as const,
-}
-
-/**
- * Two-factor (D1–D2). Confirming or verifying a code opens the console and regenerates the session and its CSRF token on the
- * server, so the XSRF cookie is fetched again before the next write.
- */
-export const twoFactorApi = {
-  state: () => apiRequest<AdminTwoFactorState>('/admin/two-factor'),
-  setup: () => apiRequest<TwoFactorSetup>('/admin/two-factor/setup', { method: 'POST' }),
-  confirm: async (code: string) => {
-    const result = await apiRequest<TwoFactorConfirmed>('/admin/two-factor/confirm', { method: 'POST', body: { code } })
-    await ensureCsrfCookie(true)
-    return result
-  },
-  verify: async (body: { code: string } | { recovery_code: string }) => {
-    const result = await apiRequest<TwoFactorVerified>('/admin/two-factor/verify', { method: 'POST', body })
-    await ensureCsrfCookie(true)
-    return result
-  },
-  recoveryCodes: () => apiEnvelope<{ recovery_codes: string[] }>('/admin/two-factor/recovery-codes', { method: 'POST' }),
 }
 
 export interface AlertFilters {

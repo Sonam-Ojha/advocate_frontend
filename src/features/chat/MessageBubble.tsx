@@ -1,4 +1,4 @@
-import { CornerUpLeft, Ellipsis, Flag, Forward, Pencil, Pin, PinOff, RotateCcw, SmilePlus, Trash2, X } from 'lucide-react'
+import { CornerUpLeft, Ellipsis, Forward, Pencil, Pin, PinOff, RotateCcw, SmilePlus, Trash2, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Menu, type MenuItem } from '@/components/ui'
@@ -22,7 +22,6 @@ export interface MessageActions {
   onReact: (message: Message, emoji: string | null) => void
   onPin: (message: Message, pinned: boolean) => void
   onForward: (message: Message) => void
-  onReport: (message: Message) => void
 }
 
 function canEdit(message: Message, minutes: number, now = Date.now()): boolean {
@@ -63,7 +62,6 @@ export function MessageBubble({ message, showSender, actions }: { message: Messa
         { key: 'forward', label: t('chat.actions.forward'), icon: Forward, onSelect: () => actions.onForward(message) },
         actions.canPin ? { key: 'pin', label: message.pinned ? t('chat.actions.unpin') : t('chat.actions.pin'), icon: message.pinned ? PinOff : Pin, onSelect: () => actions.onPin(message, !message.pinned) } : null,
         mine || actions.canDeleteAny ? { key: 'delete', label: t('chat.actions.delete'), icon: Trash2, danger: true, onSelect: () => actions.onDelete(message) } : null,
-        !mine ? { key: 'report', label: t('chat.actions.report'), icon: Flag, danger: true, onSelect: () => actions.onReport(message) } : null,
       ]
 
   return (

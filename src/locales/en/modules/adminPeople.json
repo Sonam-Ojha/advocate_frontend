@@ -63,7 +63,6 @@
       "clients_restore": "Restored the account",
       "advocates_revoke_sessions": "Signed the account out everywhere",
       "clients_revoke_sessions": "Signed the account out everywhere",
-      "advocates_restrict": "Added a restriction",
       "advocates_note_added": "Added an internal note",
       "clients_note_added": "Added an internal note",
       "advocates_export": "Exported the advocate list",
@@ -102,9 +101,6 @@
       "status": "Status",
       "verification": "Verification",
       "access": "Access",
-      "reported": "Reports",
-      "reportedYes": "With open reports",
-      "reportedNo": "Without open reports",
       "any": "Any",
       "joinedFrom": "Joined from",
       "joinedTo": "Joined to",
@@ -117,7 +113,6 @@
       "enrollment": "Enrollment",
       "casesClients": "Cases / clients",
       "linkedAdvocates": "Advocates",
-      "openReports": "Open reports",
       "joined": "Joined",
       "lastSignIn": "Last sign-in {{date}}",
       "neverSignedIn": "Never signed in",
@@ -146,7 +141,6 @@
         "target_is_admin": "has admin access",
         "not_active": "not active",
         "already_active": "already active",
-        "moderation_suspension": "moderation suspension",
         "refused": "refused"
       }
     },
@@ -155,7 +149,6 @@
       "label": "Actions for {{name}}",
       "suspend": "Suspend",
       "restore": "Restore",
-      "restrict": "Restrict",
       "revokeSessions": "Sign out everywhere",
       "requireReverification": "Require verification again"
     },
@@ -163,20 +156,13 @@
       "suspend": "Suspend {{name}}",
       "restore": "Restore {{name}}",
       "revoke": "Sign {{name}} out everywhere",
-      "restrict": "Restrict {{name}}",
       "reverify": "Require {{name}} to verify again"
     },
     "actionHelp": {
       "suspend": "The account is suspended and signed out on every device. Nothing is deleted.",
       "restore": "The account becomes active again. A moderation suspension is lifted in the moderation section.",
       "revoke": "The account is signed out on every device. It stays active.",
-      "restrict": "The advocate cannot post in the community or send messages (whichever you choose) until the restriction ends.",
       "reverify": "The verified badge is withdrawn and the advocate is asked to verify again. The reason is shown to the advocate."
-    },
-    "restrict": {
-      "kind": "Restriction",
-      "days": "Days",
-      "daysHint": "1 to 365 days."
     },
     "counts": {
       "cases": "Cases",
@@ -213,17 +199,6 @@
       "enforcementOn": "On",
       "enforcementOff": "Off (everyone has full access)",
       "openBilling": "Open in billing",
-      "moderation": "Moderation",
-      "openModeration": "Open in moderation",
-      "openReports": "Open reports",
-      "reportsTotal": "Reports in total",
-      "reportsByReason": "Open reports by reason",
-      "activeRestrictions": "Active restrictions",
-      "noRestrictions": "No restrictions.",
-      "active": "Active",
-      "ended": "Ended",
-      "until": "Until {{date}}",
-      "noEnd": "No end date",
       "notes": "Internal notes",
       "notesHelp": "Seen only by admins. Never shown to the account holder.",
       "newNote": "New note",

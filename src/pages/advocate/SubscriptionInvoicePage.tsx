@@ -88,7 +88,7 @@ function InvoiceCard({ invoice }: { invoice: BillingInvoice }) {
         <dl className="flex flex-col gap-2 border-t border-border pt-4 text-sm" data-testid="invoice-amounts">
           {[
             [t('billing.payment.price'), money(invoice.base_minor)],
-            [invoice.coupon_code ? `${t('billing.payment.discount')} (${t('billing.coupon.applied', { code: invoice.coupon_code })})` : t('billing.payment.discount'), invoice.discount_minor > 0 ? `− ${money(invoice.discount_minor)}` : money(0)],
+            [t('billing.payment.discount'), invoice.discount_minor > 0 ? `− ${money(invoice.discount_minor)}` : money(0)],
             [taxLabel, money(invoice.tax_minor)],
           ].map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4">

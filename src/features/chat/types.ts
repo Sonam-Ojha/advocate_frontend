@@ -1,5 +1,5 @@
 /**
- * Chat, groups and reports (Phase 14). Mirrors backend ChatPayloads, ConversationController,
+ * Chat and groups (Phase 14). Mirrors backend ChatPayloads, ConversationController,
  * MessageController, GroupController and ChatSettingsController (docs/MESSAGING_AND_COMMUNITY.md).
  * Self-contained so the mobile app can copy this file as is — keep the two copies in sync.
  */
@@ -273,19 +273,6 @@ export interface GroupInvitation {
   group: PublicGroup
   invited_by: Person | null
   created_at: string | null
-}
-
-// ── Reports ───────────────────────────────────────────────────────────────
-
-export const REPORT_REASONS = ['spam', 'harassment', 'confidential', 'misinformation', 'inappropriate', 'other'] as const
-export type ReportReason = (typeof REPORT_REASONS)[number]
-export type ReportSubject = 'message' | 'post' | 'comment' | 'user' | 'group'
-
-export interface ReportInput {
-  type: ReportSubject
-  id: string
-  reason: ReportReason
-  details?: string | null
 }
 
 // ── Real-time events (docs/MESSAGING_AND_COMMUNITY.md §3) ────────────────

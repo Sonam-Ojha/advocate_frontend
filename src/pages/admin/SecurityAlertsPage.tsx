@@ -12,7 +12,7 @@ import { paths } from '@/routes/paths'
 
 /**
  * Super Admin: suspicious sign-in alerts (Phase 19, D4; docs/SECURITY_CENTER.md §3). New devices, repeated failed sign-ins
- * (per account and per network), console sign-ins from a new device and repeated wrong two-factor codes. Only the masked network
+ * (per account and per network), console sign-ins from a new device. Only the masked network
  * and the device label are shown. `security.view`; acknowledging and resolving (`security.edit`) happen on the alert's page.
  */
 export function SecurityAlertsPage() {

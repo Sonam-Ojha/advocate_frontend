@@ -43,7 +43,6 @@
     "fees": "Fees",
     "chat": "Messages",
     "community": "Community",
-    "moderation": "Moderation",
     "unreadCount_one": "{{count}} unread",
     "unreadCount_other": "{{count}} unread",
     "collapseSidebar": "Collapse sidebar",
@@ -2757,11 +2756,6 @@
       "startPlan_other": "Try {{plan}} free for {{count}} days",
       "started": "Your free trial has started."
     },
-    "invite": {
-      "title": "Invite and earn",
-      "description": "Invite other advocates with your referral code.",
-      "action": "Open invite and earn"
-    },
     "usage": {
       "mb": "{{value}} MB",
       "notEnforced": "Subscriptions are not required yet, so most limits do not apply. AI limits still apply.",
@@ -2815,14 +2809,6 @@
       "freeConfirm": "Activate free plan",
       "freeDone": "{{plan}} is now active."
     },
-    "coupon": {
-      "label": "Coupon code",
-      "hint": "Optional. The discount is checked by the server.",
-      "apply": "Apply",
-      "applied": "Coupon {{code}}",
-      "remove": "Remove coupon",
-      "invalid": "This coupon code is not valid."
-    },
     "checkout": {
       "pay": "Pay {{amount}}",
       "retry": "Try again",
@@ -2832,8 +2818,6 @@
     "quote": {
       "base": "Plan price",
       "discount": "Plan discount",
-      "coupon": "Coupon discount",
-      "couponCode": "Coupon {{code}}",
       "credit": "Credit for unused time",
       "tax": "Tax",
       "payable": "Payable now"
@@ -4472,7 +4456,6 @@
       "pin": "Pin",
       "unpin": "Unpin",
       "delete": "Delete",
-      "report": "Report",
       "menu": "Message actions"
     },
     "reactions": {
@@ -4513,32 +4496,6 @@
       "stop": "Stop",
       "discard": "Discard recording",
       "record": "Record a voice message"
-    },
-    "report": {
-      "title": "Report",
-      "about": {
-        "message": "Report this message to the moderators.",
-        "post": "Report the post “{{name}}” to the moderators.",
-        "comment": "Report this comment to the moderators.",
-        "user": "Report {{name}} to the moderators.",
-        "group": "Report the group “{{name}}” to the moderators."
-      },
-      "submit": "Send report",
-      "done": "Thank you. The moderators will look at your report.",
-      "reason": "Reason",
-      "reasons": {
-        "spam": "Spam",
-        "harassment": "Harassment or abuse",
-        "confidential": "Shares client or case details",
-        "misinformation": "Misleading legal information",
-        "inappropriate": "Inappropriate content",
-        "other": "Something else"
-      },
-      "details": "Details (optional)",
-      "detailsHint": "Tell the moderators what is wrong.",
-      "privacy": "The moderators see only a copy of what you report, never the rest of the conversation.",
-      "person": "Report person",
-      "group": "Report group"
     },
     "forward": {
       "title": "Forward message",
@@ -4670,11 +4627,6 @@
     "emptyTitle": "No posts here yet",
     "emptyFiltered": "No posts match these filters.",
     "emptyHint": "Start the first discussion.",
-    "guidelines": {
-      "title": "Community guidelines",
-      "version": "Version {{version}}",
-      "none": "The guidelines have not been published yet."
-    },
     "myStats": "Your posts: {{posts}} · Followers: {{followers}} · Following: {{following}}",
     "authorStats": "Posts: {{posts}} · Followers: {{followers}}",
     "follow": "Follow",
@@ -4688,7 +4640,6 @@
     "delete": "Delete",
     "deleteConfirm": "Delete this post and its comments?",
     "deleteCommentConfirm": "Delete this comment?",
-    "report": "Report",
     "commentsTitle_one": "{{count}} comment",
     "commentsTitle_other": "{{count}} comments",
     "noComments": "No comments yet.",
@@ -4715,196 +4666,8 @@
       "attach_other": "Attach files (up to {{count}})",
       "noClientDetails": "This post does not identify any client or case",
       "confirmRequired": "Confirm that the post does not identify any client or case.",
-      "guidelinesNotice": "Read the guidelines before you post. Posts that break them are removed.",
       "publish": "Publish",
       "save": "Save changes"
-    }
-  },
-  "moderation": {
-    "title": "Community moderation",
-    "description": "Reports, posts, people's records, history, guidelines and categories. Private conversations are never shown here.",
-    "tabs": {
-      "label": "Moderation sections",
-      "overview": "Overview",
-      "reports": "Reports",
-      "posts": "Posts",
-      "users": "People",
-      "history": "History",
-      "guidelines": "Guidelines",
-      "categories": "Categories",
-      "activity": "Moderator activity"
-    },
-    "subjects": {
-      "message": "Message",
-      "post": "Post",
-      "comment": "Comment",
-      "user": "Person",
-      "group": "Group"
-    },
-    "statuses": {
-      "open": "Open",
-      "actioned": "Action taken",
-      "dismissed": "Dismissed"
-    },
-    "states": {
-      "published": "Published",
-      "removed": "Removed",
-      "active": "Active",
-      "closed": "Closed",
-      "suspended": "Suspended",
-      "disabled": "Disabled",
-      "pending": "Pending"
-    },
-    "roles": {
-      "advocate": "Advocate",
-      "client": "Client",
-      "super_admin": "Super Admin"
-    },
-    "restrictionKinds": {
-      "community": "Community",
-      "messaging": "Messaging",
-      "suspension": "Suspension"
-    },
-    "actions": {
-      "remove_content": "Content removed",
-      "restore_content": "Content restored",
-      "close_group": "Group closed",
-      "reopen_group": "Group reopened",
-      "warn": "Warning",
-      "restrict": "Restriction",
-      "suspend": "Suspension",
-      "lift_restriction": "Restriction lifted",
-      "dismiss_report": "Report dismissed",
-      "guidelines_updated": "Guidelines updated",
-      "category_created": "Category added",
-      "category_updated": "Category changed"
-    },
-    "overview": {
-      "openReports": "Open reports",
-      "actions7": "Actions in the last 7 days",
-      "restrictions": "Active restrictions",
-      "posts": "Published posts",
-      "removedPosts_one": "{{count}} removed",
-      "removedPosts_other": "{{count}} removed",
-      "byType": "Open reports by type",
-      "closedGroups_one": "{{count}} group closed",
-      "closedGroups_other": "{{count}} groups closed"
-    },
-    "filters": {
-      "status": "Status",
-      "type": "Type",
-      "reason": "Reason",
-      "all": "All"
-    },
-    "reports": {
-      "empty": "No reports here.",
-      "about": "About {{name}}",
-      "by": "Reported by {{name}}",
-      "back": "Back to reports",
-      "notFound": "Report not found",
-      "title": "Report: {{type}}",
-      "details": "What was reported",
-      "reason": "Reason",
-      "reportedAt": "Reported on",
-      "reporter": "Reported by",
-      "subjectState": "Current state",
-      "otherReports": "Other reports about it",
-      "reporterDetails": "Reporter's details",
-      "resolution": "Decision",
-      "decide": "Decision",
-      "closed": "This report has already been handled.",
-      "author": "Author"
-    },
-    "snapshot": {
-      "label": "{{type}}: copy taken when it was reported",
-      "files": "Files: {{names}}",
-      "empty": "No text was copied."
-    },
-    "action": {
-      "label": "Action",
-      "dismiss": "Dismiss the report",
-      "remove_content": "Remove the content",
-      "warn": "Warn the author",
-      "restrict": "Restrict the author",
-      "suspend": "Suspend the account",
-      "kind": "Restrict from",
-      "days": "Days",
-      "daysHint": "Leave empty to keep it until it is lifted.",
-      "reason": "Reason",
-      "reasonHint": "Kept in the moderation history.",
-      "reasonRequired": "Give a reason of at least 3 characters.",
-      "submit": "Apply",
-      "confirmTitle": "Confirm this action",
-      "confirmSubmit": "Yes, apply",
-      "confirm": {
-        "dismiss": "The report will be closed with no action.",
-        "remove_content": "The reported content will be hidden from everyone.",
-        "warn": "The author will receive a warning.",
-        "restrict": "The author will not be able to post or send messages there until the restriction ends.",
-        "suspend": "The account will be suspended and signed out everywhere."
-      }
-    },
-    "record": {
-      "restrictions": "Restrictions",
-      "counts": "Reports against: {{reports}} · Warnings: {{warnings}}",
-      "noRestrictions": "No restrictions.",
-      "until": "Until {{date}}",
-      "untilLifted": "Until lifted",
-      "lifted": "Lifted on {{date}}",
-      "ended": "Ended",
-      "lift": "Lift",
-      "liftSubmit": "Lift restriction",
-      "history": "Moderation history"
-    },
-    "posts": {
-      "published": "Published",
-      "removed": "Removed",
-      "search": "Search by title",
-      "empty": "No posts here.",
-      "remove": "Remove",
-      "restore": "Restore",
-      "confirmRemove": "Remove post",
-      "confirmRestore": "Restore post",
-      "removedReason": "Removed: {{reason}}"
-    },
-    "users": {
-      "title": "People",
-      "hint": "People with open reports or recent actions. Open a record to warn, restrict or suspend.",
-      "empty": "Nobody to review.",
-      "openReports_one": "{{count}} open report",
-      "openReports_other": "{{count}} open reports",
-      "open": "Open record",
-      "back": "Back to people",
-      "notFound": "Person not found",
-      "act": "Take action"
-    },
-    "history": {
-      "title": "Moderation history",
-      "hint": "Every moderation action, newest first.",
-      "empty": "No actions yet."
-    },
-    "guidelines": {
-      "title": "Community guidelines",
-      "version": "Version {{version}}, updated {{date}}",
-      "en": "Guidelines in English",
-      "hi": "Guidelines in Hindi",
-      "save": "Publish guidelines",
-      "saved": "Guidelines published."
-    },
-    "categories": {
-      "title": "Categories",
-      "add": "Add a category",
-      "nameEn": "Name in English",
-      "nameHi": "Name in Hindi",
-      "addSubmit": "Add",
-      "posts_one": "{{count}} post",
-      "posts_other": "{{count}} posts",
-      "active": "Shown",
-      "rename": "Rename"
-    },
-    "table": {
-      "report": "Report",
-      "about": "About"
     }
   },
   "appearance": {

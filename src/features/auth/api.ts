@@ -52,8 +52,6 @@ interface RegistrationFields {
   locale?: string
   enrollment_number?: string | null
   bar_council?: string | null
-  /** Phase 17 group C: the platform referral code from an invite link (`?ref=`); optional, ignored by the server when not valid. */
-  referral_code?: string | null
 }
 
 const post = <T>(path: string, body?: unknown) => apiRequest<T>(path, { method: 'POST', body })
@@ -62,9 +60,8 @@ export const authApi = {
   me: () => apiRequest<AuthUser>('/auth/me'),
 
   login: (body: { email: string; password: string; remember?: boolean }) => post<SessionPayload>('/auth/login', body),
-  /** Phase 19 (D2): `two_factor` says what comes after the password (`setup`, `challenge`, or null when the console is open). */
   adminLogin: (body: { email: string; password: string }) =>
-    post<SessionPayload & { two_factor?: 'setup' | 'challenge' | null }>('/auth/admin/login', body),
+    post<SessionPayload>('/auth/admin/login', body),
 
   sendOtp: (body: { phone: string; purpose: OtpPurpose }) => post<OtpSent>('/auth/otp/send', body),
   otpLogin: (body: { phone: string; code: string }) => post<SessionPayload>('/auth/otp/login', body),

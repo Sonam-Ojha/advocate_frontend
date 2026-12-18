@@ -4,14 +4,13 @@ import { useTranslation } from 'react-i18next'
 import { Alert, Badge, Button, Card, EmptyState, PageHeader, QueryStates, Table, useToast, type TableColumn } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { ReasonDialog } from '@/features/admin/control/ReasonDialog'
-import { TwoFactorBadge } from '@/features/admin/security/components'
 import { useAdminSessions, useSecurityWrite } from '@/features/admin/security/queries'
 import type { AdminSessionItem } from '@/features/admin/security/types'
 import { formatDateTime } from '@/features/dashboard/format'
 
 /**
  * Super Admin: who is in the console (Phase 19, D3). Open website sessions in which the console was opened: the admin (masked
- * email), two-factor, device label, masked network, when the console was opened and the last activity. `security.edit` ends
+ * email), device label, masked network, when the console was opened and the last activity. `security.edit` ends
  * another admin's console session (reason, password again; never your own, the Owner Admin's only by the owner).
  */
 export function SecuritySessionsPage() {
@@ -43,7 +42,6 @@ export function SecuritySessionsPage() {
         </div>
       ),
     },
-    { key: 'twoFactor', header: t('adminSecurity.sessions.table.twoFactor'), hideBelow: 'md', cell: (item) => <TwoFactorBadge enabled={item.admin.two_factor_enabled} /> },
     {
       key: 'device',
       header: t('adminSecurity.sessions.table.device'),

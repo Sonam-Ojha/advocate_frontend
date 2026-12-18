@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { Gift, Mail, Smartphone, UserPlus } from 'lucide-react'
+import { Mail, Smartphone, UserPlus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
@@ -14,12 +14,6 @@ import { paths } from '@/routes/paths'
 import { AuthHeader } from './AuthHeader'
 
 type Method = 'email' | 'mobile'
-
-/** A referral code from the URL: letters and digits only, upper case, at most 32 characters; null when nothing is left. */
-function referralCodeFrom(value: string | null): string | null {
-  const code = (value ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32)
-  return code === '' ? null : code
-}
 
 /**
  * Self-registration for advocates (professional details are optional unless the platform requires them). The website
@@ -41,8 +35,6 @@ export function RegisterPage() {
   const minPassword = auth?.password_min_length ?? 8
 
   const redirect = params.get('redirect')
-  // Phase 17 group C: an invite link (`/register?ref=CODE`) passes its platform referral code with the registration.
-  const referralCode = referralCodeFrom(params.get('ref'))
   const [choice, setChoice] = useState<Method>('email')
   const method: Method = !emailEnabled ? 'mobile' : !otpEnabled ? 'email' : choice
 
@@ -71,7 +63,6 @@ export function RegisterPage() {
     locale: i18n.resolvedLanguage,
     enrollment_number: enrollmentNumber.trim() || null,
     bar_council: barCouncil.trim() || null,
-    ...(referralCode ? { referral_code: referralCode } : {}),
   })
 
   const submit = (event: FormEvent) => {
@@ -210,13 +201,6 @@ export function RegisterPage() {
             required={verificationRequired}
           />
         </fieldset>
-
-        {referralCode ? (
-          <p className="flex items-center gap-2 text-xs text-muted-strong" data-testid="referral-note">
-            <Gift size={14} aria-hidden className="shrink-0" />
-            <span>{t('platformReferrals.register.invited', { code: referralCode })}</span>
-          </p>
-        ) : null}
 
         <Button
           type="submit"

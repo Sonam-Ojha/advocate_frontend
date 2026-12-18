@@ -15,7 +15,7 @@ import { paths } from '@/routes/paths'
 const DISPUTABLE = new Set(['paid', 'partially_refunded', 'refunded'])
 
 /**
- * Super Admin: one payment (Phase 17 §15) — every amount, coupon and credit, gateway references, the timeline of
+ * Super Admin: one payment (Phase 17 §15) — every amount and credit, gateway references, the timeline of
  * provider events, refunds (full or partial with a reason, confirmation and the password again; successful only when the
  * provider confirms), disputes and reconciliation. Account-level data only.
  */
@@ -54,8 +54,6 @@ function PaymentView({ data, title }: { data: PaymentDetail; title: string }) {
   const amounts: [string, ReactNode][] = [
     [t('adminPayments.amounts.base'), money(payment.base_minor, currency)],
     [t('adminPayments.amounts.discount'), payment.discount_minor > 0 ? `− ${money(payment.discount_minor, currency)}` : money(0, currency)],
-    [t('adminPayments.amounts.coupon'), payment.coupon ? t('adminPayments.amounts.couponValue', { code: payment.coupon.code, amount: money(payment.coupon.discount_minor, currency) }) : ''],
-    [t('adminPayments.amounts.couponStatus'), data.coupon_redemption ? label('redemptionStatuses', data.coupon_redemption.status) : ''],
     [t('adminPayments.amounts.credit'), payment.credit_minor > 0 ? `− ${money(payment.credit_minor, currency)}` : ''],
     [t('adminPayments.amounts.tax'), money(payment.tax_minor, currency)],
     [t('adminPayments.amounts.total'), <strong key="total">{money(payment.amount_minor, currency)}</strong>],

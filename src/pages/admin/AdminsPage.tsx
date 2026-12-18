@@ -25,9 +25,7 @@ import {
   type Tone,
 } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
-import { ReasonDialog } from '@/features/admin/control/ReasonDialog'
 import { useAdminRoles, useAdmins, useAdminWrite } from '@/features/admin/queries'
-import { TwoFactorBadge } from '@/features/admin/security/components'
 import { ADMIN_STATUSES, type AdminAccount, type AdminStatus } from '@/features/admin/types'
 import { fieldErrors, formError } from '@/features/auth/formErrors'
 import { formatDateTime } from '@/features/dashboard/format'
@@ -41,7 +39,6 @@ type Action =
   | { kind: 'role'; admin: AdminAccount }
   | { kind: 'status'; admin: AdminAccount; status: AdminStatus }
   | { kind: 'transfer'; admin: AdminAccount }
-  | { kind: 'resetTwoFactor'; admin: AdminAccount }
 
 /**
  * Super Admin: who may use the console (Phase 16). The Owner Admin is listed first and cannot be changed here; nobody
@@ -102,13 +99,6 @@ export function AdminsPage() {
       cell: (admin) => <span className="text-muted">{formatDateTime(admin.user.last_login_at, language) || '—'}</span>,
     },
     {
-      // Phase 19 (D1): two-factor is required for every admin; the Owner Admin can reset another admin's.
-      key: 'twoFactor',
-      header: t('adminSecurity.admins.twoFactor'),
-      hideBelow: 'md',
-      cell: (admin) => (admin.two_factor ? <TwoFactorBadge enabled={admin.two_factor.enabled} /> : <span className="text-muted">—</span>),
-    },
-    {
       key: 'status',
       header: t('adminConsole.admins.table.status'),
       cell: (admin) => <Badge tone={STATUS_TONE[admin.status]}>{t(`adminConsole.admins.statuses.${admin.status}`)}</Badge>,
@@ -130,9 +120,6 @@ export function AdminsPage() {
             : null,
           can('admins.suspend') && admin.status !== 'revoked'
             ? { key: 'revoke', label: t('adminConsole.admins.revoke'), danger: true, onSelect: () => setAction({ kind: 'status', admin, status: 'revoked' }) }
-            : null,
-          isOwner && admin.two_factor?.enabled
-            ? { key: 'reset-two-factor', label: t('adminSecurity.admins.reset'), danger: true, onSelect: () => setAction({ kind: 'resetTwoFactor', admin }) }
             : null,
           isOwner && admin.status === 'active'
             ? { key: 'transfer', label: t('adminConsole.admins.transfer'), icon: Crown, onSelect: () => setAction({ kind: 'transfer', admin }) }
@@ -272,42 +259,10 @@ export function AdminsPage() {
         </>
       )}
 
-      {action?.kind === 'resetTwoFactor' ? (
-        <ResetTwoFactorDialog admin={action.admin} onClose={() => setAction(null)} />
-      ) : action ? (
+      {action ? (
         <ActionDialog action={action} roles={roles.data?.roles ?? []} grantable={roles.data?.grantable ?? []} onClose={() => setAction(null)} />
       ) : null}
     </div>
-  )
-}
-
-/**
- * Phase 19 (D1): the Owner Admin resets another admin's two-factor (reason, password again, audited). The admin's website
- * sessions end and they set two-factor up again at their next console sign-in.
- */
-function ResetTwoFactorDialog({ admin, onClose }: { admin: AdminAccount; onClose: () => void }) {
-  const { t } = useTranslation()
-  const toast = useToast()
-  const reset = useAdminWrite((reason: string) => ({ path: `/admin/admins/${admin.uuid}/reset-two-factor`, method: 'POST', body: { reason } }))
-  return (
-    <ReasonDialog
-      open
-      title={t('adminSecurity.admins.resetTitle', { name: admin.user.name ?? '' })}
-      description={t('adminSecurity.admins.resetHelp')}
-      confirmLabel={t('adminSecurity.admins.reset')}
-      tone="danger"
-      loading={reset.isPending}
-      error={reset.error}
-      onCancel={onClose}
-      onConfirm={(reason) =>
-        reset.mutate(reason, {
-          onSuccess: (message) => {
-            toast.show({ title: message ?? t('adminConsole.saved'), tone: 'success' })
-            onClose()
-          },
-        })
-      }
-    />
   )
 }
 
@@ -317,7 +272,7 @@ function ActionDialog({
   grantable,
   onClose,
 }: {
-  action: Exclude<Action, { kind: 'resetTwoFactor' }>
+  action: Action
   roles: { uuid: string; name: string; permissions: string[] }[]
   grantable: string[]
   onClose: () => void

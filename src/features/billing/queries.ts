@@ -14,7 +14,6 @@ import type {
   PlanChangePreview,
   PlanInvitation,
   PlansResponse,
-  QuoteResponse,
   SimulateResponse,
   SubscriptionAccess,
   SubscriptionResponse,
@@ -94,7 +93,7 @@ export function useCheckout() {
     mutationFn: (input: CheckoutInput) =>
       apiRequest<CheckoutResponse>('/billing/checkout', {
         method: 'POST',
-        body: { plan: input.plan, request_id: input.request_id, ...(input.coupon ? { coupon: input.coupon } : {}) },
+        body: { plan: input.plan, request_id: input.request_id },
       }),
     onSuccess: (data) => {
       queryClient.setQueryData<PaymentResponse>(billingKeys.payment(data.payment.uuid), (old) => ({ payment: data.payment, access: old?.access ?? null }))
@@ -107,14 +106,6 @@ export function useCheckout() {
 export function usePlanChangePreview() {
   return useMutation({
     mutationFn: (plan: string) => apiRequest<PlanChangePreview>('/billing/plan-change/preview', { method: 'POST', body: { plan } }),
-  })
-}
-
-/** The server's price for a plan with an optional coupon (the same calculation the checkout makes; nothing is reserved). */
-export function useQuote() {
-  return useMutation({
-    mutationFn: (input: { plan: string; coupon?: string | null }) =>
-      apiRequest<QuoteResponse>('/billing/quote', { method: 'POST', body: { plan: input.plan, ...(input.coupon ? { coupon: input.coupon } : {}) } }),
   })
 }
 

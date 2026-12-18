@@ -7,7 +7,6 @@ import {
   BellOff,
   BellRing,
   Ellipsis,
-  Flag,
   Images,
   Info,
   MessageSquareOff,
@@ -25,7 +24,7 @@ import { cn } from '@/lib/cn'
 import { activeTypers } from './cache'
 import { CentreNote, ChatAvatar } from './components'
 import { Composer } from './Composer'
-import { ConversationSearch, ForwardDialog, MediaLibrary, ReportDialog } from './Dialogs'
+import { ConversationSearch, ForwardDialog, MediaLibrary } from './Dialogs'
 import { dayKey, formatDayLabel, presenceText } from './format'
 import { MessageBubble, OutgoingBubble, type MessageActions } from './MessageBubble'
 import {
@@ -45,7 +44,7 @@ import {
   useTyping,
 } from './queries'
 import { useConversationChannel } from './realtime'
-import type { ChatLimits, ConversationDetail, Message, MuteOption, ReplyQuote, ReportSubject } from './types'
+import type { ChatLimits, ConversationDetail, Message, MuteOption, ReplyQuote } from './types'
 
 const DEFAULT_LIMITS: ChatLimits = { max_files: 5, max_upload_mb: 20, max_length: 4000, edit_minutes: 60, voice_max_seconds: 300, types: [] }
 const DEFAULT_REACTIONS = ['👍', '❤️', '😂', '😮', '🙏', '✅']
@@ -99,7 +98,6 @@ export function ConversationView({ uuid, me, onBack, groupInfoPath }: Conversati
   const [replyTo, setReplyTo] = useState<ReplyQuote | null>(null)
   const [editing, setEditing] = useState<Message | null>(null)
   const [forwarding, setForwarding] = useState<Message | null>(null)
-  const [reporting, setReporting] = useState<{ type: ReportSubject; id: string; name?: string } | null>(null)
   const [panel, setPanel] = useState<'media' | 'search' | null>(null)
   const [deleting, setDeleting] = useState<Message | null>(null)
 
@@ -210,7 +208,6 @@ export function ConversationView({ uuid, me, onBack, groupInfoPath }: Conversati
     onReact: (message, emoji) => react.mutate({ message: message.uuid, emoji }),
     onPin: (message, pinned) => pin.mutate({ message: message.uuid, pinned }),
     onForward: (message) => setForwarding(message),
-    onReport: (message) => setReporting({ type: 'message', id: message.uuid }),
   }
 
   return (
@@ -222,7 +219,6 @@ export function ConversationView({ uuid, me, onBack, groupInfoPath }: Conversati
         onBack={onBack}
         groupInfoPath={groupInfoPath}
         onPanel={setPanel}
-        onReport={setReporting}
         onSettings={(input) => conversationSettings.mutate(input)}
         onBlock={(user, blocked) => block.mutate({ user, blocked })}
       />
@@ -333,7 +329,6 @@ export function ConversationView({ uuid, me, onBack, groupInfoPath }: Conversati
       )}
 
       <ForwardDialog message={forwarding} from={uuid} onClose={() => setForwarding(null)} />
-      <ReportDialog target={reporting} onClose={() => setReporting(null)} />
       <MediaLibrary conversation={uuid} open={panel === 'media'} onClose={() => setPanel(null)} />
       <ConversationSearch conversation={uuid} open={panel === 'search'} onClose={() => setPanel(null)} />
     </section>
@@ -374,12 +369,11 @@ interface HeaderProps {
   onBack?: () => void
   groupInfoPath?: (uuid: string) => string
   onPanel: (panel: 'media' | 'search') => void
-  onReport: (target: { type: ReportSubject; id: string; name?: string }) => void
   onSettings: (input: { pinned?: boolean; archived?: boolean; mute?: MuteOption | null }) => void
   onBlock: (user: string, blocked: boolean) => void
 }
 
-function Header({ data, me, typers, onBack, groupInfoPath, onPanel, onReport, onSettings, onBlock }: HeaderProps) {
+function Header({ data, me, typers, onBack, groupInfoPath, onPanel, onSettings, onBlock }: HeaderProps) {
   const { t, i18n } = useTranslation()
   const [confirmBlock, setConfirmBlock] = useState(false)
   if (!data) {
@@ -412,8 +406,6 @@ function Header({ data, me, typers, onBack, groupInfoPath, onPanel, onReport, on
     { key: 'media', label: t('chat.media.title'), icon: Images, onSelect: () => onPanel('media') },
     { key: 'search', label: t('chat.search.inConversation'), icon: Search, onSelect: () => onPanel('search') },
     data.type === 'direct' && other ? { key: 'block', label: data.blocked ? t('chat.settings.unblock') : t('chat.settings.block'), icon: Ban, danger: !data.blocked, onSelect: () => (data.blocked ? onBlock(other.uuid, false) : setConfirmBlock(true)) } : null,
-    data.type === 'direct' && other ? { key: 'report', label: t('chat.report.person'), icon: Flag, danger: true, onSelect: () => onReport({ type: 'user', id: other.uuid, name: other.name }) } : null,
-    data.type === 'group' ? { key: 'report', label: t('chat.report.group'), icon: Flag, danger: true, onSelect: () => onReport({ type: 'group', id: data.uuid, name: data.title }) } : null,
   ]
 
   return (

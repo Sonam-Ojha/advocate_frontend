@@ -93,8 +93,8 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
   const signedIn = Boolean(user)
   useEffect(
     () =>
-      onSessionRefusal((refusal) => {
-        if (refusal !== 'session_ended' || !signedIn) return
+      onSessionRefusal(() => {
+        if (!signedIn) return
         setSessionEndedNotice(true)
         forget()
       }),

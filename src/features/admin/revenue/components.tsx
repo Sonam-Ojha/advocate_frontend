@@ -2,8 +2,6 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatPercent } from '@/features/admin/business/format'
-import { useReasonText } from './hooks'
-import type { Metric } from './types'
 
 /**
  * Change against the previous period: an arrow and the percentage, with the direction in words for screen readers.
@@ -34,27 +32,6 @@ export function Comparison({ percent, higherIsBetter = true, testId }: { percent
       <span aria-hidden className="font-normal text-muted">
         {t('adminRevenue.comparison.vsPrevious')}
       </span>
-    </span>
-  )
-}
-
-/**
- * A figure that needs history: its formatted value, or "Not enough data yet" with the server's reason — never 0.
- */
-export function MetricValue({ metric, format, testId }: { metric: Metric; format: (value: number) => ReactNode; testId?: string }) {
-  const { t } = useTranslation()
-  const reason = useReasonText()
-  if (metric.status === 'insufficient_data' || metric.value === null) {
-    return (
-      <span className="flex flex-col items-end gap-0.5 text-right" data-testid={testId} data-status="insufficient_data">
-        <span className="text-sm font-semibold text-muted-strong">{t('adminRevenue.notEnoughData')}</span>
-        <span className="text-xs font-normal text-muted">{reason(metric.reason)}</span>
-      </span>
-    )
-  }
-  return (
-    <span data-testid={testId} data-status="ready">
-      {format(metric.value)}
     </span>
   )
 }

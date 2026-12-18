@@ -1,16 +1,10 @@
 {
   "adminSecurity": {
-    "title": "Two-factor authentication",
     "nav": {
       "alerts": "Security alerts",
-      "sessions": "Console sessions",
-      "twoFactor": "My two-factor"
+      "sessions": "Console sessions"
     },
-    "retry": "Try again",
     "saved": "Saved.",
-    "copied": "{{what}} copied.",
-    "copyFailed": "Copying is not available here. Select the text and copy it instead.",
-    "cancelSignIn": "Cancel sign-in",
     "unknownDevice": "Unknown device",
     "network": "Network {{network}}",
     "lastSeen": "Last seen {{date}}",
@@ -24,79 +18,9 @@
       "client": "client",
       "admin": "console admin"
     },
-    "challenge": {
-      "subtitle": "Enter the code from your authenticator app to open the console.",
-      "help": "Open your authenticator app and enter the current 6-digit code for this account.",
-      "recoveryHelp": "Enter one of the recovery codes you saved when you set up two-factor. Each code works once.",
-      "code": "Authentication code",
-      "codeHint": "6 digits. A new code appears every 30 seconds.",
-      "recoveryCode": "Recovery code",
-      "submit": "Verify and open the console",
-      "useRecovery": "Use a recovery code",
-      "useApp": "Use the authenticator app"
-    },
-    "setup": {
-      "subtitle": "Every console admin uses two-factor authentication. Set it up once to continue.",
-      "title": "Set up two-factor authentication",
-      "intro": "After your password, the console will ask for a code from an authenticator app on your phone.",
-      "loading": "Preparing two-factor setup",
-      "stepApp": "Install an authenticator app on your phone (any app that supports time-based codes).",
-      "stepScan": "In the app, add an account and scan this QR code.",
-      "qrLabel": "QR code for two-factor setup of {{account}}",
-      "orKey": "Cannot scan it? Enter this setup key in the app instead:",
-      "key": "Setup key",
-      "copyKey": "Copy key",
-      "accountLine": "Issuer: {{issuer}} · Account: {{account}}",
-      "stepConfirm": "Enter the 6-digit code the app shows to finish.",
-      "submit": "Turn on two-factor",
-      "enterCode": "Enter your code"
-    },
-    "codes": {
-      "subtitle": "Save your recovery codes before you continue.",
-      "title": "Your recovery codes",
-      "help": "Each code signs you in once if you lose your phone. They are shown only now: keep them somewhere safe and private, such as a password manager.",
-      "what": "Recovery codes",
-      "copy": "Copy codes",
-      "download": "Download as text",
-      "fileHeading": "Console recovery codes. Each code works once. Keep this file private.",
-      "saved": "I have saved these recovery codes",
-      "enterConsole": "Continue to the console",
-      "done": "Done"
-    },
-    "twoFactor": {
-      "title": "My two-factor authentication",
-      "description": "The console asks for a code from your authenticator app after your password.",
-      "statusTitle": "Status",
-      "on": "On",
-      "notSetUp": "Not set up",
-      "unknown": "The two-factor status is not available for this session.",
-      "required": "Required",
-      "requiredYes": "Yes, for every console admin",
-      "requiredNo": "Not in this development environment",
-      "method": "Method",
-      "methodApp": "Authenticator app (time-based codes)",
-      "codesLeft": "Recovery codes left",
-      "lowCodes_one": "Only {{count}} recovery code is left. Make new ones so you are not locked out.",
-      "lowCodes_other": "Only {{count}} recovery codes are left. Make new ones so you are not locked out.",
-      "regenerate": "Make new recovery codes",
-      "regenerateTitle": "Make new recovery codes?",
-      "regenerateHelp": "Your current recovery codes stop working at once. The new ones are shown only once. You may be asked for your password.",
-      "regenerateConfirm": "Make new codes",
-      "newCodesTitle": "New recovery codes",
-      "lostTitle": "Lost your phone?",
-      "lostRecovery": "You can still sign in with one of your recovery codes. Each code works once.",
-      "lostAdmin": "To use a new phone, ask the Owner Admin to reset your two-factor. You set it up again at your next sign-in.",
-      "lostOwner": "As the Owner Admin, your own two-factor can only be reset on the server (command legalworkspace:reset-admin-two-factor)."
-    },
-    "admins": {
-      "twoFactor": "Two-factor",
-      "reset": "Reset two-factor",
-      "resetTitle": "Reset two-factor for {{name}}?",
-      "resetHelp": "Their authenticator and recovery codes stop working and their website sessions end. They set two-factor up again at their next console sign-in. You will be asked for your password."
-    },
     "alerts": {
       "title": "Security alerts",
-      "description": "Suspicious sign-ins: new devices, repeated failed sign-ins and wrong two-factor codes. Only the device type and a shortened network are shown.",
+      "description": "Suspicious sign-ins: new devices and repeated failed sign-ins. Only the device type and a shortened network are shown.",
       "detailTitle": "Security alert",
       "back": "All alerts",
       "filters": "Filter alerts",
@@ -157,15 +81,13 @@
       "new_device": "Sign-in from a new device",
       "failed_attempts_account": "Repeated failed sign-ins (one account)",
       "failed_attempts_network": "Repeated failed sign-ins (one network)",
-      "admin_new_device": "Console sign-in from a new device",
-      "admin_two_factor_failures": "Repeated wrong two-factor codes"
+      "admin_new_device": "Console sign-in from a new device"
     },
     "ruleHelp": {
       "new_device": "An account signed in from a device and network not seen for it recently. The person was told.",
       "failed_attempts_account": "Many wrong passwords or codes for one account in a short time. The person was told.",
       "failed_attempts_network": "Many failed sign-ins from one network across several accounts.",
-      "admin_new_device": "A console admin signed in from a new device. The admin was told.",
-      "admin_two_factor_failures": "Several wrong two-factor codes in a row at the console sign-in. The admin was told."
+      "admin_new_device": "A console admin signed in from a new device. The admin was told."
     },
     "channels": {
       "web": "Website",
@@ -179,7 +101,7 @@
     },
     "sessions": {
       "title": "Console sessions",
-      "description": "Who has the console open: website sessions in which an admin entered the console, with two-factor status, device and last activity.",
+      "description": "Who has the console open: website sessions in which an admin entered the console, with device and last activity.",
       "notice": "Ending a session signs that browser out on its next request. You cannot end your own session here, and only the Owner Admin can end the Owner Admin's.",
       "emptyTitle": "No open console sessions",
       "empty": "Console sessions appear here while they are open.",
@@ -187,7 +109,6 @@
       "active": "Active now",
       "table": {
         "admin": "Admin",
-        "twoFactor": "Two-factor",
         "device": "Device",
         "opened": "Console opened",
         "lastSeen": "Last activity",

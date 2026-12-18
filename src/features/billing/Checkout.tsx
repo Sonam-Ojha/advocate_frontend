@@ -1,13 +1,13 @@
-import { CreditCard, Tag, X } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { CreditCard } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { Alert, Badge, Button, Dialog, Input, useToast } from '@/components/ui'
+import { Alert, Button, Dialog, useToast } from '@/components/ui'
 import { ApiError } from '@/lib/api/client'
 import { requestError } from '@/features/tasks/errors'
 import { paths } from '@/routes/paths'
 import { formatDay, formatMoney, newRequestId, refusalText } from './format'
-import { useCheckout, useFreePlan, useQuote, useSchedulePlanChange } from './queries'
+import { useCheckout, useFreePlan, useSchedulePlanChange } from './queries'
 import type { PlanChangePreview, PriceQuote } from './types'
 
 interface PlanDialogProps {
@@ -20,7 +20,7 @@ interface PlanDialogProps {
  * - a refusal is explained and nothing else is offered;
  * - a downgrade is scheduled for the period end after a confirmation (nothing is charged);
  * - a free plan is activated without a payment;
- * - a new plan, renewal or upgrade goes to checkout with the full price breakdown and an optional coupon.
+ * - a new plan, renewal or upgrade goes to checkout with the full price breakdown.
  */
 export function PlanDialog({ preview, onClose }: PlanDialogProps) {
   const { t } = useTranslation()
@@ -129,53 +129,24 @@ function FreePlanBody({ preview, onClose }: PlanDialogProps) {
 }
 
 /**
- * Checkout: the server's breakdown, an optional coupon (checked by the server), then the payment. One request_id per
- * attempt: kept when the same attempt is sent again after an error, new when the coupon changes (another attempt).
+ * Checkout: the server's breakdown, then the payment. One request_id per attempt: kept when the same attempt is sent
+ * again after an error.
  */
 function CheckoutBody({ preview, onClose }: PlanDialogProps) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const quote = useQuote()
   const checkout = useCheckout()
-  const [code, setCode] = useState('')
-  const [applied, setApplied] = useState<{ code: string; quote: PriceQuote } | null>(null)
   const [requestId, setRequestId] = useState(newRequestId)
-  const breakdown = applied?.quote ?? preview.quote
-  const plan = preview.plan.uuid
-  const couponError = quote.error ? (requestError(quote.error, t) ?? t('billing.coupon.invalid')) : null
+  const breakdown = preview.quote
   const payError = requestError(checkout.error, t)
-
-  const apply = (event: FormEvent) => {
-    event.preventDefault()
-    const value = code.trim()
-    if (!value) return
-    quote.mutate(
-      { plan, coupon: value },
-      {
-        onSuccess: (data) => {
-          setApplied({ code: data.coupon?.code ?? value.toUpperCase(), quote: data.quote })
-          setRequestId(newRequestId())
-          checkout.reset()
-        },
-      },
-    )
-  }
-
-  const remove = () => {
-    setApplied(null)
-    setCode('')
-    quote.reset()
-    setRequestId(newRequestId())
-    checkout.reset()
-  }
 
   const pay = () =>
     checkout.mutate(
-      { plan, request_id: requestId, coupon: applied?.code ?? null },
+      { plan: preview.plan.uuid, request_id: requestId },
       {
         onSuccess: (result) => void navigate(paths.advocate.subscriptionPayment(result.payment.uuid)),
         onError: (error) => {
-          // The server refuses a key it already used for another plan or coupon: that attempt is over.
+          // The server refuses a key it already used for another plan: that attempt is over.
           if (error instanceof ApiError && error.code === 'request_id_reused') setRequestId(newRequestId())
         },
       },
@@ -184,35 +155,7 @@ function CheckoutBody({ preview, onClose }: PlanDialogProps) {
   return (
     <div className="flex flex-col gap-5" data-testid="checkout-dialog" data-request-id={requestId}>
       <p className="text-sm text-foreground">{t(`billing.change.explain.${preview.kind}`)}</p>
-      <QuoteBreakdown quote={breakdown} coupon={applied?.code ?? null} />
-
-      {applied ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="success">
-            <Tag size={14} aria-hidden className="mr-1 inline" />
-            {t('billing.coupon.applied', { code: applied.code })}
-          </Badge>
-          <Button size="sm" variant="ghost" icon={X} onClick={remove}>
-            {t('billing.coupon.remove')}
-          </Button>
-        </div>
-      ) : (
-        <form onSubmit={apply} className="flex flex-wrap items-end gap-2" noValidate>
-          <Input
-            label={t('billing.coupon.label')}
-            hint={t('billing.coupon.hint')}
-            value={code}
-            maxLength={40}
-            autoComplete="off"
-            onChange={(event) => setCode(event.target.value)}
-            error={couponError ?? undefined}
-            className="min-w-0 basis-full sm:flex-1 sm:basis-0"
-          />
-          <Button type="submit" variant="secondary" loading={quote.isPending} disabled={code.trim() === ''}>
-            {t('billing.coupon.apply')}
-          </Button>
-        </form>
-      )}
+      <QuoteBreakdown quote={breakdown} />
 
       {payError ? (
         <Alert tone="danger" role="alert">
@@ -232,13 +175,12 @@ function CheckoutBody({ preview, onClose }: PlanDialogProps) {
 }
 
 /** Base, discounts, credit, tax and the payable total, all from the server (nothing is calculated here). */
-export function QuoteBreakdown({ quote, coupon }: { quote: PriceQuote; coupon: string | null }) {
+export function QuoteBreakdown({ quote }: { quote: PriceQuote }) {
   const { t, i18n } = useTranslation()
   const money = (minor: number) => formatMoney(minor, quote.currency, i18n.resolvedLanguage)
   const rows: [string, string, string][] = [
     ['base', t('billing.quote.base'), money(quote.base_minor)],
     ...(quote.discount_minor > 0 ? [['discount', t('billing.quote.discount'), `− ${money(quote.discount_minor)}`] as [string, string, string]] : []),
-    ...(quote.extra_discount_minor > 0 ? [['coupon', coupon ? t('billing.quote.couponCode', { code: coupon }) : t('billing.quote.coupon'), `− ${money(quote.extra_discount_minor)}`] as [string, string, string]] : []),
     ...(quote.credit_minor > 0 ? [['credit', t('billing.quote.credit'), `− ${money(quote.credit_minor)}`] as [string, string, string]] : []),
     ['tax', t('billing.quote.tax'), money(quote.tax_minor)],
   ]

@@ -1,4 +1,4 @@
-import { CalendarClock, Check, Download, Gift, Minus, RotateCcw } from 'lucide-react'
+import { CalendarClock, Check, Download, Minus, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Badge, Button, ButtonLink, Card, CardBody, CardHeader, ConfirmDialog, useToast } from '@/components/ui'
@@ -124,14 +124,6 @@ export function StatusPanel({ data, plans }: StatusPanelProps) {
       <div className="flex min-w-0 flex-col gap-6">
         <IncludedCard access={access} />
         <ExportCard />
-        <Card role="region" aria-labelledby="subscription-invite-heading">
-          <CardHeader id="subscription-invite-heading" title={t('billing.invite.title')} description={t('billing.invite.description')} />
-          <CardBody>
-            <ButtonLink to={paths.advocate.invite} variant="secondary" icon={Gift}>
-              {t('billing.invite.action')}
-            </ButtonLink>
-          </CardBody>
-        </Card>
       </div>
     </div>
   )

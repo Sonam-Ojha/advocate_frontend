@@ -20,11 +20,6 @@ export function AlertStatusBadge({ status }: { status: AlertStatus }) {
   return <Badge tone={STATUS_TONE[status] ?? 'neutral'}>{label('statuses', status)}</Badge>
 }
 
-export function TwoFactorBadge({ enabled }: { enabled: boolean }) {
-  const { t } = useTranslation()
-  return <Badge tone={enabled ? 'success' : 'warning'}>{enabled ? t('adminSecurity.twoFactor.on') : t('adminSecurity.twoFactor.notSetUp')}</Badge>
-}
-
 /** A note for acknowledging (optional) or resolving (required) a security alert. */
 export function NoteDialog({
   open,

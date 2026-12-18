@@ -111,7 +111,6 @@ const plansResponse = (overrides: Partial<PlansResponse> = {}): PlansResponse =>
 const quote = (overrides: Partial<PriceQuote> = {}): PriceQuote => ({
   base_minor: 200000,
   discount_minor: 0,
-  extra_discount_minor: 0,
   credit_minor: 50000,
   net_minor: 150000,
   tax_minor: 27000,
@@ -150,7 +149,6 @@ function payment(overrides: Partial<BillingPayment> = {}): BillingPayment {
     failed_at: null,
     created_at: '2026-12-10T04:30:00+00:00',
     invoice: null,
-    coupon: { code: 'WELCOME20', discount_minor: 20000 },
     credit_minor: 50000,
     refunded_minor: 0,
     refund_status: 'none',
@@ -177,7 +175,6 @@ const receipt = (overrides: Partial<BillingInvoice> = {}): BillingInvoice => ({
   seller: { name: 'RisoDev', address: null, tax_id: null },
   title: 'invoice_receipt',
   is_tax_invoice: false,
-  coupon_code: null,
   tax_label: null,
   tax_percent: null,
   payment_status: 'paid',
@@ -352,17 +349,11 @@ describe('advocate subscription: plans and checkout', () => {
     expect(within(screen.getByTestId('plan-table')).getByRole('columnheader', { name: /Professional Yearly/ })).toBeInTheDocument()
   })
 
-  it('shows the full quote with coupon and credit, and reuses the request_id on retry', async () => {
+  it('shows the full quote with credit, and reuses the request_id on retry', async () => {
     viewport(1280)
     let attempts = 0
-    const fetchMock = api(access(), ({ method, path, body }) => {
+    const fetchMock = api(access(), ({ method, path }) => {
       if (method === 'POST' && path === '/billing/plan-change/preview') return ok(preview())
-      if (method === 'POST' && path === '/billing/quote') {
-        if ((body as { coupon?: string }).coupon === 'BAD') {
-          return { status: 422, body: { success: false, code: 'coupon_expired', message: 'This coupon has expired.' } }
-        }
-        return ok({ plan: { uuid: 'plan-prem', code: 'prem', name: 'Premium' }, kind: 'upgrade', is_free: false, coupon: { code: 'WELCOME20', type: 'fixed', value: 20000, discount_minor: 20000 }, quote: quote({ extra_discount_minor: 20000, net_minor: 130000, tax_minor: 23400, payable_minor: 153400 }) })
-      }
       if (method === 'POST' && path === '/billing/checkout') {
         attempts += 1
         if (attempts === 1) return { status: 503, body: { success: false, code: 'gateway_unavailable', message: 'The payment provider is not available right now.' } }
@@ -380,32 +371,16 @@ describe('advocate subscription: plans and checkout', () => {
     expect(breakdown).toHaveTextContent('Tax₹270.00')
     expect(within(dialog).getByTestId('quote-payable')).toHaveTextContent('₹1,770.00')
 
-    // A refused coupon is explained by the server; nothing changes.
-    await userEvent.type(within(dialog).getByLabelText('Coupon code'), 'BAD')
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Apply' }))
-    expect(await within(dialog).findByText('This coupon has expired.')).toBeInTheDocument()
-    const firstId = within(dialog).getByTestId('checkout-dialog').getAttribute('data-request-id')
+    const requestId = within(dialog).getByTestId('checkout-dialog').getAttribute('data-request-id')
 
-    await userEvent.clear(within(dialog).getByLabelText('Coupon code'))
-    await userEvent.type(within(dialog).getByLabelText('Coupon code'), 'welcome20')
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Apply' }))
-    expect(await within(dialog).findByRole('button', { name: 'Remove coupon' })).toBeInTheDocument()
-    expect(bodyOf(calls(fetchMock, 'POST', '/billing/quote')[1])).toEqual({ plan: 'plan-prem', coupon: 'welcome20' })
-    const withCoupon = within(dialog).getByTestId('quote-breakdown')
-    expect(withCoupon).toHaveTextContent('Coupon WELCOME20− ₹200.00')
-    expect(within(dialog).getByTestId('quote-payable')).toHaveTextContent('₹1,534.00')
-    // A different coupon is a different attempt: a new request_id.
-    const couponId = within(dialog).getByTestId('checkout-dialog').getAttribute('data-request-id')
-    expect(couponId).not.toEqual(firstId)
-
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Pay ₹1,534.00' }))
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Pay ₹1,770.00' }))
     expect(await within(dialog).findByText(/The payment provider is not available right now\./)).toBeInTheDocument()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Try again' }))
     expect(await screen.findByTestId('subscription-payment')).toBeInTheDocument()
 
     const sent = calls(fetchMock, 'POST', '/billing/checkout').map(bodyOf)
     expect(sent).toHaveLength(2)
-    expect(sent[0]).toEqual({ plan: 'plan-prem', request_id: couponId, coupon: 'WELCOME20' })
+    expect(sent[0]).toEqual({ plan: 'plan-prem', request_id: requestId })
     expect(sent[1].request_id).toEqual(sent[0].request_id)
   })
 
@@ -462,7 +437,7 @@ describe('advocate subscription: payments and invoices', () => {
     )
     renderRoute('/advocate/subscription/payments/pay-1', advocateUser())
     const breakdown = await screen.findByTestId('payment-breakdown')
-    expect(breakdown).toHaveTextContent('Coupon WELCOME20− ₹200.00')
+    expect(breakdown).toHaveTextContent('Discount− ₹200.00')
     expect(breakdown).toHaveTextContent('Credit for unused time− ₹500.00')
     expect(screen.getByText('pay-1')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Complete test payment' })).not.toBeInTheDocument()

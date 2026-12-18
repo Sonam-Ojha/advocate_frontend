@@ -40,7 +40,6 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
   features: ['view', 'edit'],
   complimentary: ['view', 'create', 'edit'],
   ai: ['view', 'edit'],
-  moderation: ['view', 'edit', 'suspend'],
   support: ['view', 'edit'],
   feedback: ['view', 'edit'],
   legal: ['view', 'create', 'edit', 'approve'],
@@ -51,13 +50,9 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
   // Phase 17
   plans: ['view', 'edit'],
   subscriptions: ['view', 'edit'],
-  coupons: ['view', 'edit'],
   payments: ['view', 'edit', 'refund', 'export'],
   invoices: ['view', 'export'],
-  referrals: ['view', 'edit'],
   analytics: ['view', 'export'],
-  expenses: ['view', 'edit', 'export'],
-  reports: ['view', 'edit'],
   // Phase 18
   app_control: ['view', 'edit'],
   notifications: ['view', 'create', 'send'],
@@ -72,7 +67,6 @@ const LEGACY_ADMIN: Record<string, string[]> = {
   'admin.ai.manage': ['ai', 'legal'],
   'admin.billing.manage': ['billing', 'complimentary'],
   'admin.courts.manage': ['courts'],
-  'admin.community.moderate': ['moderation'],
 }
 
 /**

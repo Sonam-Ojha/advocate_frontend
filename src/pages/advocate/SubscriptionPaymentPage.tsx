@@ -47,8 +47,7 @@ function PaymentCard({ payment }: { payment: BillingPayment }) {
   const language = i18n.resolvedLanguage
   const money = (minor: number) => formatMoney(minor, payment.currency, language)
   const credit = payment.credit_minor ?? 0
-  const couponDiscount = payment.coupon?.discount_minor ?? 0
-  const planDiscount = Math.max(0, payment.discount_minor - couponDiscount - credit)
+  const planDiscount = Math.max(0, payment.discount_minor - credit)
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
@@ -67,8 +66,7 @@ function PaymentCard({ payment }: { payment: BillingPayment }) {
           <dl className="flex flex-col gap-2 border-t border-border pt-4 text-sm" data-testid="payment-breakdown">
             {[
               ['base', t('billing.payment.price'), money(payment.base_minor)],
-              ...(planDiscount > 0 || (!payment.coupon && credit === 0) ? [['discount', t('billing.payment.discount'), planDiscount > 0 ? `− ${money(planDiscount)}` : money(0)]] : []),
-              ...(payment.coupon ? [['coupon', t('billing.quote.couponCode', { code: payment.coupon.code }), `− ${money(couponDiscount)}`]] : []),
+              ...(planDiscount > 0 || credit === 0 ? [['discount', t('billing.payment.discount'), planDiscount > 0 ? `− ${money(planDiscount)}` : money(0)]] : []),
               ...(credit > 0 ? [['credit', t('billing.quote.credit'), `− ${money(credit)}`]] : []),
               ['tax', t('billing.payment.tax'), money(payment.tax_minor)],
             ].map(([key, label, value]) => (

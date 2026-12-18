@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
 
 export interface DateRange {
   from: string
@@ -20,11 +19,5 @@ export function useDateRange(initial: () => DateRange) {
     if (next.from && next.to && next.from <= next.to) setApplied(next)
   }
   return { range, applied, invalid, change }
-}
-
-/** Provider name in the UI language (unknown keys shown as they are). */
-export function useProviderLabel() {
-  const { t } = useTranslation()
-  return (key: string) => t(`adminBusiness.providers.${key}`, { defaultValue: key })
 }
 

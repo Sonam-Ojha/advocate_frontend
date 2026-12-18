@@ -39,7 +39,6 @@
     "waitingForUser_one": "{{count}} waiting for the user",
     "waitingForUser_other": "{{count}} waiting for the user",
     "newFeedback": "New feedback",
-    "openReports": "Open community reports",
     "paidSubscriptions": "Paid subscriptions",
     "trials_one": "{{count}} on trial",
     "trials_other": "{{count}} on trial",

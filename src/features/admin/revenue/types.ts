@@ -1,6 +1,6 @@
 /**
- * Phase 17 group D2: revenue dashboard and subscription metrics (docs/BUSINESS_ANALYTICS.md "Revenue and subscription metrics").
- * Shapes of `GET /admin/analytics/revenue`, `…/revenue/payments` and `…/subscription-metrics`. Money is integer minor units in
+ * Phase 17 group D2: revenue dashboard (docs/BUSINESS_ANALYTICS.md).
+ * Shapes of `GET /admin/analytics/revenue` and `…/revenue/payments`. Money is integer minor units in
  * `currency`; every figure comes from the server.
  */
 
@@ -132,72 +132,3 @@ export interface RevenuePaymentFilters extends RevenueFilters {
 }
 
 export type RevenueExportSection = 'series' | 'plans' | 'providers'
-
-/** A figure that needs history: `insufficient_data` (value null) carries a reason code. */
-export interface Metric {
-  value: number | null
-  status: 'ready' | 'insufficient_data'
-  reason: string | null
-}
-
-export interface SubscriptionMetricsReport {
-  range: AnalyticsRangePayload
-  currency: string
-  filters: { plan: string | null }
-  at: { start: string; end: string }
-  basis: {
-    recurring_revenue: string
-    new_and_renewed: string
-    cancelled_and_expired: string
-    trials: string
-    refunds: string
-  }
-  excluded_from_recurring_revenue: string[]
-  recurring: {
-    mrr_minor: number
-    arr_minor: number
-    mrr_start_minor: number
-    mrr_growth_percent: number | null
-    active_paid_subscribers: number
-    paid_subscribers_start: number
-    series: { month: string; at: string; mrr_minor: number; arr_minor: number; paid_subscribers: number }[]
-  }
-  collected: { collected_minor: number; refunds_minor: number; net_minor: number; note: string }
-  movements: {
-    new: number
-    renewed: number
-    upgraded: number
-    other_paid: number
-    cancelled: number
-    cancel_requests: number
-    expired: number
-    trials_expired: number
-  }
-  trials: {
-    started: number
-    active_at_end: number
-    active_basis: string
-    converted: number
-    conversion: Metric
-    note: string
-  }
-  conversion: { free_to_paid: Metric & { registered: number; converted: number } }
-  churn: {
-    subscribers_at_start: number
-    churned_subscribers: number
-    subscriber_churn: Metric
-    subscriber_retention: Metric
-    revenue_churn: Metric
-    net_revenue_retention: Metric
-  }
-  per_user: {
-    advocates: number
-    arpu: Metric
-    arppu: Metric
-    monthly_churn_percent: number | null
-    history_months: number
-    ltv: Metric & { label: 'estimated' }
-  }
-  plans: { plan_code: string; plan_name: string | null; paid_subscribers: number; mrr_minor: number; payments_in_range: number; share_percent: number | null }[]
-  complimentary: { lifetime_active: number; temporary_active: number; granted_in_range: number }
-}

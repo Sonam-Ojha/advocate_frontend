@@ -68,21 +68,6 @@ export interface AdminSummary {
   /** False for advocate / client accounts until they use the admin sign-in (or after the idle timeout). */
   session_active: boolean
   reauth_fresh: boolean
-  /** Phase 19 (D1–D2): two-factor state; the console opens only when `passed` (absent from older payloads). */
-  two_factor?: AdminTwoFactorState | null
-}
-
-/** Mirrors `AdminSession::twoFactorState()` (`auth/me` `data.admin.two_factor`, `GET admin/session`, `GET admin/two-factor`). */
-export interface AdminTwoFactorState {
-  /** Two-factor applies to this account (always outside local / testing). */
-  required: boolean
-  /** A secret is confirmed. */
-  enabled: boolean
-  /** The code was entered in this session (the console is open). */
-  passed: boolean
-  /** The password was checked and the code step is open. */
-  pending: boolean
-  recovery_codes_left: number
 }
 
 export type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated'

@@ -1,16 +1,13 @@
 import { QueryClient } from '@tanstack/react-query'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import { AppProviders } from '@/app/AppProviders'
 import { PersonSessionsCard } from '@/features/admin/security/components'
 import type { AdminSessionItem, SecurityAlert } from '@/features/admin/security/types'
-import type { AdminAccount } from '@/features/admin/types'
-import type { AdminSummary, AdminTwoFactorState, AuthUser } from '@/features/auth/types'
+import type { AdminSummary, AuthUser } from '@/features/auth/types'
 import { notificationHref } from '@/features/notifications/links'
 import { setSessionEndedNotice } from '@/lib/api/sessionEvents'
-import { routes } from '@/routes/routes'
 import { bodyOf, calls, mockApi, ok, paged } from '@/test/api'
 import { adminSummaryFor, makeUser, renderRoute } from '@/test/utils'
 
@@ -18,41 +15,12 @@ afterEach(() => {
   setSessionEndedNotice(false)
 })
 
-const twoFactor = (overrides: Partial<AdminTwoFactorState> = {}): AdminTwoFactorState => ({
-  required: true,
-  enabled: true,
-  passed: true,
-  pending: false,
-  recovery_codes_left: 10,
-  ...overrides,
-})
-
-/** A Super Admin whose console is open (`passed`) or waiting for the code step (`pending`). */
-function admin(state: 'open' | 'challenge' | 'setup', summary: Partial<AdminSummary> = {}): AuthUser {
-  const open = state === 'open'
-  return makeUser(['super_admin'], [], {
-    admin: {
-      ...adminSummaryFor([]),
-      session_active: open,
-      two_factor: twoFactor({ passed: open, pending: !open, enabled: state !== 'setup', recovery_codes_left: state === 'setup' ? 0 : 10 }),
-      ...summary,
-    },
-  })
+/** A Super Admin whose console is open. */
+function admin(summary: Partial<AdminSummary> = {}): AuthUser {
+  return makeUser(['super_admin'], [], { admin: { ...adminSummaryFor([]), session_active: true, ...summary } })
 }
 
 const failure = (status: number, code: string, message = 'Refused.') => ({ status, body: { success: false, code, message } })
-
-/** Renders the route tree without an injected user: the session comes from GET /auth/me like in the running app. */
-function renderLive(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  render(
-    <AppProviders queryClient={queryClient}>
-      <RouterProvider router={router} />
-    </AppProviders>,
-  )
-  return { router }
-}
 
 async function signInWithPassword() {
   await userEvent.type(await screen.findByLabelText('Email address'), 'root@example.test')
@@ -60,119 +28,13 @@ async function signInWithPassword() {
   await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 }
 
-describe('admin sign-in with two-factor', () => {
-  it('asks for the code after the password, shows a wrong code and opens the console with the right one', async () => {
-    let attempts = 0
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'POST' && path === '/auth/admin/login') return ok({ user: admin('challenge'), two_factor: 'challenge' })
-      if (method === 'POST' && path === '/admin/two-factor/verify') {
-        attempts += 1
-        return attempts === 1
-          ? { status: 422, body: { success: false, code: 'two_factor_invalid_code', message: 'That code is not valid.', errors: { code: ['That code is not valid.'] } } }
-          : ok({ method: 'totp', recovery_codes_left: 10, user: admin('open') })
-      }
-      return undefined
-    })
-    const { router } = renderRoute('/admin/login?redirect=%2Fadmin%2Fsecurity%2Ftwo-factor')
+describe('admin sign-in', () => {
+  it('opens the console right after the password', async () => {
+    const fetchMock = mockApi(({ method, path }) => (method === 'POST' && path === '/auth/admin/login' ? ok({ user: admin() }) : undefined))
+    const { router } = renderRoute('/admin/login?redirect=%2Fadmin%2Fsecurity%2Falerts')
     await signInWithPassword()
-
-    const step = await screen.findByTestId('two-factor-challenge')
-    expect(router.state.location.pathname).toBe('/admin/login')
-    const field = within(step).getByLabelText('Authentication code')
-    const submit = within(step).getByRole('button', { name: 'Verify and open the console' })
-    expect(submit).toBeDisabled()
-    await userEvent.type(field, '12a3456')
-    expect(field).toHaveValue('123456')
-    await userEvent.click(submit)
-    expect(await within(step).findByText('That code is not valid.')).toBeInTheDocument()
-    expect(router.state.location.pathname).toBe('/admin/login')
-
-    await userEvent.clear(field)
-    await userEvent.type(field, '654321')
-    await userEvent.click(within(step).getByRole('button', { name: 'Verify and open the console' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/security/two-factor'))
-    const verifies = calls(fetchMock, 'POST', '/admin/two-factor/verify')
-    expect(verifies.map(bodyOf)).toEqual([{ code: '123456' }, { code: '654321' }])
-    // The session (and its CSRF token) was regenerated: the XSRF cookie is fetched again after the code.
-    const urls = fetchMock.mock.calls.map(([url]) => String(url))
-    expect(urls.slice(urls.findLastIndex((url) => url.endsWith('/admin/two-factor/verify'))).some((url) => url.endsWith('/sanctum/csrf-cookie'))).toBe(true)
-  })
-
-  it('accepts a recovery code instead of the app code', async () => {
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'POST' && path === '/auth/admin/login') return ok({ user: admin('challenge'), two_factor: 'challenge' })
-      if (method === 'POST' && path === '/admin/two-factor/verify') return ok({ method: 'recovery', recovery_codes_left: 9, user: admin('open') })
-      if (path.startsWith('/admin/')) return failure(500, 'server_error')
-      return undefined
-    })
-    const { router } = renderRoute('/admin/login')
-    await signInWithPassword()
-
-    const step = await screen.findByTestId('two-factor-challenge')
-    await userEvent.click(within(step).getByRole('button', { name: 'Use a recovery code' }))
-    await userEvent.type(within(step).getByLabelText('Recovery code'), 'abcde-12345')
-    await userEvent.click(within(step).getByRole('button', { name: 'Verify and open the console' }))
-
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin'))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/two-factor/verify')[0])).toEqual({ recovery_code: 'abcde-12345' })
-  })
-
-  it('sets two-factor up with a QR code and the key, then shows the recovery codes once before the console', async () => {
-    const codes = Array.from({ length: 10 }, (_, index) => `code${index}-abcde`)
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'POST' && path === '/auth/admin/login') return ok({ user: admin('setup'), two_factor: 'setup' })
-      if (method === 'POST' && path === '/admin/two-factor/setup')
-        return ok({ secret: 'JBSWY3DPEHPK3PXPJBSW', otpauth_uri: 'otpauth://totp/LW:root%40example.test?secret=JBSWY3DPEHPK3PXPJBSW&issuer=LW', issuer: 'LW', account: 'root@example.test' })
-      if (method === 'POST' && path === '/admin/two-factor/confirm') return ok({ recovery_codes: codes, user: admin('open') })
-      if (path.startsWith('/admin/')) return failure(500, 'server_error')
-      return undefined
-    })
-    const { router } = renderRoute('/admin/login')
-    await signInWithPassword()
-
-    const setup = await screen.findByTestId('two-factor-setup')
-    expect(within(setup).getByTestId('two-factor-qr')).toHaveAttribute('aria-label', 'QR code for two-factor setup of root@example.test')
-    expect(within(setup).getByTestId('two-factor-qr').querySelector('path')?.getAttribute('d')).toMatch(/^M\d+ \d+h1v1h-1z/)
-    expect(within(setup).getByTestId('two-factor-key')).toHaveTextContent('JBSW Y3DP EHPK 3PXP JBSW')
-    await userEvent.type(within(setup).getByLabelText('Authentication code'), '246810')
-    await userEvent.click(within(setup).getByRole('button', { name: 'Turn on two-factor' }))
-
-    const panel = await screen.findByTestId('recovery-codes')
-    expect(within(panel).getAllByRole('listitem')).toHaveLength(10)
-    expect(panel).toHaveTextContent('code0-abcde')
-    // The console is open on the server, but the page stays until the codes are saved.
-    expect(router.state.location.pathname).toBe('/admin/login')
-    const go = within(panel).getByRole('button', { name: 'Continue to the console' })
-    expect(go).toBeDisabled()
-    await userEvent.click(within(panel).getByLabelText('I have saved these recovery codes'))
-    await userEvent.click(go)
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin'))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/two-factor/confirm')[0])).toEqual({ code: '246810' })
-  })
-
-  it('sends an admin whose code step is open back to it instead of an error', async () => {
-    mockApi(({ method, path }) => (method === 'GET' && path === '/auth/me' ? ok(admin('challenge')) : undefined))
-    const { router } = renderLive('/admin/security/alerts')
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/login'))
-    expect(router.state.location.search).toContain('reason=two_factor')
-    expect(await screen.findByTestId('two-factor-challenge')).toBeInTheDocument()
-    // The password notice is not shown during the code step.
-    expect(screen.queryByText(/confirm your password/i)).toBeNull()
-  })
-
-  it('shows the code step when a console request answers two_factor_required', async () => {
-    let me = 0
-    mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/auth/me') {
-        me += 1
-        return ok(me === 1 ? admin('open') : admin('challenge'))
-      }
-      if (path === '/admin/security/alerts') return failure(403, 'two_factor_required', 'Enter the code.')
-      return undefined
-    })
-    const { router } = renderLive('/admin/security/alerts')
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/login'))
-    expect(await screen.findByTestId('two-factor-challenge')).toBeInTheDocument()
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/security/alerts'))
+    expect(calls(fetchMock, 'POST', '/auth/admin/login')).toHaveLength(1)
   })
 })
 
@@ -194,18 +56,18 @@ const alert = (overrides: Partial<SecurityAlert> = {}): SecurityAlert => ({
   ...overrides,
 })
 
-const securityViewer = () => admin('open', { level: 'admin', role: 'support_admin', role_name: 'Support Admin', permissions: ['dashboard.view', 'security.view'] })
+const securityViewer = () => admin({ level: 'admin', role: 'support_admin', role_name: 'Support Admin', permissions: ['dashboard.view', 'security.view'] })
 
 describe('security alerts', () => {
   it('lists alerts with counts and filters them', async () => {
     const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/admin/security/alerts') return ok({ ...paged([alert(), alert({ uuid: 'al-2', rule: 'admin_two_factor_failures', severity: 'high', user: null })]), counts: { open: 2, open_high: 1, acknowledged: 4 } })
+      if (method === 'GET' && path === '/admin/security/alerts') return ok({ ...paged([alert(), alert({ uuid: 'al-2', rule: 'admin_new_device', severity: 'high', user: null })]), counts: { open: 2, open_high: 1, acknowledged: 4 } })
       return undefined
     })
-    renderRoute('/admin/security/alerts', admin('open'))
+    renderRoute('/admin/security/alerts', admin())
 
     expect(await screen.findByRole('link', { name: 'Repeated failed sign-ins (one account)' })).toHaveAttribute('href', '/admin/security/alerts/al-1')
-    expect(screen.getByRole('link', { name: 'Repeated wrong two-factor codes' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Console sign-in from a new device' })).toBeInTheDocument()
     expect(screen.getByTestId('security-alert-counts')).toHaveTextContent(/Open2/)
     expect(screen.getByTestId('security-alert-counts')).toHaveTextContent(/Acknowledged4/)
     expect(calls(fetchMock, 'GET', '/admin/security/alerts')[0].url.searchParams.get('status')).toBe('open')
@@ -228,7 +90,7 @@ describe('security alerts', () => {
       }
       return undefined
     })
-    renderRoute('/admin/security/alerts/al-1', admin('open'))
+    renderRoute('/admin/security/alerts/al-1', admin())
 
     const facts = await screen.findByTestId('security-alert-facts')
     expect(facts).toHaveTextContent('203.0.113.0/24')
@@ -262,11 +124,10 @@ describe('security alerts', () => {
     expect(screen.queryByRole('button', { name: 'Resolve' })).toBeNull()
   })
 
-  it('shows the security nav group only with the permission, and two-factor to every admin', async () => {
+  it('shows the security nav group only with the permission', async () => {
     mockApi(() => ok({}))
-    renderRoute('/admin/security/two-factor', admin('open', { level: 'admin', role: 'x', role_name: 'X', permissions: ['dashboard.view'] }))
-    expect(await screen.findByTestId('my-two-factor')).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'My two-factor' }).length).toBeGreaterThan(0)
+    renderRoute('/admin', admin({ level: 'admin', role: 'x', role_name: 'X', permissions: ['dashboard.view'] }))
+    expect(await screen.findByRole('main')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Security alerts' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Console sessions' })).toBeNull()
   })
@@ -274,7 +135,7 @@ describe('security alerts', () => {
 
 const session = (overrides: Partial<AdminSessionItem> = {}): AdminSessionItem => ({
   uuid: '11111111-1111-4111-8111-111111111111',
-  admin: { uuid: 'a-2', name: 'Ravi Kumar', email: 'r•••@example.test', is_owner: false, is_me: false, two_factor_enabled: true },
+  admin: { uuid: 'a-2', name: 'Ravi Kumar', email: 'r•••@example.test', is_owner: false, is_me: false },
   device: 'Firefox · Linux',
   network: '198.51.100.0/24',
   console_opened_at: '2026-12-14T07:00:00+00:00',
@@ -292,7 +153,7 @@ describe('console sessions', () => {
       if (method === 'POST' && path === '/admin/security/sessions/11111111-1111-4111-8111-111111111111/end') return { body: { success: true, data: null, message: 'The session has ended.' } }
       return undefined
     })
-    renderRoute('/admin/security/sessions', admin('open'))
+    renderRoute('/admin/security/sessions', admin())
 
     expect(await screen.findByText('Ravi Kumar')).toBeInTheDocument()
     expect(screen.getAllByText('Active now').length).toBe(2)
@@ -315,64 +176,6 @@ describe('console sessions', () => {
   })
 })
 
-const adminAccount = (overrides: Partial<AdminAccount> = {}): AdminAccount => ({
-  uuid: 'a-1',
-  user: { uuid: 'u-1', name: 'Asha Rao', email: 'asha@example.test', status: 'active', is_advocate: false, last_login_at: null },
-  level: 'admin',
-  is_owner: false,
-  is_me: false,
-  role: { uuid: 'r-support', key: 'support_admin', name: 'Support Admin' },
-  status: 'active',
-  status_reason: null,
-  status_changed_at: null,
-  granted_by: 'Owner',
-  granted_at: '2026-12-10T10:00:00+00:00',
-  two_factor: { enabled: true, confirmed_at: '2026-12-11T10:00:00+00:00' },
-  ...overrides,
-})
-
-describe('admin list two-factor', () => {
-  const list = () =>
-    ok({ ...paged([adminAccount(), adminAccount({ uuid: 'a-3', user: { ...adminAccount().user, name: 'New Admin' }, two_factor: { enabled: false, confirmed_at: null } })]), invitations: [] })
-
-  it('shows each admin’s two-factor and lets the Owner Admin reset it with a reason', async () => {
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/admin/roles') return ok({ roles: [], modules: [], grantable: [] })
-      if (method === 'GET' && path === '/admin/admins') return list()
-      if (method === 'POST' && path === '/admin/admins/a-1/reset-two-factor') return { body: { success: true, data: null, message: 'Two-factor authentication was reset.' } }
-      return undefined
-    })
-    renderRoute('/admin/admins', admin('open'))
-
-    expect(await screen.findByText('New Admin')).toBeInTheDocument()
-    expect(screen.getAllByText('On').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Not set up').length).toBeGreaterThan(0)
-    await userEvent.click(screen.getByRole('button', { name: 'Actions for New Admin' }))
-    expect(screen.queryByRole('menuitem', { name: 'Reset two-factor' })).toBeNull()
-    await userEvent.keyboard('{Escape}')
-
-    await userEvent.click(screen.getByRole('button', { name: 'Actions for Asha Rao' }))
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Reset two-factor' }))
-    const dialog = await screen.findByTestId('reason-dialog')
-    await userEvent.type(within(dialog).getByLabelText('Reason'), 'Lost phone')
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Reset two-factor' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/admins/a-1/reset-two-factor')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/admins/a-1/reset-two-factor')[0])).toEqual({ reason: 'Lost phone' })
-  })
-
-  it('offers no reset to admins who are not the Owner Admin', async () => {
-    mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/admin/roles') return ok({ roles: [], modules: [], grantable: [] })
-      if (method === 'GET' && path === '/admin/admins') return list()
-      return undefined
-    })
-    renderRoute('/admin/admins', admin('open', { level: 'admin', role: 'super_admin', role_name: 'Super Admin', permissions: ['dashboard.view', 'admins.view', 'admins.suspend', 'roles.view'] }))
-    await userEvent.click(await screen.findByRole('button', { name: 'Actions for Asha Rao' }))
-    expect(screen.getByRole('menuitem', { name: 'Suspend' })).toBeInTheDocument()
-    expect(screen.queryByRole('menuitem', { name: 'Reset two-factor' })).toBeNull()
-  })
-})
-
 describe('people sessions card', () => {
   it('lists app sign-ins and website sessions and ends one with a reason', async () => {
     const fetchMock = mockApi(({ method, path }) => {
@@ -388,7 +191,7 @@ describe('people sessions card', () => {
       return undefined
     })
     render(
-      <AppProviders queryClient={new QueryClient({ defaultOptions: { queries: { retry: false } } })} initialUser={admin('open')}>
+      <AppProviders queryClient={new QueryClient({ defaultOptions: { queries: { retry: false } } })} initialUser={admin()}>
         <PersonSessionsCard userUuid="u-9" manageable />
       </AppProviders>,
     )
@@ -414,7 +217,7 @@ describe('people sessions card', () => {
         : undefined,
     )
     render(
-      <AppProviders queryClient={new QueryClient({ defaultOptions: { queries: { retry: false } } })} initialUser={admin('open')}>
+      <AppProviders queryClient={new QueryClient({ defaultOptions: { queries: { retry: false } } })} initialUser={admin()}>
         <PersonSessionsCard userUuid="u-9" manageable={false} />
       </AppProviders>,
     )
@@ -475,7 +278,7 @@ describe('security notification links', () => {
   it('opens the alert in the console and the account settings for advocates', () => {
     expect(notificationHref({ type: 'security_alert', alert: 'al-1' }, 'admin')).toBe('/admin/security/alerts/al-1')
     expect(notificationHref({ type: 'security_alert' }, 'admin')).toBe('/admin/security/alerts')
-    expect(notificationHref({ type: 'account_security' }, 'admin')).toBe('/admin/security/two-factor')
+    expect(notificationHref({ type: 'account_security' }, 'admin')).toBeNull()
     expect(notificationHref({ type: 'account_security' }, 'advocate')).toBe('/advocate/settings#devices')
     expect(notificationHref({ type: 'security_alert', alert: 'al-1' }, 'advocate')).toBeNull()
   })

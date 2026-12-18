@@ -60,7 +60,6 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
     return (VERIFICATION_FILTERS as readonly string[]).includes(value) ? value : ''
   })
   const [access, setAccess] = useState('')
-  const [reported, setReported] = useState('')
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [sort, setSort] = useState('')
@@ -71,12 +70,12 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
   const [exporting, setExporting] = useState(false)
   const q = useDebouncedValue(search.trim())
   const advocates = kind === 'advocates'
-  const filters = advocates ? { search: q, status, verification, access, from, to, sort } : { search: q, status, reported, from, to, sort }
+  const filters = advocates ? { search: q, status, verification, access, from, to, sort } : { search: q, status, from, to, sort }
   const query = usePeople(kind, { ...filters, page })
   const counts = advocates ? (query.data as { verification_counts?: VerificationCounts } | undefined)?.verification_counts : undefined
   const canBulk = can(`${kind}.suspend`)
   const language = i18n.resolvedLanguage
-  const filtered = Boolean(q || status || verification || access || reported || from || to)
+  const filtered = Boolean(q || status || verification || access || from || to)
   const detailPath = (uuid: string) => (advocates ? paths.admin.advocate(uuid) : paths.admin.client(uuid))
 
   const change = (setter: (value: string) => void) => (value: string) => {
@@ -186,15 +185,6 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
         ] satisfies TableColumn<PersonRow>[])
       : ([
           { key: 'linked', header: t('adminPeople.list.linkedAdvocates'), align: 'right', hideBelow: 'md', cell: (row) => <span>{(row as ClientRow).linked_advocates}</span> },
-          {
-            key: 'reports',
-            header: t('adminPeople.list.openReports'),
-            align: 'right',
-            cell: (row) => {
-              const count = (row as ClientRow).open_reports
-              return count > 0 ? <Badge tone="warning">{count}</Badge> : <span className="text-muted">0</span>
-            },
-          },
         ] satisfies TableColumn<PersonRow>[])),
     { key: 'status', header: t('adminPeople.list.status'), cell: (row) => <AccountStatusBadge status={row.status} /> },
     {
@@ -266,13 +256,7 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
               ))}
             </Select>
           </>
-        ) : (
-          <Select label={t('adminPeople.list.reported')} value={reported} onChange={(e) => change(setReported)(e.target.value)}>
-            <option value="">{t('adminPeople.list.any')}</option>
-            <option value="1">{t('adminPeople.list.reportedYes')}</option>
-            <option value="0">{t('adminPeople.list.reportedNo')}</option>
-          </Select>
-        )}
+        ) : null}
         <Input label={t('adminPeople.list.joinedFrom')} type="date" value={from} max={to || undefined} onChange={(e) => change(setFrom)(e.target.value)} />
         <Input label={t('adminPeople.list.joinedTo')} type="date" value={to} min={from || undefined} onChange={(e) => change(setTo)(e.target.value)} />
         <Select label={t('adminPeople.list.sort')} value={sort} onChange={(e) => change(setSort)(e.target.value)}>

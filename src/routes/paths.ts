@@ -136,8 +136,6 @@ export const paths = {
     feedback: '/advocate/feedback',
     newFeedback: '/advocate/feedback/new',
     feedbackItem: (uuid: string) => `/advocate/feedback/${uuid}`,
-    /** Phase 17 group C: "Invite and earn" — my platform referral code, invites and rewards (not the case referrals above). */
-    invite: '/advocate/invite',
   },
   admin: {
     root: '/admin',
@@ -154,10 +152,6 @@ export const paths = {
     billingSubscriber: (uuid: string) => `/admin/billing/subscribers/${uuid}`,
     /** Court tracker console (Phase 12); `tab` = providers | directory | reporters | reports | settings. */
     courts: (tab?: string) => (tab ? `/admin/courts?tab=${tab}` : '/admin/courts'),
-    /** Community moderation (Phase 14); `tab` = reports | posts | users | history | guidelines | categories. */
-    moderation: (tab?: string) => (tab ? `/admin/moderation?tab=${tab}` : '/admin/moderation'),
-    moderationReport: (uuid: string) => `/admin/moderation/reports/${uuid}`,
-    moderationUser: (uuid: string) => `/admin/moderation/users/${uuid}`,
     settings: '/admin/settings',
     notifications: '/admin/notifications',
     // Phase 16: Super Admin console modules.
@@ -186,20 +180,10 @@ export const paths = {
     roles: '/admin/settings?tab=roles',
     audit: '/admin/settings?tab=audit',
     // Phase 17 (docs/BUSINESS_ANALYTICS.md, group D1): Growth and Business Analytics pages.
-    // Phase 17 group C (docs/REFERRAL_AND_REWARDS.md): platform referral program, analytics and rewards.
-    referralProgram: '/admin/referrals',
-    referralAnalytics: '/admin/referrals/analytics',
-    referralRewards: '/admin/referrals/rewards',
     analyticsGrowth: '/admin/analytics/growth',
     analyticsEngagement: '/admin/analytics/engagement',
-    analyticsFeatures: '/admin/analytics/features',
-    analyticsAiCost: '/admin/analytics/ai-cost',
-    analyticsProfitability: '/admin/analytics/profitability',
-    // Phase 17 group D2: revenue dashboard, subscription metrics and scheduled reports.
+    // Phase 17 group D2: revenue dashboard.
     analyticsRevenue: '/admin/analytics/revenue',
-    analyticsSubscriptions: '/admin/analytics/subscriptions',
-    reports: '/admin/reports',
-    expenses: '/admin/expenses',
     // Phase 17 (docs/SUBSCRIPTION_MANAGEMENT.md): Subscription Management.
     subscriptionDashboard: '/admin/subscriptions',
     subscriptionsActive: '/admin/subscriptions/active',
@@ -211,7 +195,7 @@ export const paths = {
     plan: (uuid: string) => `/admin/plans/${uuid}`,
     editPlan: (uuid: string) => `/admin/plans/${uuid}/edit`,
     freeLaunch: '/admin/free-launch',
-    // Phase 17 group B (docs/PAYMENT_ARCHITECTURE.md, docs/BILLING_AND_INVOICES.md): Payments and Billing, Coupons.
+    // Phase 17 group B (docs/PAYMENT_ARCHITECTURE.md, docs/BILLING_AND_INVOICES.md): Payments and Billing.
     transactions: '/admin/payments',
     payments: '/admin/payments',
     failedPayments: '/admin/payments?section=failed',
@@ -221,15 +205,10 @@ export const paths = {
     invoices: '/admin/payments?section=invoices',
     invoice: (uuid: string) => `/admin/invoices/${uuid}`,
     billingSettings: '/admin/payments?section=billing-settings',
-    coupons: '/admin/coupons',
-    newCoupon: '/admin/coupons/new',
-    coupon: (uuid: string) => `/admin/coupons/${uuid}`,
-    editCoupon: (uuid: string) => `/admin/coupons/${uuid}/edit`,
     // Phase 19 (W1): Security center (docs/SECURITY_CENTER.md).
     securityAlerts: '/admin/security/alerts',
     securityAlert: (uuid: string) => `/admin/security/alerts/${uuid}`,
     securitySessions: '/admin/security/sessions',
-    securityTwoFactor: '/admin/security/two-factor',
     // Phase 19 (W2): System operations (docs/SYSTEM_OPERATIONS.md).
   },
 } as const

@@ -3,21 +3,15 @@
  *
  * - 401 `session_ended`: this website session was ended elsewhere (sign out everywhere, the devices list, a password change,
  *   an admin). The auth provider forgets the user and the sign-in page explains why.
- * - 403 `two_factor_required` / `two_factor_setup_required`: the console is waiting for the two-factor code (or its setup).
- *   The console guard reloads the session and shows the code step instead of an error.
  *
  * The API client reports them here after the failing request has settled; the request itself still fails normally.
  */
-export type SessionRefusal = 'session_ended' | 'two_factor'
+export type SessionRefusal = 'session_ended'
 
 const listeners = new Set<(refusal: SessionRefusal) => void>()
 
-export const TWO_FACTOR_CODES = ['two_factor_required', 'two_factor_setup_required'] as const
-
 export function sessionRefusal(status: number, code: string): SessionRefusal | null {
-  if (status === 401 && code === 'session_ended') return 'session_ended'
-  if (status === 403 && (TWO_FACTOR_CODES as readonly string[]).includes(code)) return 'two_factor'
-  return null
+  return status === 401 && code === 'session_ended' ? 'session_ended' : null
 }
 
 export function reportSessionRefusal(refusal: SessionRefusal): void {

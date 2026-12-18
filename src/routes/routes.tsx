@@ -163,8 +163,6 @@ export const routes: RouteObject[] = [
           { path: 'feedback', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateFeedbackPage }) },
           { path: 'feedback/new', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateNewFeedbackPage }) },
           { path: 'feedback/:uuid', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateFeedbackItemPage }) },
-          // Phase 17 group C: "Invite and earn" (platform referral program; not the case referrals).
-          { path: 'invite', lazy: async () => ({ Component: (await import('@/pages/portal/InvitePages')).AdvocateInvitePage }) },
         ],
       },
       {
@@ -188,7 +186,6 @@ export const routes: RouteObject[] = [
           { path: 'security/alerts', lazy: async () => ({ Component: (await import('@/pages/admin/SecurityAlertsPage')).SecurityAlertsPage }) },
           { path: 'security/alerts/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/SecurityAlertPage')).SecurityAlertPage }) },
           { path: 'security/sessions', lazy: async () => ({ Component: (await import('@/pages/admin/SecuritySessionsPage')).SecuritySessionsPage }) },
-          { path: 'security/two-factor', lazy: async () => ({ Component: (await import('@/pages/admin/TwoFactorPage')).TwoFactorPage }) },
           // Phase 17 group A: Subscription Management (docs/SUBSCRIPTION_MANAGEMENT.md).
           { path: 'subscriptions', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionDashboardPage')).SubscriptionDashboardPage }) },
           { path: 'subscriptions/active', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionListPages')).ActiveSubscriptionsPage }) },
@@ -200,7 +197,7 @@ export const routes: RouteObject[] = [
           { path: 'plans/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/PlanDetailPage')).PlanDetailPage }) },
           { path: 'plans/:uuid/edit', lazy: async () => ({ Component: (await import('@/pages/admin/PlanEditorPage')).PlanEditorPage }) },
           { path: 'free-launch', lazy: async () => ({ Component: (await import('@/pages/admin/FreeLaunchPage')).FreeLaunchPage }) },
-          // Phase 17 group B: Payments and Billing, Coupons (docs/PAYMENT_ARCHITECTURE.md, docs/BILLING_AND_INVOICES.md).
+          // Phase 17 group B: Payments and Billing (docs/PAYMENT_ARCHITECTURE.md, docs/BILLING_AND_INVOICES.md).
           { path: 'payments', lazy: async () => ({ Component: (await import('@/pages/admin/AdminPaymentsHubPage')).AdminPaymentsHubPage }) },
           { path: 'payments/failed', element: <Navigate to={paths.admin.failedPayments} replace /> },
           { path: 'payments/refunds', element: <Navigate to={paths.admin.refunds()} replace /> },
@@ -209,25 +206,11 @@ export const routes: RouteObject[] = [
           { path: 'invoices', element: <Navigate to={paths.admin.invoices} replace /> },
           { path: 'invoices/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/AdminInvoicesPage')).AdminInvoicePage }) },
           { path: 'billing-settings', element: <Navigate to={paths.admin.billingSettings} replace /> },
-          { path: 'coupons', lazy: async () => ({ Component: (await import('@/pages/admin/CouponsPage')).CouponsPage }) },
-          { path: 'coupons/new', lazy: async () => ({ Component: (await import('@/pages/admin/CouponEditorPage')).CouponEditorPage }) },
-          { path: 'coupons/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/CouponDetailPage')).CouponDetailPage }) },
-          { path: 'coupons/:uuid/edit', lazy: async () => ({ Component: (await import('@/pages/admin/CouponEditorPage')).CouponEditorPage }) },
           // Phase 17 group D1: Growth and Business Analytics (docs/BUSINESS_ANALYTICS.md, docs/AI_COST_MANAGEMENT.md).
-          // Phase 17 group C: platform referral program, referral analytics and rewards (docs/REFERRAL_AND_REWARDS.md).
-          { path: 'referrals', lazy: async () => ({ Component: (await import('@/pages/admin/ReferralProgramPage')).ReferralProgramPage }) },
-          { path: 'referrals/analytics', lazy: async () => ({ Component: (await import('@/pages/admin/ReferralAnalyticsPage')).ReferralAnalyticsPage }) },
-          { path: 'referrals/rewards', lazy: async () => ({ Component: (await import('@/pages/admin/ReferralRewardsPage')).ReferralRewardsPage }) },
           { path: 'analytics', element: <Navigate to={paths.admin.analyticsGrowth} replace /> },
           { path: 'analytics/growth', lazy: async () => ({ Component: (await import('@/pages/admin/UserGrowthPage')).UserGrowthPage }) },
           { path: 'analytics/engagement', lazy: async () => ({ Component: (await import('@/pages/admin/EngagementAnalyticsPage')).EngagementAnalyticsPage }) },
-          { path: 'analytics/features', lazy: async () => ({ Component: (await import('@/pages/admin/FeatureUsagePage')).FeatureUsagePage }) },
-          { path: 'analytics/ai-cost', lazy: async () => ({ Component: (await import('@/pages/admin/AiCostPage')).AiCostPage }) },
-          { path: 'analytics/profitability', lazy: async () => ({ Component: (await import('@/pages/admin/ProfitabilityPage')).ProfitabilityPage }) },
           { path: 'analytics/revenue', lazy: async () => ({ Component: (await import('@/pages/admin/RevenueDashboardPage')).RevenueDashboardPage }) },
-          { path: 'analytics/subscriptions', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionMetricsPage')).SubscriptionMetricsPage }) },
-          { path: 'reports', lazy: async () => ({ Component: (await import('@/pages/admin/ScheduledReportsPage')).ScheduledReportsPage }) },
-          { path: 'expenses', lazy: async () => ({ Component: (await import('@/pages/admin/BusinessExpensesPage')).BusinessExpensesPage }) },
           // Phase 16 group A: advocates, verification, clients.
           { path: 'advocates', lazy: async () => ({ Component: (await import('@/pages/admin/AdvocatesPage')).AdvocatesPage }) },
           { path: 'advocates/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/AdvocateDetailPage')).AdvocateDetailPage }) },
@@ -252,15 +235,6 @@ export const routes: RouteObject[] = [
           { path: 'ai/library', lazy: async () => ({ Component: (await import('@/pages/admin/AiLibraryPage')).AiLibraryPage }), },
           { path: 'billing', lazy: async () => ({ Component: (await import('@/pages/admin/BillingPage')).BillingPage }), },
           { path: 'courts', lazy: async () => ({ Component: (await import('@/pages/admin/CourtsPage')).CourtsPage }), },
-          { path: 'moderation', lazy: async () => ({ Component: (await import('@/pages/admin/ModerationPage')).ModerationPage }), },
-          {
-            path: 'moderation/reports/:uuid',
-            lazy: async () => ({ Component: (await import('@/pages/admin/ModerationReportPage')).ModerationReportPage }),
-          },
-          {
-            path: 'moderation/users/:uuid',
-            lazy: async () => ({ Component: (await import('@/pages/admin/ModerationUserPage')).ModerationUserPage }),
-          },
           {
             path: 'billing/subscribers/:uuid',
             lazy: async () => ({ Component: (await import('@/pages/admin/BillingSubscriberPage')).BillingSubscriberPage }),

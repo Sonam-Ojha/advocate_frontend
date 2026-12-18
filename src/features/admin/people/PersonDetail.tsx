@@ -1,4 +1,4 @@
-import { ArrowLeft, BadgeCheck, Ban, ExternalLink, LogOut, MoreHorizontal, RotateCcw, ShieldBan, ShieldCheck, UserRound } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, ExternalLink, LogOut, MoreHorizontal, RotateCcw, ShieldBan, ShieldCheck, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
@@ -11,8 +11,7 @@ import {
   AccountStatusBadge,
   AdminActionDialog,
   AuditCard,
-  Facts,
-  ModerationCard,
+  Facts,
   NotesCard,
   RequestStatusBadge,
   SignInHistoryCard,
@@ -23,13 +22,13 @@ import { reasonField, useLabel } from './format'
 import { usePerson } from './queries'
 import type { AdvocateDetail, ClientDetail, PeopleKind, PersonDetail as Detail } from './types'
 
-type Action = 'suspend' | 'restore' | 'revoke' | 'restrict' | 'reverify'
+type Action = 'suspend' | 'restore' | 'revoke' | 'reverify'
 
 const isAdvocateDetail = (detail: Detail): detail is AdvocateDetail => 'verification' in detail
 
 /**
  * Super Admin: one advocate or client account (Phase 16, group A). Account facts and counts only — never practice
- * data. Suspend / restore / restrict / sign out everywhere / require re-verification each ask for a reason (audited);
+ * data. Suspend / restore / sign out everywhere / require re-verification each ask for a reason (audited);
  * internal notes are never shown to the account holder. Accounts with admin access are managed in the admins section.
  */
 export function PersonDetail({ kind }: { kind: PeopleKind }) {
@@ -68,7 +67,6 @@ export function PersonDetail({ kind }: { kind: PeopleKind }) {
   const menu = [
     canSuspend && account.status === 'active' ? { key: 'suspend', label: t('adminPeople.actions.suspend'), icon: ShieldBan, danger: true, onSelect: () => setAction('suspend') } : null,
     canSuspend && account.status !== 'active' ? { key: 'restore', label: t('adminPeople.actions.restore'), icon: RotateCcw, onSelect: () => setAction('restore') } : null,
-    canSuspend && kind === 'advocates' ? { key: 'restrict', label: t('adminPeople.actions.restrict'), icon: Ban, onSelect: () => setAction('restrict') } : null,
     canSuspend ? { key: 'revoke', label: t('adminPeople.actions.revokeSessions'), icon: LogOut, onSelect: () => setAction('revoke') } : null,
     advocate && manageable && can('verification.approve') && advocate.verification.status === 'verified'
       ? { key: 'reverify', label: t('adminPeople.actions.requireReverification'), icon: BadgeCheck, onSelect: () => setAction('reverify') }
@@ -178,16 +176,6 @@ export function PersonDetail({ kind }: { kind: PeopleKind }) {
         </div>
 
         <div className="flex flex-col gap-6">
-          <ModerationCard
-            moderation={detail.moderation}
-            action={
-              can('moderation.view') ? (
-                <ButtonLink to={paths.admin.moderationUser(account.uuid)} variant="ghost" size="sm" icon={ExternalLink}>
-                  {t('adminPeople.detail.openModeration')}
-                </ButtonLink>
-              ) : null
-            }
-          />
           <NotesCard notes={detail.notes} path={`/admin/${kind}/${account.uuid}/notes`} canAdd={can(`${kind}.edit`)} />
           <SignInHistoryCard events={detail.sign_in_events} />
           {/* Phase 19 (D3): app sign-ins and website sessions; ending one needs `security.edit` and a reason. */}
@@ -209,22 +197,6 @@ function PersonActionDialog({ kind, uuid, name, action, onClose }: { kind: Peopl
     suspend: { path: `${base}/suspend`, fields: [reason], danger: true },
     restore: { path: `${base}/restore`, fields: [reason] },
     revoke: { path: `${base}/revoke-sessions`, fields: [reason], danger: true },
-    restrict: {
-      path: `${base}/restrict`,
-      fields: [
-        {
-          name: 'kind',
-          label: t('adminPeople.restrict.kind'),
-          type: 'select',
-          required: true,
-          initial: 'community',
-          options: ['community', 'messaging'].map((value) => ({ value, label: t(`moderation.restrictionKinds.${value}`) })),
-        },
-        { name: 'days', label: t('adminPeople.restrict.days'), type: 'number', required: true, initial: '7', hint: t('adminPeople.restrict.daysHint') },
-        reason,
-      ],
-      danger: true,
-    },
     reverify: { path: `/admin/advocates/${uuid}/require-reverification`, fields: [reason], danger: true },
   }
   const current = config[action]

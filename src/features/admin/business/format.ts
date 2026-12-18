@@ -13,12 +13,6 @@ export function lastDays(days: number, now: Date = new Date()): { from: string; 
   return { from: isoDate(from), to: isoDate(now) }
 }
 
-/** From the first day of the month `months - 1` months ago up to today (monthly reports: expenses, profitability). */
-export function lastMonths(months: number, now: Date = new Date()): { from: string; to: string } {
-  const from = new Date(now.getFullYear(), now.getMonth() - (months - 1), 1)
-  return { from: isoDate(from), to: isoDate(now) }
-}
-
 export function formatCount(value: number, language: string | undefined): string {
   return new Intl.NumberFormat(intlLocale(language)).format(value)
 }
@@ -38,26 +32,6 @@ export function formatRatio(value: number | null | undefined, language: string |
 /** Money from integer minor units (the existing billing formatter). */
 export function formatMinor(minor: number, currency: string, language: string | undefined): string {
   return formatMoney(minor, currency, language)
-}
-
-/** Money from a fractional minor amount (cost per request: 4 decimals of a paisa), shown with up to 4 decimals of a rupee. */
-export function formatMinorPrecise(minor: number | null | undefined, currency: string, language: string | undefined): string {
-  if (minor === null || minor === undefined) return '—'
-  try {
-    return new Intl.NumberFormat(intlLocale(language), { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(minor / 100)
-  } catch {
-    return `${currency} ${(minor / 100).toFixed(4)}`
-  }
-}
-
-/** Money in major units of its own currency (the cost reported with each AI call). */
-export function formatMajor(amount: number, currency: string | null, language: string | undefined): string {
-  if (!currency) return new Intl.NumberFormat(intlLocale(language), { maximumFractionDigits: 6 }).format(amount)
-  try {
-    return new Intl.NumberFormat(intlLocale(language), { style: 'currency', currency, maximumFractionDigits: 6 }).format(amount)
-  } catch {
-    return `${currency} ${amount}`
-  }
 }
 
 /** "8 Dec" for a YYYY-MM-DD calendar date (no UTC shift). */

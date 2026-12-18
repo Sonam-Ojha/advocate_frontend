@@ -74,7 +74,6 @@ function PaymentList() {
                   {' · '}
                   {t(`billing.purpose.${payment.purpose === 'renewal' || payment.purpose === 'upgrade' ? payment.purpose : 'new'}`)}
                   {payment.status === 'failed' ? ` · ${failureText(payment.failure_code, t, i18n.exists)}` : ''}
-                  {payment.coupon ? ` · ${t('billing.coupon.applied', { code: payment.coupon.code })}` : ''}
                   {payment.refunded_minor ? ` · ${t('billing.refunds.refundedAmount', { amount: formatMoney(payment.refunded_minor, payment.currency, language) })}` : ''}
                 </p>
               </div>

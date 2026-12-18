@@ -24,7 +24,6 @@ import type {
   OutgoingMessage,
   PublicGroup,
   ChatPaginated,
-  ReportInput,
   SearchHit,
   TypingState,
   UnreadCounts,
@@ -342,7 +341,7 @@ export function useChatSearch(q: string) {
   })
 }
 
-// ── Settings, blocks, reports ─────────────────────────────────────────────
+// ── Settings and blocks ─────────────────────────────────────────────
 
 export function useChatSettings(enabled = true) {
   return useQuery({ queryKey: chatKeys.settings, queryFn: () => apiRequest<ChatSettings>(`${base}/settings`), staleTime: 5 * 60_000, enabled })
@@ -371,12 +370,6 @@ export function useBlock() {
         queryClient.invalidateQueries({ queryKey: chatKeys.blocks }),
         queryClient.invalidateQueries({ queryKey: ['chat', 'conversation'] }),
       ]),
-  })
-}
-
-export function useReport() {
-  return useMutation({
-    mutationFn: (input: ReportInput) => apiRequest<{ uuid: string }>('/reports', { method: 'POST', body: input }),
   })
 }
 

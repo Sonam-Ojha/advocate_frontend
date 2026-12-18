@@ -3,7 +3,6 @@ import {
   BadgeCheck,
   Bot,
   CreditCard,
-  Flag,
   Gift,
   LifeBuoy,
   MessageSquareText,
@@ -44,7 +43,6 @@ interface DashboardPayload {
     verification?: { submitted: number; needs_info: number; approved_in_range: number }
     support?: { open: number; waiting_for_user: number; created_in_range: number }
     feedback?: { new: number; created_in_range: number }
-    moderation?: { open_reports: number; reports_in_range: number }
     billing?: { active: number; trial: number; complimentary: number; payments_in_range: number; revenue_minor_in_range: number; failed_payments_in_range: number }
     ai?: { requests: number; failed: number; tokens: number; users: number }
   }
@@ -69,7 +67,7 @@ function shortDay(value: string, language: string | undefined): string {
 
 /**
  * Super Admin dashboard (Phase 16): platform figures from the server for a date range — people, verification, support,
- * moderation, billing and AI. Each block appears only when the admin's role may view that module. No sample data.
+ * billing and AI. Each block appears only when the admin's role may view that module. No sample data.
  */
 export function AdminDashboardPage() {
   const { t, i18n } = useTranslation()
@@ -177,7 +175,7 @@ export function AdminDashboardPage() {
             </section>
           ) : null}
 
-          {s.verification || s.support || s.feedback || s.moderation ? (
+          {s.verification || s.support || s.feedback ? (
             <section aria-labelledby="dash-queues" className="flex flex-col gap-4">
               <h2 id="dash-queues" className="text-lg font-semibold text-foreground">
                 {t('adminDashboard.sections.queues')}
@@ -190,7 +188,6 @@ export function AdminDashboardPage() {
                   <Figure label={t('adminDashboard.openTickets')} value={number(s.support.open)} icon={LifeBuoy} tone="primary" to={paths.admin.support} foot={t('adminDashboard.waitingForUser', { count: s.support.waiting_for_user })} />
                 ) : null}
                 {s.feedback ? <Figure label={t('adminDashboard.newFeedback')} value={number(s.feedback.new)} icon={MessageSquareText} tone="accent" to={paths.admin.feedback} foot={t('adminDashboard.newInRange', { count: s.feedback.created_in_range })} /> : null}
-                {s.moderation ? <Figure label={t('adminDashboard.openReports')} value={number(s.moderation.open_reports)} icon={Flag} tone="warning" to={paths.admin.moderation()} foot={t('adminDashboard.newInRange', { count: s.moderation.reports_in_range })} /> : null}
               </div>
             </section>
           ) : null}

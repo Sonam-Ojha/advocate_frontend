@@ -1,4 +1,4 @@
-import { History, LogIn, NotebookPen, ShieldAlert } from 'lucide-react'
+import { History, LogIn, NotebookPen } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Badge, Button, Card, CardBody, CardHeader, Dialog, EmptyState, Input, Select, Textarea, useToast } from '@/components/ui'
@@ -10,7 +10,6 @@ import type {
   AccountStatus,
   AdminNote,
   AdvocateVerificationState,
-  ModerationSummary,
   PersonAuditEntry,
   SignInEvent,
   VerificationRequestStatus,
@@ -285,57 +284,6 @@ export function AuditCard({ entries }: { entries: PersonAuditEntry[] }) {
                 <p className="text-xs text-muted">
                   {entry.admin?.name ?? t('adminConsole.audit.system')} · {formatDateTime(entry.created_at, i18n.resolvedLanguage)}
                 </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </CardBody>
-    </Card>
-  )
-}
-
-/** Open reports (counts by reason, never their content) and restrictions. */
-export function ModerationCard({ moderation, action }: { moderation: ModerationSummary; action?: ReactNode }) {
-  const { t, i18n } = useTranslation()
-  const label = useLabel()
-  const reasons = Object.entries(moderation.open_reports_by_reason)
-  return (
-    <Card role="region" aria-labelledby="people-moderation">
-      <CardHeader id="people-moderation" title={t('adminPeople.detail.moderation')} action={action} />
-      <CardBody className="flex flex-col gap-4" data-testid="people-moderation">
-        <Facts
-          items={[
-            [t('adminPeople.detail.openReports'), String(moderation.open_reports)],
-            [t('adminPeople.detail.reportsTotal'), String(moderation.reports_total)],
-            [t('adminPeople.detail.activeRestrictions'), String(moderation.active_restrictions)],
-          ]}
-        />
-        {reasons.length > 0 ? (
-          <ul className="flex flex-wrap gap-2" aria-label={t('adminPeople.detail.reportsByReason')}>
-            {reasons.map(([reason, count]) => (
-              <li key={reason}>
-                <Badge tone="warning">
-                  {label('chat.report.reasons', reason)}: {count}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {moderation.restrictions.length === 0 ? (
-          <p className="flex items-center gap-2 text-sm text-muted">
-            <ShieldAlert size={16} aria-hidden />
-            {t('adminPeople.detail.noRestrictions')}
-          </p>
-        ) : (
-          <ul className="flex flex-col divide-y divide-border">
-            {moderation.restrictions.map((restriction) => (
-              <li key={restriction.uuid} className="flex flex-wrap items-center gap-2 py-2 text-sm">
-                <span className="min-w-0 basis-full font-medium text-foreground sm:flex-1">{label('moderation.restrictionKinds', restriction.kind)}</span>
-                <Badge tone={restriction.active ? 'danger' : 'neutral'}>{t(restriction.active ? 'adminPeople.detail.active' : 'adminPeople.detail.ended')}</Badge>
-                <span className="text-xs text-muted">
-                  {restriction.ends_at ? t('adminPeople.detail.until', { date: formatDateTime(restriction.ends_at, i18n.resolvedLanguage) }) : t('adminPeople.detail.noEnd')}
-                </span>
-                {restriction.reason ? <p className="basis-full text-xs break-words text-muted-strong">{restriction.reason}</p> : null}
               </li>
             ))}
           </ul>

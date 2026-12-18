@@ -28,8 +28,6 @@ export interface AdminAccount {
   status_changed_at: string | null
   granted_by: string | null
   granted_at: string | null
-  /** Phase 19 (D1): whether the admin has set up two-factor authentication. */
-  two_factor?: { enabled: boolean; confirmed_at: string | null }
 }
 
 export interface AdminInvitationItem {

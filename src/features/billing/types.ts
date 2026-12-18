@@ -192,7 +192,6 @@ export interface BillingPayment {
   created_at: string | null
   invoice: { uuid: string; number: string } | null
   // Phase 17.
-  coupon?: { code: string; discount_minor: number } | null
   credit_minor?: number
   refunded_minor?: number
   refund_status?: 'none' | 'partial' | 'full'
@@ -213,7 +212,6 @@ export interface CheckoutInput {
   plan: string
   /** Idempotency key: one per attempt, sent again on a retry of the same attempt. */
   request_id: string
-  coupon?: string | null
 }
 
 export interface PaymentResponse {
@@ -230,8 +228,6 @@ export interface PriceQuote {
   base_minor: number
   /** Plan discount (percentage + fixed). */
   discount_minor: number
-  /** Coupon discount. */
-  extra_discount_minor: number
   /** Unused part of the running period (upgrade proration). */
   credit_minor: number
   net_minor: number
@@ -254,15 +250,6 @@ export interface PlanChangePreview {
   refusal: string | null
   plan: BillingPlan
   version: { uuid: string; version: number }
-}
-
-/** `POST billing/quote`. */
-export interface QuoteResponse {
-  plan: { uuid: string; code: string; name: string }
-  kind: PlanChangeKind
-  is_free: boolean
-  coupon: { code: string; type: string; value: number; discount_minor: number } | null
-  quote: PriceQuote
 }
 
 export interface PlanInvitation {
@@ -329,7 +316,6 @@ export interface BillingInvoice {
   title?: 'tax_invoice' | 'invoice_receipt'
   /** False = a payment receipt, not a GST tax invoice. */
   is_tax_invoice?: boolean
-  coupon_code?: string | null
   tax_label?: string | null
   tax_percent?: number | null
   payment_status?: PaymentStatus | null

@@ -1,8 +1,6 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { couponPayload, couponValue, emptyCouponForm, validateCouponForm } from '@/features/admin/coupons/couponForm'
-import type { AdminCoupon } from '@/features/admin/coupons/types'
 import { refundPayload, validateRefund } from '@/features/admin/payments/refund'
 import { invoiceSettingsPayload, validateInvoiceSettings } from '@/features/admin/payments/settings'
 import type { AdminPayment, InvoiceSettings, PaymentDetail, ProvidersPayload, ReminderSettings } from '@/features/admin/payments/types'
@@ -32,7 +30,6 @@ const payment = (overrides: Partial<AdminPayment> = {}): AdminPayment => ({
   plan: { code: 'pro-monthly', name: 'Pro monthly', billing_cycle: 'monthly', version: 2 },
   base_minor: 100_000,
   discount_minor: 10_000,
-  coupon: { code: 'LAUNCH10', discount_minor: 10_000 },
   credit_minor: 0,
   tax_minor: 0,
   amount_minor: 90_000,
@@ -54,31 +51,7 @@ const detail = (overrides: Partial<PaymentDetail> = {}): PaymentDetail => ({
   refundable_minor: 90_000,
   refunds: [],
   disputes: [],
-  coupon_redemption: { status: 'confirmed', discount_minor: 10_000 },
   events: [{ type: 'payment.succeeded', outcome: 'processed', received_at: '2026-12-09T10:01:00+00:00' }],
-  ...overrides,
-})
-
-const coupon = (overrides: Partial<AdminCoupon> = {}): AdminCoupon => ({
-  uuid: 'cpn-1',
-  code: 'LAUNCH10',
-  name: 'Launch offer',
-  type: 'percent',
-  value: 10,
-  currency: null,
-  plans: [],
-  user: null,
-  purchase_type: 'any',
-  min_amount_minor: null,
-  max_discount_minor: 50_000,
-  starts_at: null,
-  ends_at: null,
-  max_redemptions: 100,
-  max_per_user: 1,
-  is_active: true,
-  usage: { confirmed: 3, reserved: 1, discount_total_minor: 30_000 },
-  created_at: '2026-12-01T00:00:00+00:00',
-  updated_at: '2026-12-01T00:00:00+00:00',
   ...overrides,
 })
 
@@ -113,8 +86,6 @@ function api(extra?: ApiHandler) {
     if (method === 'GET' && path === '/admin/payments/reconciliation') return ok({ counts: { unchecked: 0, matched: 1, mismatch: 0 }, mismatches: paged([]), last_checked_at: null })
     if (method === 'GET' && path === `/admin/payments/${payment().uuid}`) return ok(detail())
     if (method === 'GET' && path === '/admin/plans') return ok({ plans: [plan], options: {} })
-    if (method === 'GET' && path === '/admin/coupons/cpn-1') return ok(coupon())
-    if (method === 'GET' && path === '/admin/coupons/cpn-1/redemptions') return ok(paged([]))
     if (method === 'GET' && path === '/admin/billing-settings/invoices') return ok(invoiceSettings())
     if (method === 'GET' && path === '/admin/billing-settings/reminders') return ok(reminderSettings)
     return undefined
@@ -127,7 +98,7 @@ function stubDownloads() {
   return createObjectURL
 }
 
-describe('Refund and coupon rules (Phase 17 group B)', () => {
+describe('Refund rules (Phase 17 group B)', () => {
   it('needs a valid amount no larger than the refundable amount, a reason and the confirmation', () => {
     const base = { kind: 'partial' as const, amount: '900.01', reason: 'Charged twice', confirmed: true }
     expect(validateRefund(base, 90_000)).toEqual({ amount: 'amountTooHigh' })
@@ -136,31 +107,6 @@ describe('Refund and coupon rules (Phase 17 group B)', () => {
     expect(refundPayload({ ...base, amount: '250.50' }, 90_000)).toEqual({ amount_minor: 25_050, reason: 'Charged twice', confirm: true })
     // A full refund sends no amount: the server refunds everything still refundable.
     expect(refundPayload({ ...base, kind: 'full' }, 90_000)).toEqual({ reason: 'Charged twice', confirm: true })
-  })
-
-  it('turns coupon rupees into minor units and checks the percent range and limits', () => {
-    expect(couponValue({ type: 'fixed', value: '1,499.50' })).toBe(149_950)
-    expect(couponValue({ type: 'percent', value: '100' })).toBe(100)
-    expect(couponValue({ type: 'percent', value: '101' })).toBeNull()
-    const form = { ...emptyCouponForm(), code: 'diwali-25', name: 'Diwali', type: 'fixed' as const, value: '250', min_amount: '999', max_per_user: '0', starts_on: '2027-01-10', ends_on: '2027-01-01' }
-    expect(validateCouponForm(form, true)).toEqual({ max_per_user: 'count', ends_on: 'dates' })
-    expect(validateCouponForm({ ...form, code: 'x', max_per_user: '', ends_on: '' }, true)).toEqual({ code: 'code' })
-    expect(couponPayload({ ...form, max_per_user: '2', ends_on: '2027-01-31', plans: ['plan-uuid-1'] }, null, { plans: true })).toEqual({
-      code: 'DIWALI-25',
-      name: 'Diwali',
-      type: 'fixed',
-      value: 25_000,
-      user: null,
-      plans: ['plan-uuid-1'],
-      purchase_type: 'any',
-      min_amount_minor: 99_900,
-      max_discount_minor: null,
-      max_redemptions: null,
-      max_per_user: 2,
-      starts_at: '2027-01-10',
-      ends_at: '2027-01-31 23:59:59',
-      is_active: true,
-    })
   })
 
   it('validates the tax settings and never sends empty text', () => {
@@ -184,7 +130,6 @@ describe('Super Admin payments (Phase 17 group B)', () => {
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
     expect(within(nav).getByRole('link', { name: 'Payments and billing' })).toHaveAttribute('href', '/admin/payments')
     expect(within(screen.getByRole('tablist', { name: 'Payments and billing' })).getByRole('tab', { name: 'Failed payments' })).toBeInTheDocument()
-    expect(within(nav).queryByRole('link', { name: 'Coupons' })).toBeNull()
 
     await userEvent.selectOptions(screen.getByLabelText('Status'), 'paid')
     await waitFor(() => expect(calls(fetchMock, 'GET', '/admin/payments').at(-1)!.url.searchParams.get('status')).toBe('paid'))
@@ -303,60 +248,3 @@ describe('Super Admin payments (Phase 17 group B)', () => {
   })
 })
 
-describe('Super Admin coupons (Phase 17 D10)', () => {
-  it('creates a fixed coupon in minor units for chosen plans and refuses an invalid percent', async () => {
-    const fetchMock = api(({ method, path }) =>
-      method === 'POST' && path === '/admin/coupons' ? ok(coupon({ type: 'fixed', value: 49_950, currency: 'INR', code: 'SAVE500' }), 201) : undefined,
-    )
-    renderRoute('/admin/coupons/new', admin(['coupons.view', 'coupons.edit', 'plans.view']))
-
-    const form = await screen.findByTestId('coupon-form')
-    await userEvent.type(within(form).getByLabelText(/^Code/), 'save500')
-    await userEvent.type(within(form).getByLabelText(/^Name/), 'Five hundred off')
-    await userEvent.type(within(form).getByLabelText(/Discount \(%\)/), '150')
-    await userEvent.click(within(form).getByRole('button', { name: 'Create coupon' }))
-    expect(within(form).getByText('Enter a whole number from 1 to 100.')).toBeInTheDocument()
-    expect(calls(fetchMock, 'POST', '/admin/coupons')).toHaveLength(0)
-
-    await userEvent.click(within(form).getByRole('radio', { name: 'Fixed amount' }))
-    const amount = within(form).getByLabelText(/Discount \(₹\)/)
-    await userEvent.clear(amount)
-    await userEvent.type(amount, '499.50')
-    await userEvent.click(within(form).getByRole('checkbox', { name: 'Pro monthly' }))
-    fireEvent.change(within(form).getByLabelText(/Ends on/), { target: { value: '2027-03-31' } })
-    await userEvent.type(within(form).getByLabelText('Uses per advocate'), '1')
-    await userEvent.click(within(form).getByRole('button', { name: 'Create coupon' }))
-
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/coupons')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/coupons')[0])).toMatchObject({
-      code: 'SAVE500',
-      name: 'Five hundred off',
-      type: 'fixed',
-      value: 49_950,
-      plans: ['plan-uuid-1'],
-      max_per_user: 1,
-      max_redemptions: null,
-      starts_at: null,
-      ends_at: '2027-03-31 23:59:59',
-    })
-  })
-
-  it('shows usage and deactivates only after confirming; hides edits without coupons.edit', async () => {
-    const fetchMock = api(({ method, path }) => (method === 'POST' && path === '/admin/coupons/cpn-1/status' ? ok(coupon({ is_active: false })) : undefined))
-    const view = renderRoute('/admin/coupons/cpn-1', admin(['coupons.view', 'coupons.edit']))
-    const usage = await screen.findByTestId('coupon-usage')
-    expect(within(usage).getByText('96')).toBeInTheDocument()
-    expect(within(screen.getByTestId('coupon-facts')).getByText('10% off, up to ₹500.00')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Deactivate' }))
-    const dialog = await screen.findByRole('dialog')
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Deactivate' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/coupons/cpn-1/status')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/coupons/cpn-1/status')[0])).toEqual({ active: false })
-    view.unmount()
-
-    api()
-    renderRoute('/admin/coupons/cpn-1', admin(['coupons.view']))
-    expect(await screen.findByTestId('coupon-usage')).toBeInTheDocument()
-    expect(screen.queryByTestId('coupon-actions')).toBeNull()
-  })
-})

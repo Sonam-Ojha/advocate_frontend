@@ -176,7 +176,6 @@ function InvoiceView({ invoice }: { invoice: AdminInvoiceDetail }) {
   const amounts: [string, ReactNode][] = [
     [t('adminPayments.amounts.base'), money(invoice.base_minor, currency)],
     [t('adminPayments.amounts.discount'), invoice.discount_minor > 0 ? `− ${money(invoice.discount_minor, currency)}` : money(0, currency)],
-    [t('adminPayments.amounts.coupon'), invoice.coupon_code ?? ''],
     [
       invoice.tax_percent !== null ? t('adminPayments.invoices.taxWithRate', { label: invoice.tax_label, rate: invoice.tax_percent }) : invoice.tax_label,
       money(invoice.tax_minor, currency),

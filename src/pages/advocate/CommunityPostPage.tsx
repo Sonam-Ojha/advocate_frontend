@@ -1,16 +1,14 @@
-import { ArrowLeft, CircleCheck, Flag, Heart, MessageCircle, Pencil, Reply, Trash2, UserCheck, UserPlus } from 'lucide-react'
+import { ArrowLeft, CircleCheck, Heart, MessageCircle, Pencil, Reply, Trash2, UserCheck, UserPlus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
 import { Alert, Badge, Breadcrumbs, Button, ButtonLink, Card, CardBody, CardHeader, EmptyState, SkeletonCard, SkeletonRows, Textarea, useToast } from '@/components/ui'
 import { fieldErrors } from '@/features/auth/formErrors'
-import { ReportDialog } from '@/features/chat/Dialogs'
 import { errorText } from '@/features/chat/format'
 import { AuthorLine, KindBadge, PostFiles, PostStats } from '@/features/community/components'
 import { useAddComment, useCommentActions, useComments, useCommunityAdvocate, useCommunityOverview, useDeletePost, useFollow, usePost } from '@/features/community/queries'
 import type { CommunityComment, CommunityPost } from '@/features/community/types'
 import { ConfirmAction } from '@/features/practice/components'
-import type { ReportSubject } from '@/features/chat/types'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 
@@ -22,7 +20,6 @@ export function CommunityPostPage() {
   const query = usePost(uuid)
   const remove = useDeletePost()
   const toast = useToast()
-  const [reporting, setReporting] = useState<{ type: ReportSubject; id: string; name?: string } | null>(null)
   const post = query.data
 
   if (!post) {
@@ -103,11 +100,7 @@ export function CommunityPostPage() {
                   }
                 />
               </>
-            ) : (
-              <Button variant="ghost" size="sm" icon={Flag} onClick={() => setReporting({ type: 'post', id: post.uuid, name: post.title })}>
-                {t('community.report')}
-              </Button>
-            )}
+            ) : null}
           </div>
           {errorText(remove.error, t) ? (
             <Alert tone="danger" role="alert">
@@ -116,8 +109,7 @@ export function CommunityPostPage() {
           ) : null}
         </CardBody>
       </Card>
-      <Comments post={post} onReport={(comment) => setReporting({ type: 'comment', id: comment.uuid })} />
-      <ReportDialog target={reporting} onClose={() => setReporting(null)} />
+      <Comments post={post} />
     </div>
   )
 }
@@ -195,7 +187,7 @@ function CommentForm({ post, parent, onDone, autoFocus }: { post: string; parent
   )
 }
 
-function Comments({ post, onReport }: { post: CommunityPost; onReport: (comment: CommunityComment) => void }) {
+function Comments({ post }: { post: CommunityPost }) {
   const { t } = useTranslation()
   const comments = useComments(post.uuid)
   const items = comments.data?.items ?? []
@@ -214,12 +206,12 @@ function Comments({ post, onReport }: { post: CommunityPost; onReport: (comment:
           <ul className="flex flex-col gap-4">
             {top.map((comment) => (
               <li key={comment.uuid} className="flex flex-col gap-3">
-                <CommentItem comment={comment} post={post} onReport={onReport} canReply />
+                <CommentItem comment={comment} post={post} canReply />
                 {replies(comment.uuid).length > 0 ? (
                   <ul className="ml-4 flex flex-col gap-3 border-l-2 border-border pl-4 sm:ml-8">
                     {replies(comment.uuid).map((reply) => (
                       <li key={reply.uuid}>
-                        <CommentItem comment={reply} post={post} onReport={onReport} />
+                        <CommentItem comment={reply} post={post} />
                       </li>
                     ))}
                   </ul>
@@ -233,7 +225,7 @@ function Comments({ post, onReport }: { post: CommunityPost; onReport: (comment:
   )
 }
 
-function CommentItem({ comment, post, onReport, canReply = false }: { comment: CommunityComment; post: CommunityPost; onReport: (comment: CommunityComment) => void; canReply?: boolean }) {
+function CommentItem({ comment, post, canReply = false }: { comment: CommunityComment; post: CommunityPost; canReply?: boolean }) {
   const { t } = useTranslation()
   const { update, remove, like, accept } = useCommentActions(post.uuid)
   const [replying, setReplying] = useState(false)
@@ -299,11 +291,7 @@ function CommentItem({ comment, post, onReport, canReply = false }: { comment: C
             </Button>
             <ConfirmAction label={t('community.delete')} question={t('community.deleteCommentConfirm')} confirmLabel={t('community.delete')} icon={Trash2} variant="ghost" pending={remove.isPending} onConfirm={() => remove.mutate(comment.uuid)} />
           </>
-        ) : (
-          <Button size="sm" variant="ghost" icon={Flag} onClick={() => onReport(comment)}>
-            {t('community.report')}
-          </Button>
-        )}
+        ) : null}
       </div>
       {error ? (
         <p role="alert" className="text-xs text-danger-strong">

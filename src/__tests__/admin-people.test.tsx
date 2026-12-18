@@ -50,7 +50,6 @@ const advocateDetail = (overrides: Partial<AdvocateDetail> = {}): AdvocateDetail
   account: { uuid: 'adv-1', name: 'Meera Iyer', ...account },
   has_admin_access: false,
   sign_in_events: [{ uuid: 'ev-1', type: 'login_succeeded', method: 'password', channel: null, portal: 'advocate', reason: null, occurred_at: '2026-12-11T10:00:00+00:00' }],
-  moderation: { open_reports: 1, open_reports_by_reason: { spam: 1 }, reports_total: 2, active_restrictions: 0, restrictions: [], restriction_kinds: ['community', 'messaging'] },
   notes: [{ uuid: 'n-1', body: '<b>Called the advocate</b>', author: { uuid: 'a-1', name: 'Asha Admin' }, created_at: '2026-12-10T10:00:00+00:00' }],
   audit: [{ uuid: 'au-1', action: 'advocates.viewed', module: 'advocates', target_type: 'user', admin: { uuid: 'a-1', name: 'Asha Admin' }, reason: null, changes: null, result: 'succeeded', created_at: '2026-12-11T10:00:00+00:00' }],
   deletion_request: null,
@@ -160,7 +159,6 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     expect(within(screen.getByTestId('people-counts')).getByText('40')).toBeInTheDocument()
     expect(within(screen.getByTestId('sign-in-events')).getByText('Signed in')).toBeInTheDocument()
     expect(within(screen.getByTestId('admin-notes')).getByText('<b>Called the advocate</b>')).toBeInTheDocument()
-    expect(screen.getByText('Spam: 1')).toBeInTheDocument()
     expect(screen.getByTestId('note-form')).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Actions for Meera Iyer' }))
@@ -199,14 +197,12 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     expect(screen.queryByRole('button', { name: 'Actions for Meera Iyer' })).toBeNull()
   })
 
-  it('lists clients with the reports filter', async () => {
-    const client: ClientRow = { uuid: 'cl-1', name: 'Sunil Das', ...account, linked_advocates: 2, open_reports: 3 }
-    const fetchMock = mockApi(({ method, path }) => (method === 'GET' && path === '/admin/clients' ? ok(paged([client])) : undefined))
+  it('lists clients', async () => {
+    const client: ClientRow = { uuid: 'cl-1', name: 'Sunil Das', ...account, linked_advocates: 2 }
+    mockApi(({ method, path }) => (method === 'GET' && path === '/admin/clients' ? ok(paged([client])) : undefined))
     renderRoute('/admin/clients', adminUser(['clients.view']))
 
     expect(await screen.findByRole('link', { name: 'Sunil Das' })).toHaveAttribute('href', '/admin/clients/cl-1')
-    await userEvent.selectOptions(screen.getByLabelText('Reports'), '1')
-    await waitFor(() => expect(calls(fetchMock, 'GET', '/admin/clients').at(-1)!.url.searchParams.get('reported')).toBe('1'))
   })
 
   it('approves a verification request with a corrected enrollment number and says the review is manual', async () => {

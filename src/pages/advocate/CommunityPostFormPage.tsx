@@ -113,7 +113,7 @@ function PostForm({ overview, post }: { overview: CommunityOverview; post: Commu
   }
 
   return (
-    <form onSubmit={submit} className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]" noValidate>
+    <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
       <Card>
         <CardBody className="flex flex-col gap-4">
           {generalError ? (
@@ -200,13 +200,7 @@ function PostForm({ overview, post }: { overview: CommunityOverview; post: Commu
           </div>
         </CardBody>
       </Card>
-      <aside>
-        <Alert tone="warning" title={t('community.guidelines.title')} className="flex-col">
-          <p className="mb-2 font-medium text-foreground">{t('community.form.guidelinesNotice')}</p>
-          <p className="max-h-80 overflow-y-auto break-words whitespace-pre-line">{overview.guidelines.text || t('community.guidelines.none')}</p>
-        </Alert>
-      </aside>
-      <FormActions sticky className="xl:col-span-2">
+      <FormActions sticky>
         <ButtonLink to={post ? paths.advocate.communityPost(post.uuid) : paths.advocate.community()} variant="secondary">
           {t('chat.cancel')}
         </ButtonLink>

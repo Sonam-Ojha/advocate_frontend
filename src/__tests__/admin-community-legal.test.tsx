@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { AdminLibraryOverview, AdminLibraryPreview } from '@/features/ai/adminTypes'
 import type { AiLibraryEntry } from '@/features/ai/types'
 import type { MasterCourt, MasterPreview } from '@/features/courts/admin/types'
-import type { ModReportDetail } from '@/features/moderation/types'
 import { notificationHref } from '@/features/notifications/links'
 import i18n from '@/lib/i18n'
 import { bodyOf, calls, mockApi, ok, paged, type ApiHandler } from '@/test/api'
@@ -14,7 +13,6 @@ afterEach(async () => {
   await i18n.changeLanguage('en')
 })
 
-const ME = '00000000-0000-4000-8000-000000000001'
 const notifications = { body: { success: true, data: [], meta: { unread_count: 0 } } }
 
 /** A console admin with exactly these permissions (the Owner gets everything through `makeUser(['super_admin'])`). */
@@ -34,106 +32,6 @@ function withBase(handler: ApiHandler): ApiHandler {
     return undefined
   }
 }
-
-// ── Moderation: priority, assignment ─────────────────────────────
-
-const report = (overrides: Partial<ModReportDetail> = {}): ModReportDetail => ({
-  uuid: 'r-1',
-  type: 'post',
-  subject: 'p-1',
-  reason: 'confidential',
-  details: null,
-  snapshot: { title: 'About my client', text: 'Names a client.' },
-  status: 'open',
-  resolution: null,
-  reporter: { uuid: 'u-1', name: 'Meera Nair', role: 'advocate' },
-  subject_user: { uuid: 'u-2', name: 'Karan Mehta', role: 'advocate' },
-  handled_by: null,
-  handled_at: null,
-  created_at: '2026-12-11T08:00:00+00:00',
-  other_reports: 0,
-  subject_state: 'published',
-  author_record: null,
-  priority: 'urgent',
-  priority_source: 'reason',
-  assigned_to: null,
-  assigned_at: null,
-  ...overrides,
-})
-
-describe('moderation queue: priority and assignment', () => {
-  it('assigns a report to me and changes its priority', async () => {
-    const fetchMock = mockApi(
-      withBase(({ method, path }) => {
-        if (method === 'GET' && path === '/admin/moderation/reports/r-1') return ok(report())
-        if (method === 'POST' && path === '/admin/moderation/reports/r-1/assign') {
-          return ok({ uuid: 'r-1', priority: 'urgent', priority_source: 'reason', assigned_to: { uuid: ME, name: 'Platform Admin' }, assigned_at: '2026-12-12T06:00:00+00:00' })
-        }
-        if (method === 'PATCH' && path === '/admin/moderation/reports/r-1/priority') {
-          return ok({ uuid: 'r-1', priority: 'low', priority_source: 'moderator', assigned_to: { uuid: ME, name: 'Platform Admin' }, assigned_at: '2026-12-12T06:00:00+00:00' })
-        }
-      }),
-    )
-    renderRoute('/admin/moderation/reports/r-1', owner())
-
-    const queue = await screen.findByTestId('report-queue')
-    expect(within(queue).getByTestId('report-priority')).toHaveTextContent('Urgent')
-    expect(within(queue).getByText('(from the reason)')).toBeInTheDocument()
-    expect(within(queue).getByTestId('report-assignee')).toHaveTextContent('Nobody')
-
-    await userEvent.click(within(queue).getByRole('button', { name: 'Assign to me' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/moderation/reports/r-1/assign')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/moderation/reports/r-1/assign')[0])).toEqual({ moderator: ME })
-    expect(await within(screen.getByTestId('report-queue')).findByText('Platform Admin (you)')).toBeInTheDocument()
-
-    const card = screen.getByTestId('report-queue')
-    await userEvent.selectOptions(within(card).getByLabelText('Change priority'), 'low')
-    await userEvent.type(within(card).getByLabelText(/^Why/), 'Mild wording only.')
-    await userEvent.click(within(card).getByRole('button', { name: 'Save priority' }))
-    await waitFor(() => expect(calls(fetchMock, 'PATCH', '/admin/moderation/reports/r-1/priority')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'PATCH', '/admin/moderation/reports/r-1/priority')[0])).toEqual({ priority: 'low', reason: 'Mild wording only.' })
-    expect(await within(screen.getByTestId('report-queue')).findByText('(set by a moderator)')).toBeInTheDocument()
-  })
-
-  it('filters the queue by priority and assignee and shows the counts', async () => {
-    const fetchMock = mockApi(
-      withBase(({ method, path }) => {
-        if (method === 'GET' && path === '/admin/moderation/reports') {
-          return ok({
-            ...paged([report()]),
-            counts: { status: { open: 3, actioned: 1 }, reason: {}, priority: { urgent: 1, normal: 2 }, type: {}, assigned_to_me: 0, unassigned: 3 },
-          })
-        }
-        if (method === 'GET' && path === '/admin/moderation/moderators') return ok({ items: [{ uuid: 'mod-2', name: 'Neha Singh', open_assigned: 2 }] })
-      }),
-    )
-    renderRoute('/admin/moderation?tab=reports', owner())
-
-    expect(await screen.findByRole('option', { name: 'Urgent (1)' })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'Nobody (3)' })).toBeInTheDocument()
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Priority' }), 'urgent')
-    await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Assigned to' }), 'mod-2')
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Order' }), 'priority')
-    await waitFor(() =>
-      expect(
-        calls(fetchMock, 'GET', '/admin/moderation/reports').some(
-          ({ url }) => url.searchParams.get('priority') === 'urgent' && url.searchParams.get('assignee') === 'mod-2' && url.searchParams.get('sort') === 'priority',
-        ),
-      ).toBe(true),
-    )
-  })
-
-  it('hides the decision and queue controls from a view-only moderator', async () => {
-    mockApi(withBase(({ method, path }) => (method === 'GET' && path === '/admin/moderation/reports/r-1' ? ok(report()) : undefined)))
-    renderRoute('/admin/moderation/reports/r-1', adminWith(['moderation.view']))
-
-    const queue = await screen.findByTestId('report-queue')
-    expect(within(queue).queryByRole('button', { name: 'Assign to me' })).toBeNull()
-    expect(within(queue).queryByLabelText('Change priority')).toBeNull()
-    expect(screen.queryByTestId('moderation-action-form')).toBeNull()
-    expect(screen.getAllByText('Your admin role can view moderation but not act on it.').length).toBeGreaterThan(0)
-  })
-})
 
 describe('library notifications (console)', () => {
   it('maps library notifications to the library page', () => {
@@ -444,12 +342,3 @@ describe('court master data', () => {
   })
 })
 
-describe('moderation tab labels', () => {
-  it('has a label for every tab in English and Hindi', async () => {
-    for (const lng of ['en', 'hi']) {
-      for (const tab of ['overview', 'reports', 'posts', 'users', 'history', 'activity', 'guidelines', 'categories']) {
-        expect(i18n.exists(`moderation.tabs.${tab}`, { lng, fallbackLng: false }), `${lng}: moderation.tabs.${tab}`).toBe(true)
-      }
-    }
-  })
-})

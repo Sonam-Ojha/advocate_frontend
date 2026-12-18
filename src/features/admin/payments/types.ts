@@ -45,7 +45,6 @@ export interface AdminPayment {
   plan: { code: string | null; name: string | null; billing_cycle: string | null; version: number | null }
   base_minor: number
   discount_minor: number
-  coupon: { code: string; discount_minor: number } | null
   credit_minor: number
   tax_minor: number
   amount_minor: number
@@ -127,7 +126,6 @@ export interface PaymentDetail {
   refundable_minor: number
   refunds: PaymentRefund[]
   disputes: PaymentDispute[]
-  coupon_redemption: { status: string; discount_minor: number } | null
   events: PaymentEvent[]
 }
 
@@ -179,7 +177,6 @@ export interface AdminInvoice {
   billing_cycle: string | null
   base_minor: number
   discount_minor: number
-  coupon_code: string | null
   tax_minor: number
   tax_label: string
   tax_percent: number | null

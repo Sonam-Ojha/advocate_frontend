@@ -42,7 +42,6 @@ export interface AdvocateRow extends PersonAccount {
 
 export interface ClientRow extends PersonAccount {
   linked_advocates: number
-  open_reports: number
 }
 
 export type PersonRow = AdvocateRow | ClientRow
@@ -52,7 +51,6 @@ export interface PeopleFilters {
   status?: string
   verification?: string
   access?: string
-  reported?: string
   from?: string
   to?: string
   sort?: string
@@ -90,23 +88,6 @@ export interface PersonAuditEntry {
   changes: { before?: Record<string, unknown> | null; after?: Record<string, unknown> | null } | null
   result: string
   created_at: string | null
-}
-
-export interface ModerationSummary {
-  open_reports: number
-  open_reports_by_reason: Record<string, number>
-  reports_total: number
-  active_restrictions: number
-  restrictions: {
-    uuid: string
-    kind: string
-    reason: string | null
-    starts_at: string | null
-    ends_at: string | null
-    lifted_at: string | null
-    active: boolean
-  }[]
-  restriction_kinds: string[]
 }
 
 export interface VerificationDocument {
@@ -167,7 +148,6 @@ interface PersonDetailCommon {
   account: PersonAccount
   has_admin_access: boolean
   sign_in_events: SignInEvent[]
-  moderation: ModerationSummary
   notes: AdminNote[]
   audit: PersonAuditEntry[]
   deletion_request: DeletionRequest | null

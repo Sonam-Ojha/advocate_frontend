@@ -15,11 +15,8 @@ export function notificationHref(link: NotificationLink | null | undefined, port
   // Phase 16 (group C): my support tickets and my feedback (advocates and clients); a ticket in the console.
   if (portal === 'admin') {
     if (link.type === 'admin_support_ticket' && id('ticket')) return paths.admin.supportTicket(id('ticket')!)
-    // Phase 17 (D18): a scheduled business report is ready (download from the run history).
-    if (link.type === 'report_run') return paths.admin.reports
-    // Phase 19 (W1): a new high security alert opens it; the admin's own new console sign-in or wrong codes open two-factor.
+    // Phase 19 (W1): a new high security alert opens it.
     if (link.type === 'security_alert') return id('alert') ? paths.admin.securityAlert(id('alert')!) : paths.admin.securityAlerts
-    if (link.type === 'account_security') return paths.admin.securityTwoFactor
   } else {
     // Phase 19 (W1): a new sign-in or repeated failed sign-ins (`security_new_sign_in`, `security_failed_attempts`) open the
     // devices and sessions list in the settings.

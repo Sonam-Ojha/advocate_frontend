@@ -126,7 +126,6 @@ export interface PlanVersion {
 export interface PlanQuote {
   base_minor: number
   discount_minor: number
-  extra_discount_minor: number
   credit_minor: number
   net_minor: number
   tax_minor: number
