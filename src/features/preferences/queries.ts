@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { authKeys, useAuth } from '@/features/auth/context'
+import { authKeys } from '@/features/auth/context'
 import type { AuthUser } from '@/features/auth/types'
 import { apiRequest } from '@/lib/api/client'
 import type { OnboardingAction, Preferences, PreferencesInput } from './types'
@@ -78,8 +78,3 @@ export function useOnboardingAction() {
   })
 }
 
-/** Whether this account has a preferences payload at all (advocates and clients, not Super Admin). */
-export function usePreferencesEnabled(): boolean {
-  const { user } = useAuth()
-  return Boolean(user && (user.roles.includes('advocate') || user.roles.includes('client')))
-}

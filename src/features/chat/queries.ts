@@ -1,7 +1,7 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { useSyncExternalStore } from 'react'
 import { apiBlob, ApiError, apiRequest } from '@/lib/api/client'
-import { getRealtimeStatus, realtimeConfigured, subscribeRealtimeStatus } from '@/lib/realtime'
+import { getRealtimeStatus, subscribeRealtimeStatus } from '@/lib/realtime'
 import { appendPage, mergeMessages, prependPage } from './cache'
 import { messageForm, Outbox } from './outbox'
 import type {
@@ -479,10 +479,6 @@ export function useDiscoverGroups(q: string, page: number) {
   })
 }
 
-export function usePublicGroup(uuid: string) {
-  return useQuery({ queryKey: chatKeys.group(uuid), queryFn: () => apiRequest<PublicGroup>(`${base}/groups/${uuid}`), enabled: uuid !== '', retry: false })
-}
-
 export function useJoinGroup() {
   const invalidate = useInvalidateGroups()
   return useMutation({
@@ -556,7 +552,3 @@ export function useMemberActions(uuid: string) {
   return { setRole, remove, transfer, leave }
 }
 
-/** True when the browser can show real-time updates (key configured). */
-export function realtimeAvailable(): boolean {
-  return realtimeConfigured()
-}

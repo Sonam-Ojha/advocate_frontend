@@ -43,10 +43,6 @@ export function mergeMessages(items: Message[], incoming: Message[], me: string 
     .map(({ message }) => message)
 }
 
-export function emptyMessages(): MessagesState {
-  return { items: [], has_more: false }
-}
-
 /** Older messages loaded with `before=`: placed in front, `has_more` from that page. */
 export function prependPage(state: MessagesState, page: { items: Message[]; has_more: boolean }, me: string | null): MessagesState {
   return { items: mergeMessages(state.items, page.items, me), has_more: page.has_more }

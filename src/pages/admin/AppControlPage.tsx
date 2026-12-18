@@ -47,27 +47,45 @@ function wireValue(kind: Kind, value: string | boolean): unknown {
 }
 
 /**
- * Super Admin: app control (Phase 18, D3–D6, docs/REMOTE_CONFIGURATION.md). Maintenance mode, app versions (minimum and latest per
- * platform), registration switches and support contacts. Each group saves on its own with a reason; turning maintenance on, raising a
- * minimum version and closing registration ask for the password again (handled by the API client). `app_control.view` / `.edit`.
+ * Super Admin: app control (Phase 18, D3–D6, docs/REMOTE_CONFIGURATION.md). Maintenance mode, registration switches and support
+ * contacts; app versions live in Settings (`AppVersionsPage`). Each group saves on its own with a reason; turning maintenance on, raising
+ * a minimum version and closing registration ask for the password again (handled by the API client). `app_control.view` / `.edit`.
  */
 export function AppControlPage() {
   const { t } = useTranslation()
-  const query = useAppSettings()
   return (
     <div className="flex flex-col gap-6" data-testid="app-control">
       <PageHeader title={t('adminControl.app.title')} description={t('adminControl.app.description')} />
-      <Alert tone="info">{t('adminControl.app.notice')}</Alert>
-      {query.data ? (
-        <AppControlForms data={query.data} />
-      ) : (
-        <QueryStates skeleton="form" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
-      )}
+      <AppSettingsGroups only={['maintenance', 'registration', 'support']} />
     </div>
   )
 }
 
-function AppControlForms({ data }: { data: AppSettingsPayload }) {
+/** Settings → App versions: minimum and latest app version per platform. */
+export function AppVersionsPage() {
+  return (
+    <div className="flex max-w-4xl flex-col gap-6" data-testid="app-versions">
+      <AppSettingsGroups only={['versions']} />
+    </div>
+  )
+}
+
+function AppSettingsGroups({ only }: { only: AppSettingGroup[] }) {
+  const { t } = useTranslation()
+  const query = useAppSettings()
+  return (
+    <>
+      <Alert tone="info">{t('adminControl.app.notice')}</Alert>
+      {query.data ? (
+        <AppControlForms data={query.data} only={only} />
+      ) : (
+        <QueryStates skeleton="form" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
+      )}
+    </>
+  )
+}
+
+function AppControlForms({ data, only }: { data: AppSettingsPayload; only: AppSettingGroup[] }) {
   const { t } = useTranslation()
   const { can } = useAdminAccess()
   const editable = can('app_control.edit')
@@ -127,8 +145,8 @@ function AppControlForms({ data }: { data: AppSettingsPayload }) {
   return (
     <>
       {!editable ? <Alert tone="info">{t('adminControl.common.readOnly')}</Alert> : null}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        {groups.map((entry) => (
+      <div className={only.length > 1 ? 'grid grid-cols-1 gap-6 xl:grid-cols-2' : 'flex flex-col gap-6'}>
+        {groups.filter((entry) => only.includes(entry.group)).map((entry) => (
           <GroupCard key={entry.group} {...entry} fields={data.groups[entry.group]} editable={editable} />
         ))}
       </div>

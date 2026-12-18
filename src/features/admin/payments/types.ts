@@ -24,8 +24,6 @@ export type DisputeStatus = (typeof DISPUTE_STATUSES)[number]
 export const GATEWAYS = ['mock', 'razorpay', 'cashfree'] as const
 
 export const REMINDER_CHANNELS = ['in_app', 'push', 'email', 'sms', 'whatsapp'] as const
-export type ReminderChannel = (typeof REMINDER_CHANNELS)[number]
-
 /** Masked account details (PaymentPayloads::person). */
 export interface PaymentPerson {
   uuid: string

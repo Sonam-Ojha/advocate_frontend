@@ -3,8 +3,6 @@
  * Keep in sync with backend App\Http\Resources\Practice\* and the app copy
  * (app/src/features/practice/types.ts).
  */
-import type { ClientDocument } from '@/features/documents/types'
-
 export const CASE_STATUSES = ['active', 'pending', 'closed'] as const
 export const CASE_PRIORITIES = ['low', 'normal', 'high', 'urgent'] as const
 export const CASE_CATEGORIES = [
@@ -201,14 +199,6 @@ export interface ClientCase {
   advocate: { name: string; phone: string | null; email: string | null; practice: string | null } | null
   acts?: CaseAct[]
   updated_at: string | null
-}
-
-export interface ClientCaseDetail {
-  case: ClientCase
-  /** Documents shared with this client on the case (Phase 06). */
-  documents: ClientDocument[]
-  notes: CaseNote[]
-  timeline: CaseActivity[]
 }
 
 export interface InvitationPreview {

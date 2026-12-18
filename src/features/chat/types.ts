@@ -40,8 +40,6 @@ export interface Contact extends Person {
 
 export type ConversationType = 'direct' | 'case' | 'group'
 export type ConversationFilter = 'all' | 'unread' | 'direct' | 'case' | 'group' | 'archived'
-export const CONVERSATION_FILTERS: ConversationFilter[] = ['all', 'unread', 'direct', 'case', 'group', 'archived']
-
 export type GroupVisibility = 'public' | 'private'
 export type GroupPosting = 'everyone' | 'admins'
 export type MemberRole = 'owner' | 'admin' | 'member'
@@ -75,8 +73,6 @@ export const SYSTEM_KINDS = [
   'admin_removed',
   'owner_changed',
 ] as const
-export type SystemKind = (typeof SYSTEM_KINDS)[number]
-
 export interface SystemInfo {
   kind: string
   params: Record<string, string>

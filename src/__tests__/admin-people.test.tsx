@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { AdminDeletionRequest, AdminVerificationDetail, AdvocateDetail, AdvocateRow, ClientRow } from '@/features/admin/people/types'
+import type { AdminVerificationDetail, AdvocateDetail, AdvocateRow, ClientRow } from '@/features/admin/people/types'
 import { notificationHref } from '@/features/notifications/links'
 import i18n from '@/lib/i18n'
 import { bodyOf, calls, mockApi, ok, paged } from '@/test/api'
@@ -92,7 +92,7 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     expect(screen.getByText('MH/1234/2015')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Export CSV' })).toBeInTheDocument()
 
-    await userEvent.selectOptions(screen.getByLabelText('Verification'), 'pending')
+    await userEvent.click(within(screen.getByRole('tablist', { name: 'Verification' })).getByRole('tab', { name: /Under review/ }))
     await userEvent.selectOptions(screen.getByLabelText('Access'), 'grace')
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), 'MH/1234')
     await waitFor(() => {
@@ -101,6 +101,18 @@ describe('Super Admin people console (Phase 16, group A)', () => {
       expect(last.url.searchParams.get('access')).toBe('grace')
       expect(last.url.searchParams.get('search')).toBe('MH/1234')
     })
+  })
+
+  it('has no verification tab: the old address opens the advocates list on "Under review"', async () => {
+    const fetchMock = mockApi(({ method, path }) => (method === 'GET' && path === '/admin/advocates' ? ok({ ...paged([advocateRow()]), verification_counts: { all: 4, unverified: 3, pending: 1, verified: 0 } }) : undefined))
+    renderRoute('/admin/verification', adminUser(['advocates.view', 'verification.view']))
+
+    expect(await screen.findByRole('link', { name: 'Meera Iyer' })).toBeInTheDocument()
+    expect(within(screen.getByRole('tablist', { name: 'Verification' })).getByRole('tab', { name: /Under review/ })).toHaveAttribute('aria-selected', 'true')
+    expect(calls(fetchMock, 'GET', '/admin/advocates').at(-1)!.url.searchParams.get('verification')).toBe('pending')
+    expect(screen.getByRole('tab', { name: 'Under review 1' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'All 4' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Verification' })).not.toBeInTheDocument()
   })
 
   it('suspends selected advocates in bulk with a reason and reports the skipped ones', async () => {
@@ -259,45 +271,25 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     await waitFor(() => expect(revokeObjectURL).toHaveBeenCalledWith('blob:certificate'))
   })
 
-  it('approves a deletion request and says no data is erased', async () => {
-    const request: AdminDeletionRequest = {
-      uuid: 'del-1',
-      status: 'pending',
-      reason: 'Moving abroad',
-      response: null,
-      requested_at: '2026-12-10T10:00:00+00:00',
-      decided_at: null,
-      cancelled_at: null,
-      erases_data: false,
-      role: 'advocate',
-      account: { uuid: 'adv-1', name: 'Meera Iyer', ...account },
-      decided_by: null,
-    }
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/admin/advocates/deletion-requests') return ok({ ...paged([request]), counts: { pending: 1 } })
-      if (method === 'POST' && path === '/admin/advocates/deletion-requests/del-1/approve')
-        return { status: 200, body: { success: true, data: { ...request, status: 'approved' }, message: 'Request approved. The account is deactivated; no data was erased.' } }
+  it('shows a self-deleted account as "Deleted" on its row and on its page', async () => {
+    const deleted = { ...account, status: 'deactivated' as const }
+    mockApi(({ method, path }) => {
+      if (method === 'GET' && path === '/admin/advocates') return ok(paged([advocateRow({ ...deleted })]))
+      if (method === 'GET' && path === '/admin/advocates/adv-1')
+        return ok(advocateDetail({ account: { uuid: 'adv-1', name: 'Meera Iyer', ...deleted }, deletion_request: { uuid: 'del-1', reason: 'Moving abroad', requested_at: '2026-12-10T10:00:00+00:00' } }))
       return undefined
     })
-    renderRoute('/admin/deletion-requests', adminUser(['advocates.view', 'advocates.edit']))
+    renderRoute('/admin/advocates', adminUser(['advocates.view']))
+    expect(within(await screen.findByRole('table')).getByText('Deleted')).toBeInTheDocument()
 
-    expect(await screen.findByText(/No data is erased: cases/)).toBeInTheDocument()
-    // Only the advocates list: this admin may not open client accounts.
-    expect(screen.queryByRole('tab')).toBeNull()
-    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/admin/clients/'))).toBe(false)
-    await userEvent.click(await screen.findByRole('button', { name: 'Approve the deletion request of Meera Iyer' }))
-    const form = await screen.findByTestId('people-action-form')
-    expect(within(form).getByText('The account will be deactivated and signed out everywhere. No data is erased.')).toBeInTheDocument()
-    await userEvent.click(within(form).getByRole('button', { name: 'Confirm' }))
-
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/advocates/deletion-requests/del-1/approve')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/advocates/deletion-requests/del-1/approve')[0])).toEqual({})
-    expect(await screen.findByText('Request approved. The account is deactivated; no data was erased.')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'Meera Iyer' }))
+    const notice = await screen.findByTestId('account-deleted')
+    expect(within(notice).getByText('This account was deleted by its owner')).toBeInTheDocument()
+    expect(within(notice).getByText('Moving abroad')).toBeInTheDocument()
   })
 
-  it('maps the verification and deletion request notification links to the settings pages', () => {
+  it('maps the verification notification link to the settings page', () => {
     expect(notificationHref({ type: 'verification', request: 'ver-1' }, 'advocate')).toBe('/advocate/settings')
-    expect(notificationHref({ type: 'deletion_request', request: 'del-1' }, 'advocate')).toBe('/advocate/settings')
   })
 
   it('keeps the advocate list in English when the person reads the site in Hindi', async () => {

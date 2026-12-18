@@ -5,12 +5,11 @@ import { Alert, Badge, Button, Card, CardBody, CardHeader, Dialog, EmptyState, I
 import { fieldErrors, formError } from '@/features/auth/formErrors'
 import { formatDateTime } from '@/features/dashboard/format'
 import { useAdminWrite } from '../queries'
-import { ACCOUNT_TONE, DELETION_TONE, REQUEST_TONE, useLabel, VERIFICATION_TONE } from './format'
+import { ACCOUNT_TONE, REQUEST_TONE, useLabel, VERIFICATION_TONE } from './format'
 import type {
   AccountStatus,
   AdminNote,
   AdvocateVerificationState,
-  DeletionRequestStatus,
   ModerationSummary,
   PersonAuditEntry,
   SignInEvent,
@@ -31,11 +30,6 @@ export function VerificationBadge({ status }: { status: AdvocateVerificationStat
 export function RequestStatusBadge({ status }: { status: VerificationRequestStatus }) {
   const label = useLabel()
   return <Badge tone={REQUEST_TONE[status] ?? 'neutral'}>{label('peopleAccount.requestStatuses', status)}</Badge>
-}
-
-export function DeletionStatusBadge({ status }: { status: DeletionRequestStatus }) {
-  const label = useLabel()
-  return <Badge tone={DELETION_TONE[status] ?? 'neutral'}>{label('peopleAccount.deletionStatuses', status)}</Badge>
 }
 
 /** Label / value pairs; empty values are left out. Values are plain text nodes. */

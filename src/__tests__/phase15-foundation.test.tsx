@@ -13,23 +13,26 @@ afterEach(() => {
 })
 
 describe('theme (D1)', () => {
-  it('stores light / dark, forgets "system", and sets html[data-theme]', () => {
+  it('stores dark / system, forgets the light default, and sets html[data-theme]', () => {
     setTheme('dark')
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(readTheme()).toBe('dark')
 
+    setTheme('system')
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('system')
+    expect(readTheme()).toBe('system')
+
     setTheme('light')
     expect(document.documentElement.dataset.theme).toBe('light')
-
-    setTheme('system')
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull()
-    expect(readTheme()).toBe('system')
+    expect(readTheme()).toBe('light')
   })
 
-  it('resolves "system" from the device preference and ignores unknown stored values', () => {
+  it('resolves "system" from the device preference; with nothing or an unknown value stored, the theme is light', () => {
+    expect(readTheme()).toBe('light')
     localStorage.setItem(THEME_STORAGE_KEY, 'purple')
-    expect(readTheme()).toBe('system')
+    expect(readTheme()).toBe('light')
     expect(['light', 'dark']).toContain(resolveTheme('system'))
     expect(resolveTheme('dark')).toBe('dark')
     applyTheme('dark')

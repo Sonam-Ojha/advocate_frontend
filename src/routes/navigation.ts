@@ -14,7 +14,6 @@ import {
   Rocket,
   Tag,
   TimerReset,
-  BadgeCheck,
   Cpu,
   PiggyBank,
   Banknote,
@@ -48,7 +47,6 @@ import {
   MessageSquareText,
   Scale,
   ToggleRight,
-  UserX,
   type LucideIcon,
 } from 'lucide-react'
 import type { Role } from '@/features/auth/types'
@@ -144,9 +142,7 @@ export const portals: Record<PortalKey, PortalDefinition> = {
     nav: [
       { to: paths.admin.root, labelKey: 'adminNav.dashboard', icon: LayoutDashboard, section: 'main', end: true, group: 'overview', adminPermission: 'dashboard.view' },
       { to: paths.admin.advocates, labelKey: 'adminNav.advocates', icon: Scale, section: 'manage', group: 'users', adminPermission: 'advocates.view' },
-      { to: paths.admin.verification, labelKey: 'adminNav.verification', icon: BadgeCheck, section: 'manage', group: 'users', adminPermission: 'verification.view' },
       { to: paths.admin.clients, labelKey: 'adminNav.clients', icon: Users, section: 'manage', group: 'users', adminPermission: 'clients.view' },
-      { to: paths.admin.deletionRequests, labelKey: 'adminNav.deletionRequests', icon: UserX, section: 'manage', group: 'users', adminPermission: ['advocates.view', 'clients.view'] },
       { to: paths.admin.features, labelKey: 'adminNav.features', icon: ToggleRight, section: 'manage', group: 'platform', adminPermission: 'features.view' },
       // Phase 18: app control, feature board and notification campaigns (platform), integrations (settings).
       { to: paths.admin.appControl, labelKey: 'adminControlNav.appControl', icon: MonitorSmartphone, section: 'manage', group: 'platform', adminPermission: 'app_control.view' },

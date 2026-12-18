@@ -16,7 +16,6 @@ import type {
   CourtReportersData,
   CourtroomInput,
   MasterCourt,
-  MasterCourtDetail,
   MasterCourtInput,
   MasterCourtList,
   MasterHierarchy,
@@ -162,15 +161,6 @@ export function useMasterHierarchy(state: string, district: string) {
     queryKey: masterKeys.hierarchy(state, district),
     queryFn: () => apiRequest<MasterHierarchy>(`/admin/courts/master/hierarchy${queryString({ state, district: state ? district : '' })}`),
     placeholderData: keepPreviousData,
-  })
-}
-
-export function useMasterCourt(uuid: string | null) {
-  return useQuery({
-    queryKey: masterKeys.court(uuid ?? ''),
-    queryFn: () => apiRequest<MasterCourtDetail>(`/admin/courts/master/${uuid}`),
-    enabled: Boolean(uuid),
-    retry: false,
   })
 }
 

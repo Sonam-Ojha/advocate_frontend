@@ -39,21 +39,11 @@ const state = (overrides: Partial<MyVerificationState> = {}): MyVerificationStat
   ...overrides,
 })
 
-const deletion = (overrides: Partial<DeletionRequest> = {}): DeletionRequest => ({
-  uuid: 'del-1',
-  status: 'pending',
-  reason: 'Moving abroad',
-  response: null,
-  requested_at: '2026-12-10T10:00:00+00:00',
-  decided_at: null,
-  cancelled_at: null,
-  erases_data: false,
-  ...overrides,
-})
+const deletion = (): DeletionRequest => ({ uuid: 'del-1', reason: 'Moving abroad', requested_at: '2026-12-10T10:00:00+00:00' })
 
 /** The settings page also loads devices, notification settings, …; only the people endpoints matter here. */
 function settingsApi(handler: ApiHandler) {
-  return mockApi((request) => handler(request) ?? (request.method === 'GET' && request.path === '/account/deletion-request' ? ok({ request: null }) : undefined))
+  return mockApi(handler)
 }
 
 const formOf = (call: { init?: RequestInit }) => call.init?.body as FormData
@@ -153,44 +143,27 @@ describe('advocate: enrollment verification card (Phase 16)', () => {
 })
 
 describe('account deletion request card (Phase 16)', () => {
-  it('lets an advocate request deletion only after confirming, and explains nothing is erased', async () => {
+  it('closes the account only after confirming, says nothing is erased, and leaves the signed-in area', async () => {
     const fetchMock = mockApi(({ method, path }) => {
       if (method === 'GET' && path === '/account/verification') return ok(state())
-      if (method === 'GET' && path === '/account/deletion-request') return ok({ request: null })
       if (method === 'POST' && path === '/account/deletion-request')
-        return { status: 201, body: { success: true, data: { request: deletion() }, message: 'Your request has been sent. The platform team will review it.' } }
+        return { status: 201, body: { success: true, data: { request: deletion() }, message: 'Your account is closed and you are signed out.' } }
       return undefined
     })
     renderRoute('/advocate/settings', advocate())
 
     const card = await screen.findByTestId('deletion-card')
-    await userEvent.click(await within(card).findByRole('button', { name: 'Request account deletion' }))
-    expect(within(card).getByText(/Your data is not erased automatically/)).toBeInTheDocument()
+    await userEvent.click(within(card).getByRole('button', { name: 'Delete my account' }))
+    expect(within(card).getByText(/Your data is not erased/)).toBeInTheDocument()
     await userEvent.type(within(card).getByLabelText(/Reason/), 'Moving abroad')
-    const send = within(card).getByRole('button', { name: 'Send request' })
+    const send = within(card).getByRole('button', { name: 'Delete account' })
     expect(send).toBeDisabled()
-    await userEvent.click(within(card).getByLabelText(/my account will be deactivated/))
+    await userEvent.click(within(card).getByLabelText(/my account will be closed now/))
     await userEvent.click(send)
 
     await waitFor(() => expect(calls(fetchMock, 'POST', '/account/deletion-request')).toHaveLength(1))
     expect(JSON.parse(String(calls(fetchMock, 'POST', '/account/deletion-request')[0].init?.body))).toEqual({ reason: 'Moving abroad', confirm: true })
-    const current = await within(card).findByTestId('my-deletion-request')
-    expect(within(current).getByText('Under review')).toBeInTheDocument()
-    expect(within(current).getByRole('button', { name: 'Cancel request' })).toBeInTheDocument()
-  })
-
-  it('shows a declined request with the platform response and lets an advocate ask again', async () => {
-    settingsApi(({ method, path }) => {
-      if (method === 'GET' && path === '/account/verification') return ok(state())
-      if (method === 'GET' && path === '/account/deletion-request') return ok({ request: deletion({ status: 'declined', response: 'Please settle the open fee first.' }) })
-      return undefined
-    })
-    renderRoute('/advocate/settings', advocate())
-
-    const current = await screen.findByTestId('my-deletion-request')
-    expect(within(current).getByText('Declined')).toBeInTheDocument()
-    expect(within(current).getByText('Please settle the open fee first.')).toBeInTheDocument()
-    expect(await within(screen.getByTestId('deletion-card')).findByRole('button', { name: 'Request account deletion' })).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByTestId('deletion-card')).toBeNull())
   })
 
   it('is not offered to an advocate with admin access', async () => {

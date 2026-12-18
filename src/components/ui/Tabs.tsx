@@ -1,11 +1,14 @@
+import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 export interface TabItem<T extends string> {
   value: T
   label: ReactNode
-  /** Optional count shown after the label. */
+  /** Optional count shown after the label, in a pill. */
   count?: number
+  /** Optional icon before the label. */
+  icon?: LucideIcon
 }
 
 interface TabsProps<T extends string> {
@@ -52,6 +55,7 @@ export function Tabs<T extends string>({ label, value, items, onChange, classNam
     <div ref={listRef} role="tablist" aria-label={label} className={cn('flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', className)}>
       {items.map((item, index) => {
         const selected = item.value === value
+        const Icon = item.icon
         return (
           <button
             key={item.value}
@@ -67,16 +71,17 @@ export function Tabs<T extends string>({ label, value, items, onChange, classNam
             onClick={() => onChange(item.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              '-mb-px flex h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-medium whitespace-nowrap transition-colors',
+              '-mb-px flex h-12 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-[15px]',
               'focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none',
               selected ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-foreground',
             )}
           >
+            {Icon ? <Icon aria-hidden="true" className="size-4.5 shrink-0" /> : null}
             {item.label}
             {/* A space keeps the accessible name readable ("Notes 3", not "Notes3"); flex layout ignores it. */}
             {item.count !== undefined ? ' ' : null}
             {item.count !== undefined ? (
-              <span className={cn('rounded-sm px-1.5 text-xs', selected ? 'bg-primary-soft text-primary' : 'bg-surface-muted text-muted')}>
+              <span className={cn('min-w-6 rounded-pill px-2 py-0.5 text-center text-xs font-semibold tabular-nums', selected ? 'bg-primary-soft text-primary' : 'bg-surface-muted text-muted-strong')}>
                 {item.count}
               </span>
             ) : null}

@@ -12,6 +12,8 @@ export type ResolvedTheme = 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'lw.theme'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
+/** Light until someone picks another theme ("same as device" is a choice, not the default). */
+export const DEFAULT_THEME: ThemePreference = 'light'
 
 export function isThemePreference(value: unknown): value is ThemePreference {
   return typeof value === 'string' && (THEMES as readonly string[]).includes(value)
@@ -20,9 +22,9 @@ export function isThemePreference(value: unknown): value is ThemePreference {
 export function readTheme(): ThemePreference {
   try {
     const value = window.localStorage.getItem(THEME_STORAGE_KEY)
-    return isThemePreference(value) ? value : 'system'
+    return isThemePreference(value) ? value : DEFAULT_THEME
   } catch {
-    return 'system'
+    return DEFAULT_THEME
   }
 }
 
@@ -54,7 +56,7 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
 /** Changes the theme on this device (stored, applied and announced to subscribers). */
 export function setTheme(preference: ThemePreference): void {
   try {
-    if (preference === 'system') window.localStorage.removeItem(THEME_STORAGE_KEY)
+    if (preference === DEFAULT_THEME) window.localStorage.removeItem(THEME_STORAGE_KEY)
     else window.localStorage.setItem(THEME_STORAGE_KEY, preference)
   } catch {
     // Storage may be blocked (private mode): the theme still applies for this visit.
@@ -93,7 +95,7 @@ function subscribe(listener: () => void) {
 
 /** The theme preference of this device and the theme it resolves to (re-renders on change). */
 export function useThemePreference(): { preference: ThemePreference; resolved: ResolvedTheme } {
-  const preference = useSyncExternalStore(subscribe, getTheme, () => 'system' as ThemePreference)
+  const preference = useSyncExternalStore(subscribe, getTheme, () => DEFAULT_THEME)
   const resolved = useSyncExternalStore(
     subscribe,
     () => resolveTheme(getTheme()),

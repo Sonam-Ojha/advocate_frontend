@@ -12,8 +12,6 @@ export const AI_LANGUAGES: AiLanguage[] = ['en', 'hi']
 /** Why the assistant cannot be used right now (null = available). */
 export type AiUnavailableReason = 'disabled' | 'not_configured' | 'consent_required'
 
-export type AiProviderKey = 'claude' | 'openai' | 'ollama' | 'mock'
-
 /** Error codes of failed assistant messages and connection tests (translated by the clients). */
 export const AI_ERROR_CODES = [
   'not_configured',
@@ -34,8 +32,6 @@ export const AI_ERROR_CODES = [
   // Phase 16: another turn of the same person holds the usage check (429).
   'ai_busy',
 ] as const
-
-export type AiErrorCode = (typeof AI_ERROR_CODES)[number]
 
 /** Limit that stopped a request (429 ai_limit_reached, `meta.limit`). */
 export type AiLimitKey = 'daily_requests' | 'daily_tokens' | 'monthly_requests' | 'monthly_tokens'

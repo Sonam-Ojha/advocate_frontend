@@ -168,11 +168,11 @@ export const paths = {
     // Phase 16: Super Admin console modules.
     advocates: '/admin/advocates',
     advocate: (uuid: string) => `/admin/advocates/${uuid}`,
-    verification: '/admin/verification',
+    /** Verification has no list of its own: advocates under review, in the advocates list. */
+    verification: '/admin/advocates?verification=pending',
     verificationRequest: (uuid: string) => `/admin/verification/${uuid}`,
     clients: '/admin/clients',
     client: (uuid: string) => `/admin/clients/${uuid}`,
-    deletionRequests: '/admin/deletion-requests',
     features: '/admin/features',
     // Phase 18: remote configuration and platform control.
     appControl: '/admin/app-control',

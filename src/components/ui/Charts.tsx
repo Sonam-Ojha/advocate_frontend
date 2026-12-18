@@ -285,11 +285,6 @@ export function GroupedBarChart({ labels, series, height = 208, minSlotRem = 2.7
   )
 }
 
-/** `LineChart` with the area under each line filled. */
-export function AreaChart(props: ChartBase & { labels: string[]; series: LineSeries[]; height?: number }) {
-  return <LineChart {...props} area />
-}
-
 function Legend({ items }: { items: { label: string; tone: ChartTone; value?: string }[] }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-strong" aria-hidden>

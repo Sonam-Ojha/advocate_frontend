@@ -20,8 +20,6 @@ export const SUBSCRIPTION_FEATURES = [
   'advanced_analytics',
   'legal_knowledge',
 ] as const
-export type SubscriptionFeature = (typeof SUBSCRIPTION_FEATURES)[number]
-
 export const SUBSCRIPTION_LIMITS = [
   'active_cases',
   'clients',
@@ -35,8 +33,6 @@ export const SUBSCRIPTION_LIMITS = [
   'groups',
   'case_referrals_monthly',
 ] as const
-export type SubscriptionLimit = (typeof SUBSCRIPTION_LIMITS)[number]
-
 export const PLAN_STATUSES = ['draft', 'active', 'inactive', 'archived'] as const
 export type PlanStatus = (typeof PLAN_STATUSES)[number]
 

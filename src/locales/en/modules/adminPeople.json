@@ -5,7 +5,7 @@
     "accountStatuses": {
       "active": "Active",
       "suspended": "Suspended",
-      "deactivated": "Deactivated"
+      "deactivated": "Deleted"
     },
     "accessStates": {
       "complimentary": "Complimentary",
@@ -123,7 +123,8 @@
       "neverSignedIn": "Never signed in",
       "export": "Export CSV",
       "select": "Select {{name}}",
-      "selectPage": "Select every account on this page"
+      "selectPage": "Select every account on this page",
+      "allVerification": "All"
     },
     "bulk": {
       "label": "Selected accounts",
@@ -236,10 +237,9 @@
       "noAudit": "No admin actions yet",
       "adminNotice": "This account has admin access. Suspend or change it in the admins section.",
       "openAdmins": "Open admins",
-      "deletionPending": "This account has asked to be deleted.",
-      "deletionRequest": "Deletion request",
-      "openDeletionRequests": "Open deletion requests",
-      "notFound": "This account was not found."
+      "notFound": "This account was not found.",
+      "accountDeleted": "This account was deleted by its owner",
+      "deletedOn": "Deleted {{date}}. No data was erased."
     },
     "verification": {
       "title": "Verification",
@@ -259,7 +259,7 @@
       "emptyTitle": "No verification requests",
       "empty": "Requests appear here when advocates apply for verification.",
       "request": "Verification request",
-      "back": "Verification queue",
+      "back": "Back to advocates",
       "details": "Details given by the advocate",
       "infoRequest": "Question to the advocate",
       "infoRequestedAt": "Asked",
@@ -292,36 +292,8 @@
         "approve": "Approve only after checking the details against the Bar Council roll yourself. The advocate's profile shows the verified badge.",
         "reject": "The advocate sees your reason and can apply again.",
         "info": "The advocate sees your message and can add documents to this request."
-      }
-    },
-    "deletion": {
-      "title": "Deletion requests",
-      "description": "Advocates and clients who asked for their account to be closed.",
-      "noErasure": "Approving a request deactivates the account and signs it out. No data is erased: cases, documents, payments and records stay as they are.",
-      "noAccessTitle": "Nothing to show",
-      "noAccess": "Your role cannot open advocate or client accounts.",
-      "account": "Account",
-      "reason": "Reason",
-      "noReason": "No reason given",
-      "responseLine": "Response: {{text}}",
-      "requested": "Requested",
-      "approve": "Approve",
-      "decline": "Decline",
-      "approveFor": "Approve the deletion request of {{name}}",
-      "declineFor": "Decline the deletion request of {{name}}",
-      "emptyTitle": "No deletion requests",
-      "empty": "Nothing matches this status.",
-      "response": "Response to the account holder",
-      "responseHint": "Shown to the account holder. Required when declining.",
-      "approveNotice": "The account will be deactivated and signed out everywhere. No data is erased.",
-      "titles": {
-        "approve": "Approve the request of {{name}}",
-        "decline": "Decline the request of {{name}}"
       },
-      "help": {
-        "approve": "The account holder can no longer sign in.",
-        "decline": "The account stays active. The account holder sees your response."
-      }
+      "review": "Review request"
     }
   },
   "peopleAccount": {
@@ -337,12 +309,6 @@
       "needs_info": "More needed",
       "approved": "Approved",
       "rejected": "Rejected",
-      "cancelled": "Cancelled"
-    },
-    "deletionStatuses": {
-      "pending": "Under review",
-      "approved": "Approved",
-      "declined": "Declined",
       "cancelled": "Cancelled"
     },
     "documentKinds": {
@@ -396,19 +362,14 @@
     },
     "deletion": {
       "title": "Delete account",
-      "description": "Ask the platform team to close your account.",
-      "start": "Request account deletion",
+      "description": "Close your account. Your records are kept.",
+      "start": "Delete my account",
       "whatHappensTitle": "What happens",
-      "whatHappens": "The platform team reviews your request. If it is approved, your account is deactivated and you are signed out everywhere. Your data is not erased automatically. You can cancel while the request is under review.",
+      "whatHappens": "Your account is closed straight away and you are signed out on every device. Your data is not erased: cases, documents and payments stay as they are.",
       "reason": "Reason (optional)",
       "reasonHint": "Helps the team understand your request.",
-      "confirm": "I understand that my account will be deactivated if this request is approved.",
-      "send": "Send request",
-      "requestedOn": "Requested {{date}}",
-      "pendingHelp": "Your account stays active while the request is under review.",
-      "response": "Response from the platform team",
-      "cancel": "Cancel request",
-      "cancelTitle": "Cancel your deletion request?"
+      "confirm": "I understand that my account will be closed now.",
+      "send": "Delete account"
     }
   }
 }

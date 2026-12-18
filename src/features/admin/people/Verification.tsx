@@ -1,4 +1,4 @@
-import { ArrowLeft, BadgeCheck, CircleHelp, ExternalLink, Search, ShieldQuestion, XCircle } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, CircleHelp, ExternalLink, ShieldQuestion, XCircle } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
@@ -11,134 +11,23 @@ import {
   CardBody,
   CardHeader,
   EmptyState,
-  FilterBar,
-  Input,
   PageHeader,
-  Pagination,
   QueryStates,
-  SearchField,
-  Select,
-  Table,
-  type TableColumn,
 } from '@/components/ui'
 import { formatDateTime } from '@/features/dashboard/format'
 import { VerificationDocumentList } from '@/features/people/FileViewer'
 import { formatDate } from '@/features/practice/format'
-import { useDebouncedValue } from '@/features/practice/hooks'
 import { paths } from '@/routes/paths'
 import { useAdminAccess } from '../access'
 import { AdminActionDialog, Facts, RequestStatusBadge, VerificationBadge, type ActionField } from './components'
 import { reasonField } from './format'
-import { useVerificationQueue, useVerificationRequest } from './queries'
-import { VERIFICATION_REQUEST_STATUSES, type AdminVerificationRequest } from './types'
+import { useVerificationRequest } from './queries'
+import type { AdminVerificationRequest } from './types'
 
 /** The review is done by hand; the console never claims an automatic Bar Council check. */
 function ManualNotice() {
   const { t } = useTranslation()
   return <Alert tone="info">{t('adminPeople.verification.manualNotice')}</Alert>
-}
-
-/** Super Admin: the advocate verification queue (open requests first) with counts by status. */
-export function VerificationQueue() {
-  const { t, i18n } = useTranslation()
-  const [status, setStatus] = useState('open')
-  const [search, setSearch] = useState('')
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
-  const [page, setPage] = useState(1)
-  const q = useDebouncedValue(search.trim())
-  const query = useVerificationQueue({ status, search: q, from, to, page })
-  const counts = query.data?.counts ?? {}
-  const language = i18n.resolvedLanguage
-  const filtered = Boolean(q || from || to || (status && status !== 'open'))
-  const change = (setter: (value: string) => void) => (value: string) => {
-    setter(value)
-    setPage(1)
-  }
-
-  const columns: TableColumn<AdminVerificationRequest>[] = [
-    {
-      key: 'advocate',
-      header: t('adminPeople.verification.advocate'),
-      cell: (row) => (
-        <div className="min-w-48">
-          <Link to={paths.admin.verificationRequest(row.uuid)} className="font-medium text-primary hover:underline">
-            {row.advocate?.name ?? '—'}
-          </Link>
-          <p className="text-xs break-words text-muted">{row.advocate?.email ?? row.advocate?.phone ?? ''}</p>
-        </div>
-      ),
-    },
-    {
-      key: 'enrollment',
-      header: t('adminPeople.list.enrollment'),
-      cell: (row) => (
-        <div>
-          <p className="text-foreground">{row.enrollment_number ?? '—'}</p>
-          {row.bar_council ? <p className="text-xs text-muted">{row.bar_council}</p> : null}
-        </div>
-      ),
-    },
-    {
-      key: 'submitted',
-      header: t('adminPeople.verification.submitted'),
-      hideBelow: 'md',
-      className: 'whitespace-nowrap',
-      cell: (row) => <span className="text-muted">{formatDateTime(row.submitted_at, language)}</span>,
-    },
-    { key: 'documents', header: t('adminPeople.verification.documents'), align: 'right', hideBelow: 'md', cell: (row) => <span>{row.documents_count ?? 0}</span> },
-    { key: 'status', header: t('adminPeople.list.status'), align: 'right', cell: (row) => <RequestStatusBadge status={row.status} /> },
-  ]
-
-  return (
-    <div className="flex flex-col gap-6" data-testid="admin-verification">
-      <PageHeader title={t('adminPeople.verification.title')} description={t('adminPeople.verification.description')} />
-      <ManualNotice />
-      <FilterBar label={t('adminPeople.list.filters')}>
-        <SearchField
-          label={t('adminPeople.list.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminPeople.verification.searchPlaceholder')}
-          onChange={change(setSearch)}
-          className="sm:col-span-2 lg:w-80"
-        />
-        <Select label={t('adminPeople.list.status')} value={status} onChange={(e) => change(setStatus)(e.target.value)}>
-          <option value="open">{t('adminPeople.verification.openRequests', { count: (counts.submitted ?? 0) + (counts.needs_info ?? 0) })}</option>
-          <option value="">{t('adminConsole.anyStatus')}</option>
-          {VERIFICATION_REQUEST_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {`${t(`peopleAccount.requestStatuses.${value}`)} (${counts[value] ?? 0})`}
-            </option>
-          ))}
-        </Select>
-        <Input label={t('adminPeople.verification.submittedFrom')} type="date" value={from} max={to || undefined} onChange={(e) => change(setFrom)(e.target.value)} />
-        <Input label={t('adminPeople.verification.submittedTo')} type="date" value={to} min={from || undefined} onChange={(e) => change(setTo)(e.target.value)} />
-      </FilterBar>
-
-      {!query.data ? (
-        <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
-      ) : query.data.items.length === 0 ? (
-        <Card>
-          <EmptyState
-            icon={filtered ? Search : BadgeCheck}
-            title={t(filtered ? 'adminConsole.noMatchTitle' : 'adminPeople.verification.emptyTitle')}
-            description={t(filtered ? 'adminConsole.noMatch' : 'adminPeople.verification.empty')}
-          />
-        </Card>
-      ) : (
-        <Table<AdminVerificationRequest>
-          caption={t('adminPeople.verification.title')}
-          columns={columns}
-          rows={query.data.items}
-          rowKey={(row) => row.uuid}
-          footer={
-            <Pagination page={query.data.pagination.page} lastPage={query.data.pagination.last_page} total={query.data.pagination.total} perPage={query.data.pagination.per_page} onChange={setPage} />
-          }
-        />
-      )}
-    </div>
-  )
 }
 
 type Decision = 'approve' | 'reject' | 'info'
@@ -154,7 +43,7 @@ export function VerificationRequestView() {
   const language = i18n.resolvedLanguage
   const crumbs = [
     { label: t('adminNav.dashboard'), to: paths.admin.root },
-    { label: t('adminPeople.verification.title'), to: paths.admin.verification },
+    { label: t('adminNav.advocates'), to: paths.admin.verification },
   ]
 
   if (!request) {

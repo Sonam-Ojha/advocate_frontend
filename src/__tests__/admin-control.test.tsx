@@ -76,6 +76,21 @@ describe('console: app control', () => {
     expect(within(nav).getAllByRole('link', { name: 'App control' }).length).toBeGreaterThan(0)
     expect(within(nav).queryByRole('link', { name: 'Notification campaigns' })).toBeNull()
   })
+
+  it('keeps app versions in Settings, not on the app control page', async () => {
+    mockApi(({ method, path }) => (method === 'GET' && path === '/admin/app-settings' ? ok(appSettings()) : undefined))
+    renderRoute('/admin/app-control', owner)
+    await screen.findByTestId('app-maintenance')
+    expect(screen.queryByTestId('app-versions')).toBeNull()
+  })
+
+  it('shows app versions as a Settings tab', async () => {
+    mockApi(({ method, path }) => (method === 'GET' && path === '/admin/app-settings' ? ok(appSettings()) : undefined))
+    renderRoute('/admin/settings?tab=versions', owner)
+    expect(await screen.findByRole('tab', { name: 'App versions' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByLabelText('Android: Minimum version')).toBeInTheDocument()
+    expect(screen.queryByTestId('app-maintenance')).toBeNull()
+  })
 })
 
 const campaign = (overrides: Partial<CampaignDetail> = {}): CampaignDetail => ({

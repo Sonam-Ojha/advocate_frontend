@@ -13,7 +13,7 @@
         try {
           var root = document.documentElement
           var theme = localStorage.getItem('lw.theme')
-          var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
           root.setAttribute('data-theme', dark ? 'dark' : 'light')
           root.style.colorScheme = dark ? 'dark' : 'light'
           var size = localStorage.getItem('lw.fontSize')

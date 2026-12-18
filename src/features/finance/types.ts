@@ -414,18 +414,6 @@ export interface FeesWidgetData extends Partial<OutstandingTotals> {
   expense_this_month_minor?: number
 }
 
-// ── Client portal (read-only) ───────────────────────────────────────────
-
-export interface MyFeeSummary {
-  currency: string
-  billed_minor: number
-  paid_minor: number
-  balance_minor: number
-  overdue_minor: number
-  owing_count: number
-  next_due_date: string | null
-}
-
 export interface MyFee {
   uuid: string
   number: string
@@ -443,24 +431,3 @@ export interface MyFee {
   advocate: string | null
 }
 
-export interface MyFeeDetail extends MyFee {
-  notes: string | null
-  subtotal_minor: number
-  discount_minor: number
-  tax_minor: number
-  tax_percent: number
-  items: FeeItem[]
-  payments: FeePaymentLine[]
-}
-
-export interface MyPayment {
-  uuid: string
-  receipt_number: string
-  amount_minor: number
-  advance_minor: number
-  currency: string
-  method: PaymentMethod
-  paid_on: string
-  case: TitledRef | null
-  invoices: string[]
-}

@@ -21,7 +21,7 @@ export { Menu, type MenuItem } from './Menu'
 export { Skeleton, SkeletonRows } from './Skeleton'
 // Phase 15
 export { Breadcrumbs, type Crumb } from './Breadcrumbs'
-export { AreaChart, BarChart, DonutChart, GroupedBarChart, LineChart, type ChartDatum, type ChartTone, type LineSeries } from './Charts'
+export { BarChart, DonutChart, GroupedBarChart, LineChart, type ChartDatum, type ChartTone, type LineSeries } from './Charts'
 export { niceMax } from './chartScale'
 export { ConfirmDialog } from './ConfirmDialog'
 export { BottomSheet, Drawer } from './Drawer'

@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiBlob, apiRequest } from '@/lib/api/client'
-import type { CommunityAdvocate, CommunityAuthor, CommunityComment, CommunityOverview, CommunityPost, FeedPage, FeedParams, PostInput } from './types'
+import type { CommunityAdvocate, CommunityComment, CommunityOverview, CommunityPost, FeedPage, FeedParams, PostInput } from './types'
 
 /** Community data is account-level: everything lives under ['community', …]. */
 export const communityKeys = {
@@ -56,10 +56,6 @@ export function useCommunityAdvocate(uuid: string | undefined) {
     enabled: Boolean(uuid),
     retry: false,
   })
-}
-
-export function useFollowing() {
-  return useQuery({ queryKey: communityKeys.following, queryFn: () => apiRequest<{ items: CommunityAuthor[] }>('/community/following') })
 }
 
 export function usePostFile(uuid: string, enabled: boolean) {

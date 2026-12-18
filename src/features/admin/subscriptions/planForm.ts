@@ -44,8 +44,6 @@ export interface PlanFormState {
   limits: Record<string, LimitDraft>
 }
 
-export type PlanFormErrors = Partial<Record<keyof PlanFormState | `limit.${string}`, string>>
-
 /** Error message keys (under `adminSubscriptions.builder.errors`). */
 export type PlanFormErrorKey =
   | 'codeRequired'

@@ -235,14 +235,13 @@ export const routes: RouteObject[] = [
           { path: 'analytics/subscriptions', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionMetricsPage')).SubscriptionMetricsPage }) },
           { path: 'reports', lazy: async () => ({ Component: (await import('@/pages/admin/ScheduledReportsPage')).ScheduledReportsPage }) },
           { path: 'expenses', lazy: async () => ({ Component: (await import('@/pages/admin/BusinessExpensesPage')).BusinessExpensesPage }) },
-          // Phase 16 group A: advocates, verification, clients, deletion requests.
+          // Phase 16 group A: advocates, verification, clients.
           { path: 'advocates', lazy: async () => ({ Component: (await import('@/pages/admin/AdvocatesPage')).AdvocatesPage }) },
           { path: 'advocates/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/AdvocateDetailPage')).AdvocateDetailPage }) },
-          { path: 'verification', lazy: async () => ({ Component: (await import('@/pages/admin/VerificationQueuePage')).VerificationQueuePage }) },
+          { path: 'verification', element: <Navigate to={paths.admin.verification} replace /> },
           { path: 'verification/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/VerificationRequestPage')).VerificationRequestPage }) },
           { path: 'clients', lazy: async () => ({ Component: (await import('@/pages/admin/ClientsPage')).ClientsPage }) },
           { path: 'clients/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/ClientDetailPage')).ClientDetailPage }) },
-          { path: 'deletion-requests', lazy: async () => ({ Component: (await import('@/pages/admin/DeletionRequestsPage')).DeletionRequestsPage }) },
           { path: 'admins', element: <Navigate to={paths.admin.admins} replace /> },
           { path: 'roles', element: <Navigate to={paths.admin.roles} replace /> },
           { path: 'audit', element: <Navigate to={paths.admin.audit} replace /> },

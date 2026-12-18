@@ -1,7 +1,7 @@
-import { Download, LogOut, RotateCcw, Search, ShieldBan, Users, X } from 'lucide-react'
+import { BadgeCheck, Clock, Download, LogOut, RotateCcw, Search, ShieldAlert, ShieldBan, Users, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import {
   Alert,
   Badge,
@@ -15,6 +15,8 @@ import {
   Pagination,
   QueryStates,
   SearchField,
+  TabPanel,
+  Tabs,
   Select,
   Table,
   Textarea,
@@ -37,6 +39,9 @@ type BulkAction = 'suspend' | 'restore' | 'revoke_sessions'
 
 const isAdvocate = (row: PersonRow): row is AdvocateRow => 'verification_status' in row
 
+type VerificationCounts = Record<'all' | (typeof VERIFICATION_FILTERS)[number], number>
+const VERIFICATION_ICONS = { unverified: ShieldAlert, pending: Clock, verified: BadgeCheck } as const
+
 /**
  * Super Admin: the advocate or client list (Phase 16, group A). Search by name, email, phone (and enrollment number
  * for advocates), filters, row selection with bulk suspend / restore / sign out everywhere (reason required, password
@@ -49,7 +54,11 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
   const label = useLabel()
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
-  const [verification, setVerification] = useState('')
+  const [params] = useSearchParams()
+  const [verification, setVerification] = useState(() => {
+    const value = params.get('verification') ?? ''
+    return (VERIFICATION_FILTERS as readonly string[]).includes(value) ? value : ''
+  })
   const [access, setAccess] = useState('')
   const [reported, setReported] = useState('')
   const [from, setFrom] = useState('')
@@ -64,6 +73,7 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
   const advocates = kind === 'advocates'
   const filters = advocates ? { search: q, status, verification, access, from, to, sort } : { search: q, status, reported, from, to, sort }
   const query = usePeople(kind, { ...filters, page })
+  const counts = advocates ? (query.data as { verification_counts?: VerificationCounts } | undefined)?.verification_counts : undefined
   const canBulk = can(`${kind}.suspend`)
   const language = i18n.resolvedLanguage
   const filtered = Boolean(q || status || verification || access || reported || from || to)
@@ -215,6 +225,19 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
         }
       />
 
+      {advocates ? (
+        <Tabs
+          label={t('adminPeople.list.verification')}
+          value={verification || 'all'}
+          onChange={(value) => change(setVerification)(value === 'all' ? '' : value)}
+          items={[
+            { value: 'all', label: t('adminPeople.list.allVerification'), icon: Users, count: counts?.all },
+            ...VERIFICATION_FILTERS.map((value) => ({ value, label: t(`peopleAccount.verificationStates.${value}`), icon: VERIFICATION_ICONS[value], count: counts?.[value] })),
+          ]}
+        />
+      ) : null}
+
+      <TabPanel label={t('adminPeople.list.verification')} value={verification || 'all'} className="flex flex-col gap-6">
       <FilterBar label={t('adminPeople.list.filters')}>
         <SearchField
           label={t('adminPeople.list.search')}
@@ -234,14 +257,6 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
         </Select>
         {advocates ? (
           <>
-            <Select label={t('adminPeople.list.verification')} value={verification} onChange={(e) => change(setVerification)(e.target.value)}>
-              <option value="">{t('adminPeople.list.any')}</option>
-              {VERIFICATION_FILTERS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`peopleAccount.verificationStates.${value}`)}
-                </option>
-              ))}
-            </Select>
             <Select label={t('adminPeople.list.access')} value={access} onChange={(e) => change(setAccess)(e.target.value)}>
               <option value="">{t('adminPeople.list.any')}</option>
               {ACCESS_FILTERS.map((value) => (
@@ -344,6 +359,7 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
           }}
         />
       ) : null}
+      </TabPanel>
     </div>
   )
 }

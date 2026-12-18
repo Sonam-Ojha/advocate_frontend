@@ -31,7 +31,7 @@
     },
     "app": {
       "title": "App control",
-      "description": "Maintenance mode, app versions, registration and support contacts for the website and the mobile apps.",
+      "description": "Maintenance mode, registration and support contacts for the website and the mobile apps. App versions are in Settings.",
       "notice": "Changes reach the website and the apps within a minute. Turning maintenance on, raising a minimum version and closing registration ask for your password again.",
       "maintenance": {
         "title": "Maintenance mode",

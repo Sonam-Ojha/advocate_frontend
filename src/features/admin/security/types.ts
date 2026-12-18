@@ -2,9 +2,6 @@
 import type { AuthUser } from '@/features/auth/types'
 import type { Pagination } from '@/features/practice/types'
 
-/** `POST auth/admin/login` → what comes after the password. */
-export type TwoFactorNext = 'setup' | 'challenge' | null
-
 export interface TwoFactorSetup {
   secret: string
   otpauth_uri: string

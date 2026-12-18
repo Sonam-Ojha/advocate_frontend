@@ -1,5 +1,5 @@
 import { ArrowLeft, BadgeCheck, Ban, ExternalLink, LogOut, MoreHorizontal, RotateCcw, ShieldBan, ShieldCheck, UserRound } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { Alert, Badge, Breadcrumbs, ButtonLink, Card, CardBody, CardHeader, EmptyState, Menu, PageHeader, QueryStates, StatCard } from '@/components/ui'
@@ -11,7 +11,6 @@ import {
   AccountStatusBadge,
   AdminActionDialog,
   AuditCard,
-  DeletionStatusBadge,
   Facts,
   ModerationCard,
   NotesCard,
@@ -121,15 +120,13 @@ export function PersonDetail({ kind }: { kind: PeopleKind }) {
         </Alert>
       ) : null}
 
-      {detail.deletion_request?.status === 'pending' ? (
-        <Alert tone="warning" title={t('adminPeople.detail.deletionPending')}>
-          <span className="flex flex-wrap items-center gap-2">
-            {detail.deletion_request.reason ? <span className="break-words">{detail.deletion_request.reason}</span> : null}
-            <Link to={paths.admin.deletionRequests} className="font-medium text-primary hover:underline">
-              {t('adminPeople.detail.openDeletionRequests')}
-            </Link>
-          </span>
-        </Alert>
+      {detail.deletion_request && account.status === 'deactivated' ? (
+        <div data-testid="account-deleted">
+          <Alert tone="danger" title={t('adminPeople.detail.accountDeleted')}>
+            {t('adminPeople.detail.deletedOn', { date: formatDateTime(detail.deletion_request.requested_at, language) })}
+            {detail.deletion_request.reason ? <span className="block break-words">{detail.deletion_request.reason}</span> : null}
+          </Alert>
+        </div>
       ) : null}
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
@@ -151,9 +148,6 @@ export function PersonDetail({ kind }: { kind: PeopleKind }) {
                         [t('peopleAccount.verification.enrollmentNumber'), advocate.profile.enrollment_number],
                         [t('peopleAccount.verification.barCouncil'), advocate.profile.bar_council],
                       ] as [string, string | null][])
-                    : []),
-                  ...(detail.deletion_request && detail.deletion_request.status !== 'pending'
-                    ? ([[t('adminPeople.detail.deletionRequest'), <DeletionStatusBadge key="deletion" status={detail.deletion_request.status} />]] as [string, ReactNode][])
                     : []),
                 ]}
               />
@@ -282,6 +276,11 @@ function VerificationSummary({ detail }: { detail: AdvocateDetail }) {
                   ) : null}
                 </div>
                 <RequestStatusBadge status={request.status} />
+                {can('verification.view') && (request.status === 'submitted' || request.status === 'needs_info') ? (
+                  <ButtonLink to={paths.admin.verificationRequest(request.uuid)} size="sm" icon={BadgeCheck} data-testid={`review-verification-${request.uuid}`}>
+                    {t('adminPeople.verification.review')}
+                  </ButtonLink>
+                ) : null}
               </li>
             ))}
           </ul>

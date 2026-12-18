@@ -214,7 +214,7 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
           {actionsSlot}
           {user ? <UserMenu user={user} settingsTo={settingsTo} helpTo={helpTo} onSignOut={onSignOut} extras={menuExtras} hideLanguage={portal.key === 'admin'} /> : null}
         </header>
-        <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-28 md:px-6 md:pb-10 lg:px-8 lg:pt-8">
+        <main id="main" className="mx-auto w-full max-w-[1920px] flex-1 px-4 pt-6 pb-28 md:px-6 md:pb-10 lg:px-8 lg:pt-8">
           {children}
         </main>
       </div>

@@ -20,4 +20,3 @@ export const env = {
   defaultLocale: read('VITE_DEFAULT_LOCALE', 'en'),
 } as const
 
-export type AppEnv = typeof env
