@@ -2,7 +2,7 @@ import { AlertTriangle, BellRing, CheckCircle2, Search, ShieldCheck } from 'luci
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Card, EmptyState, FilterBar, PageHeader, Pagination, QueryStates, Select, StatCard, Table, type TableColumn } from '@/components/ui'
+import { Card, EmptyState, FilterBar, PageHeader, Pagination, QueryStates, Select, StatCard, Table, type TableColumn, useFilterPanel } from '@/components/ui'
 import { AlertStatusBadge, SeverityBadge } from '@/features/admin/security/components'
 import { useSecurityLabel } from '@/features/admin/security/format'
 import { useSecurityAlerts, type AlertFilters } from '@/features/admin/security/queries'
@@ -16,6 +16,7 @@ import { paths } from '@/routes/paths'
  * and the device label are shown. `security.view`; acknowledging and resolving (`security.edit`) happen on the alert's page.
  */
 export function SecurityAlertsPage() {
+  const filterPanel = useFilterPanel('security-alerts-page-filters')
   const { t, i18n } = useTranslation()
   const label = useSecurityLabel()
   const [filters, setFilters] = useState<AlertFilters>({ status: 'open', severity: '', rule: '', page: 1 })
@@ -59,7 +60,7 @@ export function SecurityAlertsPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="security-alerts">
-      <PageHeader title={t('adminSecurity.alerts.title')} description={t('adminSecurity.alerts.description')} />
+      <PageHeader actions={filterPanel.button} title={t('adminSecurity.alerts.title')} />
 
       {query.data ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3" data-testid="security-alert-counts">
@@ -69,32 +70,34 @@ export function SecurityAlertsPage() {
         </div>
       ) : null}
 
-      <FilterBar label={t('adminSecurity.alerts.filters')}>
-        <Select label={t('adminSecurity.alerts.table.status')} value={filters.status} onChange={(e) => set({ status: e.target.value as AlertStatus | '' })}>
-          <option value="">{t('adminSecurity.alerts.anyStatus')}</option>
-          {ALERT_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {label('statuses', value)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminSecurity.alerts.table.severity')} value={filters.severity} onChange={(e) => set({ severity: e.target.value as AlertSeverity | '' })}>
-          <option value="">{t('adminSecurity.alerts.anySeverity')}</option>
-          {ALERT_SEVERITIES.map((value) => (
-            <option key={value} value={value}>
-              {label('severities', value)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminSecurity.alerts.rule')} value={filters.rule} onChange={(e) => set({ rule: e.target.value as AlertRule | '' })}>
-          <option value="">{t('adminSecurity.alerts.anyRule')}</option>
-          {ALERT_RULES.map((value) => (
-            <option key={value} value={value}>
-              {label('rules', value)}
-            </option>
-          ))}
-        </Select>
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminSecurity.alerts.filters')}>
+          <Select label={t('adminSecurity.alerts.table.status')} value={filters.status} onChange={(e) => set({ status: e.target.value as AlertStatus | '' })}>
+            <option value="">{t('adminSecurity.alerts.anyStatus')}</option>
+            {ALERT_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {label('statuses', value)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('adminSecurity.alerts.table.severity')} value={filters.severity} onChange={(e) => set({ severity: e.target.value as AlertSeverity | '' })}>
+            <option value="">{t('adminSecurity.alerts.anySeverity')}</option>
+            {ALERT_SEVERITIES.map((value) => (
+              <option key={value} value={value}>
+                {label('severities', value)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('adminSecurity.alerts.rule')} value={filters.rule} onChange={(e) => set({ rule: e.target.value as AlertRule | '' })}>
+            <option value="">{t('adminSecurity.alerts.anyRule')}</option>
+            {ALERT_RULES.map((value) => (
+              <option key={value} value={value}>
+                {label('rules', value)}
+              </option>
+            ))}
+          </Select>
+        </FilterBar>
+      )}
 
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

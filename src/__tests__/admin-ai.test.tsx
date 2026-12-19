@@ -115,14 +115,14 @@ function api(extra: ApiHandler = () => undefined) {
 }
 
 describe('Super Admin: AI providers', () => {
-  it('adds the AI pages to the admin navigation', async () => {
+  it('shows one AI entry in the navigation and the AI pages as its tabs', async () => {
     api()
     renderRoute('/admin/ai', admin())
     const nav = await screen.findByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('link', { name: 'AI providers' })).toHaveAttribute('href', '/admin/ai/providers')
-    expect(within(nav).getByRole('link', { name: 'AI settings' })).toHaveAttribute('href', '/admin/ai/settings')
-    expect(within(nav).getByRole('link', { name: 'AI usage' })).toHaveAttribute('href', '/admin/ai/usage')
-    expect(await screen.findByRole('heading', { level: 1, name: 'AI providers' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'AI' })).toHaveAttribute('href', '/admin/ai')
+    expect(within(nav).queryByRole('link', { name: 'AI providers' })).toBeNull()
+    expect(await screen.findByRole('heading', { level: 1, name: 'AI' })).toBeInTheDocument()
+    for (const name of ['AI providers', 'AI settings', 'AI usage']) expect(screen.getByRole('tab', { name })).toBeInTheDocument()
   })
 
   it('shows status and key source, never a key, and saves a replacement key write-only', async () => {

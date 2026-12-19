@@ -64,7 +64,7 @@ export function OutcomePanel({ hearing }: { hearing: Hearing }) {
 
   return (
     <Card data-testid="outcome-panel">
-      <CardHeader title={t('hearings.outcome.title')} description={t('hearings.outcome.description')} />
+      <CardHeader title={t('hearings.outcome.title')} />
       <CardBody>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           {message ? (

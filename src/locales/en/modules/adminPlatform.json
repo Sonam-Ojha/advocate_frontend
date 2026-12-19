@@ -1,7 +1,6 @@
 {
   "adminFeatures": {
     "title": "Feature control",
-    "description": "Turn platform features on or off for everyone, for one account, a role or a subscription plan. Turning a feature off hides it and refuses its requests; its data is kept and comes back when it is on again.",
     "precedenceTitle": "How the state is decided",
     "precedence": "Global off wins for everyone. Otherwise an account's own override applies, then a role override, then a plan override, then the feature is on. \"Requires verification\" turns it off for advocates who are not verified yet. Plan entitlements still apply as well.",
     "tabs": {
@@ -119,7 +118,6 @@
     },
     "preview": {
       "title": "Preview for an account",
-      "description": "Every feature as this advocate or client has it now, and what decided it.",
       "pick": "Choose an account to see its features.",
       "for": "Features of {{name}}",
       "source": "Decided by: {{source}}"
@@ -141,10 +139,8 @@
   },
   "adminComplimentary": {
     "title": "Complimentary access",
-    "description": "Every free access grant: lifetime or until a date, with its history. Grant, change, revoke and reactivate need a reason; nothing is deleted and ending access never hides the advocate's data.",
     "grant": "Grant access",
     "grantTitle": "Grant complimentary access",
-    "grantHelp": "Choose the advocate first.",
     "advocate": "Advocate",
     "actionFor": "For {{name}}",
     "actionsFor": "Actions for {{name}}",
@@ -193,7 +189,6 @@
     "reasonOptional": "Reason (optional)",
     "health": {
       "title": "Provider health",
-      "description": "From the AI requests recorded in the period: calls, failures, response time and the last error. No message text.",
       "range": "Period",
       "ranges": {
         "d1": "Today",
@@ -223,7 +218,6 @@
     },
     "complimentary": {
       "title": "AI limits for complimentary access",
-      "description": "Advocates with valid complimentary access get these limits instead of the platform defaults. A limit set for one advocate still wins.",
       "enabled": "Use separate limits for complimentary access",
       "onHelp": "Empty = no limit, 0 = no AI use.",
       "offHelp": "Off: advocates with complimentary access get the platform default limits.",

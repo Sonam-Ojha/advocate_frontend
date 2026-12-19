@@ -48,8 +48,8 @@ export function AccountSettingsPage() {
           <FontSizeCard />
           {advocate ? <OnboardingCard portal="advocate" /> : null}
           <PasswordCard user={user} />
-          <DevicesCard user={user} />
-          <SessionCard user={user} />
+          <DevicesCard />
+          <SessionCard />
         </div>
       </div>
       {notifications ? (
@@ -73,7 +73,7 @@ function OnboardingCard({ portal }: { portal: 'advocate' }) {
   const { t } = useTranslation()
   return (
     <Card role="region" aria-labelledby="onboarding-settings-heading">
-      <CardHeader id="onboarding-settings-heading" title={t('onboarding.replayTitle')} description={t('onboarding.replayDescription')} />
+      <CardHeader id="onboarding-settings-heading" title={t('onboarding.replayTitle')} />
       <CardBody className="flex flex-wrap gap-2">
         <ReplayOnboardingButton portal={portal} icon={RotateCcw} />
         <ButtonLink to={paths[portal].help} variant="ghost" icon={LifeBuoy}>
@@ -110,10 +110,10 @@ function Feedback({ message, success }: { message: string | null; success: strin
   return null
 }
 
-function SettingsCard({ id, title, description, children }: { id: string; title: string; description?: ReactNode; children: ReactNode }) {
+function SettingsCard({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <Card role="region" aria-labelledby={id}>
-      <CardHeader id={id} title={title} description={description} />
+      <CardHeader id={id} title={title} />
       <CardBody className="flex flex-col gap-4">{children}</CardBody>
     </Card>
   )
@@ -149,7 +149,7 @@ function ProfileCard({ user }: { user: AuthUser }) {
   }
 
   return (
-    <SettingsCard id="profile-heading" title={t('account.profileTitle')} description={t('account.profileDescription')}>
+    <SettingsCard id="profile-heading" title={t('account.profileTitle')}>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <Feedback message={message} success={saved} />
         <Input label={t('account.name')} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} required />
@@ -214,8 +214,9 @@ function AdvocateCard({ user }: { user: AuthUser }) {
   }
 
   return (
-    <SettingsCard id="advocate-heading" title={t('account.advocateTitle')} description={t('account.advocateDescription')}>
+    <SettingsCard id="advocate-heading" title={t('account.advocateTitle')}>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+        <p className="text-sm text-muted">{t('account.advocateDescription')}</p>
         <Feedback message={message} success={saved} />
         <div className="flex items-center gap-2 text-sm">
           <span className="font-medium text-foreground">{t('account.verification')}:</span>
@@ -265,11 +266,12 @@ function PasswordCard({ user }: { user: AuthUser }) {
   const description = user.has_password ? t('account.passwordDescription', { min: minPassword }) : t('account.setPasswordDescription')
 
   return (
-    <SettingsCard id="password-heading" title={t('account.passwordTitle')} description={description}>
+    <SettingsCard id="password-heading" title={t('account.passwordTitle')}>
       {!user.email ? (
         <Alert tone="info">{t('account.passwordNeedsEmail')}</Alert>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+          <p className="text-sm text-muted">{description}</p>
           <Feedback message={message} success={saved} />
           {/* Lets password managers attach the new password to the right account. */}
           <input type="email" autoComplete="username" value={user.email} readOnly hidden />
@@ -314,7 +316,7 @@ function PasswordCard({ user }: { user: AuthUser }) {
  * Phase 19 (D3): mobile app sign-ins and website sessions of this account (device label, masked network, last used). Ending
  * another website session signs that browser out on its next request; ending this one is signing out here.
  */
-function DevicesCard({ user }: { user: AuthUser }) {
+function DevicesCard() {
   const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
   const { signOut } = useAuth()
@@ -326,10 +328,9 @@ function DevicesCard({ user }: { user: AuthUser }) {
   })
   const format = (iso: string) =>
     new Intl.DateTimeFormat(i18n.resolvedLanguage, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))
-  const signInPath = user.roles.includes('super_admin') ? paths.adminLogin : paths.login
   const end = (device: Device) => {
     if (device.kind === 'web' && device.current) {
-      void signOut().finally(() => navigate(signInPath, { replace: true }))
+      void signOut().finally(() => navigate(paths.login, { replace: true }))
       return
     }
     revoke.mutate(device)
@@ -338,7 +339,7 @@ function DevicesCard({ user }: { user: AuthUser }) {
 
   return (
     <Card role="region" aria-labelledby="devices-heading" id="devices">
-      <CardHeader id="devices-heading" title={t('account.devicesTitle')} description={t('account.devicesDescription')} />
+      <CardHeader id="devices-heading" title={t('account.devicesTitle')} />
       <CardBody className="flex flex-col gap-4">
         {failure ? (
           <Alert tone="danger" role="alert">
@@ -399,24 +400,23 @@ function DevicesCard({ user }: { user: AuthUser }) {
   )
 }
 
-function SessionCard({ user }: { user: AuthUser }) {
+function SessionCard() {
   const { t } = useTranslation()
   const { signOut } = useAuth()
   const navigate = useNavigate()
   const [pending, setPending] = useState<'here' | 'everywhere' | null>(null)
-  const signInPath = user.roles.includes('super_admin') ? paths.adminLogin : paths.login
 
   const run = async (everywhere: boolean) => {
     setPending(everywhere ? 'everywhere' : 'here')
     try {
       await signOut({ everywhere })
     } finally {
-      navigate(signInPath, { replace: true })
+      navigate(paths.login, { replace: true })
     }
   }
 
   return (
-    <SettingsCard id="session-heading" title={t('account.sessionTitle')} description={t('account.sessionDescription')}>
+    <SettingsCard id="session-heading" title={t('account.sessionTitle')}>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" icon={LogOut} loading={pending === 'here'} disabled={pending !== null} onClick={() => void run(false)}>
           {t('account.signOut')}

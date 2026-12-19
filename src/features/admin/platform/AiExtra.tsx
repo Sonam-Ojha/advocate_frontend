@@ -40,7 +40,7 @@ export function ComplimentaryLimitsCard() {
   const query = useAiComplimentaryLimits()
   return (
     <Card role="region" aria-labelledby="ai-complimentary-limits-heading" data-testid="ai-complimentary-limits">
-      <CardHeader id="ai-complimentary-limits-heading" title={t('adminAiExtra.complimentary.title')} description={t('adminAiExtra.complimentary.description')} />
+      <CardHeader id="ai-complimentary-limits-heading" title={t('adminAiExtra.complimentary.title')} />
       <CardBody>
         {!query.data ? (
           <QueryStates inline skeleton="form" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

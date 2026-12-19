@@ -183,7 +183,7 @@ function HearingForm({ hearing, initialCase = null }: { hearing?: Hearing; initi
 
       {!scheduled ? (
         <Card>
-          <CardHeader title={t('hearings.form.sectionOutcome')} description={t('hearings.form.outcomeCorrection')} />
+          <CardHeader title={t('hearings.form.sectionOutcome')} />
           <CardBody className="grid grid-cols-1 gap-4">
             <Textarea label={t('hearings.outcome.outcome')} rows={3} {...bind('outcome')} />
             {hearing?.status === 'adjourned' ? <Input label={t('hearings.outcome.reason')} maxLength={300} {...bind('adjournment_reason')} /> : null}
@@ -192,7 +192,7 @@ function HearingForm({ hearing, initialCase = null }: { hearing?: Hearing; initi
       ) : null}
 
       <Card>
-        <CardHeader title={t('hearings.form.notes')} description={t('hearings.form.notesHint')} />
+        <CardHeader title={t('hearings.form.notes')} />
         <CardBody>
           <Textarea label={t('hearings.form.notes')} hideLabel rows={4} {...bind('notes')} />
         </CardBody>

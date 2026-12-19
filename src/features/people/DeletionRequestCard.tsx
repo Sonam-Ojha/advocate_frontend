@@ -14,7 +14,7 @@ export function DeletionRequestCard() {
   const { t } = useTranslation()
   return (
     <Card role="region" aria-labelledby="deletion-card-heading" data-testid="deletion-card">
-      <CardHeader id="deletion-card-heading" title={t('peopleAccount.deletion.title')} description={t('peopleAccount.deletion.description')} />
+      <CardHeader id="deletion-card-heading" title={t('peopleAccount.deletion.title')} />
       <CardBody className="flex flex-col gap-4">
         <RequestForm />
       </CardBody>

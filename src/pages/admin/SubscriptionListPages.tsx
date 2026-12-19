@@ -1,7 +1,7 @@
 import { CalendarClock, Hourglass, Search, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Card, EmptyState, FilterBar, PageHeader, Pagination, QueryStates, SearchField, Select } from '@/components/ui'
+import { Card, EmptyState, FilterBar, PageHeader, Pagination, QueryStates, SearchField, Select, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { SubscriptionsTable } from '@/features/admin/subscriptions/components'
 import { useSubscriptionLabel } from '@/features/admin/subscriptions/format'
@@ -38,6 +38,7 @@ export function ExpiringSubscriptionsPage() {
  * rows open the subscription. Account-level data only.
  */
 function SubscriptionListPage({ kind }: { kind: SubscriptionListKind }) {
+  const filterPanel = useFilterPanel('subscription-list-page-filters')
   const { t, i18n } = useTranslation()
   const { can } = useAdminAccess()
   const label = useSubscriptionLabel()
@@ -66,53 +67,55 @@ function SubscriptionListPage({ kind }: { kind: SubscriptionListKind }) {
 
   return (
     <div className="flex flex-col gap-6" data-testid={`subscriptions-${page0.key}`}>
-      <PageHeader title={title} description={t(`adminSubscriptions.lists.${page0.key}.description`)} />
-      <FilterBar label={t('adminSubscriptions.filters')}>
-        <SearchField
-          label={t('adminSubscriptions.lists.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminSubscriptions.lists.searchPlaceholder')}
-          onChange={reset(setSearch)}
-          className="sm:col-span-2 lg:w-72"
-        />
-        <Select label={t('adminSubscriptions.table.status')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
-          <option value="">{t('adminSubscriptions.anyStatus')}</option>
-          {SUBSCRIPTION_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {label('statuses', value)}
-            </option>
-          ))}
-        </Select>
-        {can('plans.view') ? (
-          <Select label={t('adminSubscriptions.table.plan')} value={plan} onChange={(e) => reset(setPlan)(e.target.value)}>
-            <option value="">{t('adminSubscriptions.lists.anyPlan')}</option>
-            {(plans.data?.plans ?? []).map((item) => (
-              <option key={item.uuid} value={item.uuid}>
-                {planName(item, i18n.resolvedLanguage)}
-              </option>
-            ))}
-          </Select>
-        ) : null}
-        {kind === 'all' ? (
-          <Select label={t('adminSubscriptions.lists.source')} value={source} onChange={(e) => reset(setSource)(e.target.value)}>
-            <option value="">{t('adminSubscriptions.lists.anySource')}</option>
-            {SUBSCRIPTION_SOURCES.map((value) => (
+      <PageHeader actions={filterPanel.button} title={title} />
+      {filterPanel.wrap(
+        <FilterBar label={t('adminSubscriptions.filters')}>
+          <SearchField
+            label={t('adminSubscriptions.lists.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminSubscriptions.lists.searchPlaceholder')}
+            onChange={reset(setSearch)}
+            className="sm:col-span-2 lg:w-72"
+          />
+          <Select label={t('adminSubscriptions.table.status')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
+            <option value="">{t('adminSubscriptions.anyStatus')}</option>
+            {SUBSCRIPTION_STATUSES.map((value) => (
               <option key={value} value={value}>
-                {label('sources', value)}
+                {label('statuses', value)}
               </option>
             ))}
           </Select>
-        ) : null}
-        <Select label={t('adminSubscriptions.lists.window')} value={range} onChange={(e) => reset(setRange)(e.target.value)}>
-          {kind === 'expiring' ? null : <option value="">{t('adminSubscriptions.lists.anyWindow')}</option>}
-          {WINDOWS.map((value) => (
-            <option key={value} value={value}>
-              {t('adminSubscriptions.lists.endsWithin', { count: Number(value) })}
-            </option>
-          ))}
-        </Select>
-      </FilterBar>
+          {can('plans.view') ? (
+            <Select label={t('adminSubscriptions.table.plan')} value={plan} onChange={(e) => reset(setPlan)(e.target.value)}>
+              <option value="">{t('adminSubscriptions.lists.anyPlan')}</option>
+              {(plans.data?.plans ?? []).map((item) => (
+                <option key={item.uuid} value={item.uuid}>
+                  {planName(item, i18n.resolvedLanguage)}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+          {kind === 'all' ? (
+            <Select label={t('adminSubscriptions.lists.source')} value={source} onChange={(e) => reset(setSource)(e.target.value)}>
+              <option value="">{t('adminSubscriptions.lists.anySource')}</option>
+              {SUBSCRIPTION_SOURCES.map((value) => (
+                <option key={value} value={value}>
+                  {label('sources', value)}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+          <Select label={t('adminSubscriptions.lists.window')} value={range} onChange={(e) => reset(setRange)(e.target.value)}>
+            {kind === 'expiring' ? null : <option value="">{t('adminSubscriptions.lists.anyWindow')}</option>}
+            {WINDOWS.map((value) => (
+              <option key={value} value={value}>
+                {t('adminSubscriptions.lists.endsWithin', { count: Number(value) })}
+              </option>
+            ))}
+          </Select>
+        </FilterBar>
+      )}
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
       ) : query.data.items.length === 0 ? (

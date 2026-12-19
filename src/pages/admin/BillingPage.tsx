@@ -12,23 +12,24 @@ type BillingTab = (typeof TABS)[number]
 /**
  * Super Admin: subscriptions and billing (Phase 11) — dashboard, advocates
  * and their access, plans, payment history, audit log and enforcement
- * settings. The tab lives in `?tab=`. Account-level data only.
+ * settings. The section lives in `?view=`. Account-level data only.
  */
 export function BillingPage() {
   const { t } = useTranslation()
   const [params, setParams] = useSearchParams()
-  const wanted = params.get('tab') as BillingTab | null
+  // `view`, not `tab`: this page is itself the Subscriptions → billing tab (`?tab=billing`).
+  const wanted = params.get('view') as BillingTab | null
   const tab: BillingTab = wanted && TABS.includes(wanted) ? wanted : 'overview'
   const label = t('adminBilling.tabs.label')
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-billing">
-      <PageHeader title={t('adminBilling.title')} description={t('adminBilling.description')} />
+      <PageHeader title={t('adminBilling.title')} />
       <Tabs
         label={label}
         value={tab}
         items={TABS.map((value) => ({ value, label: t(`adminBilling.tabs.${value}`) }))}
-        onChange={(value) => setParams(value === 'overview' ? {} : { tab: value }, { replace: true })}
+        onChange={(value) => setParams(value === 'overview' ? { tab: 'billing' } : { tab: 'billing', view: value }, { replace: true })}
       />
       <TabPanel label={label} value={tab}>
         {tab === 'overview' ? (

@@ -1,21 +1,7 @@
 {
   "adminNav": {
     "groups": {
-      "overview": "Overview",
-      "users": "User management",
-      "platform": "Platform management",
-      "ai": "AI management",
-      "community": "Community",
-      "legal": "Legal management",
-      "support": "Support",
-      "business": "Business",
-      "subscriptions": "Subscription management",
-      "payments": "Payments and billing",
-      "growth": "Growth and rewards",
-      "analytics": "Business analytics",
-      "security": "Security center",
-      "system": "System operations",
-      "settings": "Settings"
+      "payments": "Payments and billing"
     },
     "dashboard": "Dashboard",
     "advocates": "Advocates",
@@ -26,11 +12,14 @@
     "courts": "Court master",
     "legalLibrary": "Legal library",
     "support": "Support tickets",
-    "feedback": "Feedback",
     "complimentary": "Complimentary access",
     "admins": "Admins",
     "roles": "Roles and permissions",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "ai": "AI",
+    "users": "Users",
+    "content": "Content",
+    "analytics": "Analytics"
   },
   "adminConsole": {
     "open": "Admin console",
@@ -53,7 +42,6 @@
         "advocate": "Advocate",
         "client": "Client",
         "ticket": "Support ticket",
-        "feedback": "Feedback",
         "admin": "Admin"
       }
     },
@@ -77,7 +65,6 @@
       "complimentary": "Complimentary access",
       "ai": "AI management",
       "support": "Support",
-      "feedback": "Feedback",
       "legal": "Legal library",
       "courts": "Court master",
       "cms": "Content pages",
@@ -119,7 +106,6 @@
     },
     "admins": {
       "title": "Admins",
-      "description": "Who can use the admin console and with which role. The Owner Admin always has every permission.",
       "create": "Add admin",
       "invite": "Invite an advocate",
       "createHelp": "Creates a separate admin account. The new admin sets a password with “Forgot password” on the admin sign-in page.",
@@ -195,7 +181,6 @@
     },
     "audit": {
       "title": "Audit log",
-      "description": "Every change made in the console, refused requests and admin sign-ins. Entries cannot be edited or deleted.",
       "export": "Export CSV",
       "filters": "Filter the audit log",
       "search": "Search",
@@ -311,7 +296,6 @@
     },
     "access": {
       "title": "Admin console access",
-      "description": "Invitations to help run the platform from the web admin console.",
       "granted": "You have admin console access",
       "webOnly": "The admin console is available on the website only. Open it, then confirm your password.",
       "invited": "{{name}} invited you as {{role}}",

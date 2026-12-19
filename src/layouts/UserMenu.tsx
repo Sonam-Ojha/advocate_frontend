@@ -1,14 +1,11 @@
-import { ChevronDown, LifeBuoy, LogOut, Monitor, Moon, Settings, Sun, type LucideIcon } from 'lucide-react'
+import { ChevronDown, LifeBuoy, LogOut, Settings, type LucideIcon } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
-import { Avatar, SegmentedControl } from '@/components/ui'
+import { Avatar } from '@/components/ui'
 import type { AuthUser } from '@/features/auth/types'
-import { useAppearance } from '@/features/preferences/appearance'
 import { cn } from '@/lib/cn'
-import { FONT_SIZES, type FontSize } from '@/lib/fontSize'
-import { THEMES, type ThemePreference } from '@/lib/theme'
 
 interface UserMenuProps {
   user: AuthUser
@@ -30,19 +27,15 @@ export interface UserMenuExtra {
   testId?: string
 }
 
-const themeIcons = { system: Monitor, light: Sun, dark: Moon } as const
-
 /**
- * Header account menu: who is signed in; Phase 15: theme, text size and language (saved to the account,
- * D1/D2); account settings, help, sign out.
+ * Header account menu: who is signed in, the language (saved to the account), account settings, help and sign out.
+ * The theme is the header's own button; the text size is in account settings.
  */
 export function UserMenu({ user, settingsTo, helpTo, onSignOut, extras = [], hideLanguage = false }: UserMenuProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const menuId = useId()
-  const sizeId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
-  const appearance = useAppearance()
 
   useEffect(() => {
     if (!open) return
@@ -83,35 +76,11 @@ export function UserMenu({ user, settingsTo, helpTo, onSignOut, extras = [], hid
             <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
             <p className="truncate text-xs text-muted">{user.email ?? user.phone}</p>
           </div>
-          <div className="flex flex-col gap-3 border-b border-border px-2 py-3" data-testid="appearance-menu">
-            <div className="flex flex-col gap-1.5">
-              <p className="px-1 text-xs font-semibold text-muted-strong">{t('appearance.theme')}</p>
-              <SegmentedControl<ThemePreference>
-                label={t('appearance.theme')}
-                value={appearance.theme}
-                onChange={appearance.setTheme}
-                options={THEMES.map((value) => ({ value, label: t(`appearance.themes.${value}`), icon: themeIcons[value] }))}
-              />
+          {hideLanguage ? null : (
+            <div className="border-b border-border px-2 py-3">
+              <LanguageSwitcher className="w-full [&_select]:w-full" />
             </div>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor={sizeId} className="px-1 text-xs font-semibold text-muted-strong">
-                {t('fontSize.title')}
-              </label>
-              <select
-                id={sizeId}
-                value={appearance.fontSize}
-                onChange={(event) => appearance.setFontSize(event.target.value as FontSize)}
-                className="h-10 rounded-control border border-border bg-surface px-3 text-sm text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                {FONT_SIZES.map((size) => (
-                  <option key={size} value={size}>
-                    {t(`fontSize.sizes.${size}`)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {hideLanguage ? null : <LanguageSwitcher className="w-full [&_select]:w-full" />}
-          </div>
+          )}
           <ul className="flex flex-col gap-1 pt-2">
             {settingsTo ? (
               <li>

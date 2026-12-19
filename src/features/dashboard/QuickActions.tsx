@@ -33,7 +33,7 @@ export function QuickActions({
 
   return (
     <Card role="region" aria-labelledby={headingId}>
-      <CardHeader id={headingId} title={t('dashboard.quickActions.title')} description={t('dashboard.quickActions.description')} />
+      <CardHeader id={headingId} title={t('dashboard.quickActions.title')} />
       <CardBody>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8">
           {actions.filter((action) => Object.hasOwn(quickActionIcons, action.key)).map((action) => {

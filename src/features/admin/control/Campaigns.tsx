@@ -27,7 +27,6 @@ import {
 } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { fieldErrors, formError } from '@/features/auth/formErrors'
-import { formatDateTime } from '@/features/dashboard/format'
 import { useDebouncedValue } from '@/features/practice/hooks'
 import { CAMPAIGN_AUDIENCES, CAMPAIGN_CHANNELS, MAX_SELECTED } from './constants'
 import { useAudienceCounts, useCampaignPeople, useControlWrite, useNotificationTemplates } from './queries'
@@ -143,7 +142,7 @@ export function CampaignForm({ initial, availableChannels, submitLabel, pending,
           {failure}
         </Alert>
       ) : null}
-      <FormSection id="campaign-content" columns={1} title={t(`${c}.content`)} description={t(`${c}.contentHelp`)}>
+      <FormSection id="campaign-content" columns={1} title={t(`${c}.content`)}>
         {!initial && (templates.data?.items.length ?? 0) > 0 ? (
           <Select label={t(`${c}.template`)} value={template} onChange={(event) => applyTemplate(event.target.value)}>
             <option value="">{t(`${c}.noTemplate`)}</option>
@@ -308,7 +307,7 @@ export function CampaignReportCard({ report, sending }: { report: Report; sendin
 
   return (
     <Card role="region" aria-labelledby="campaign-report" data-testid="campaign-report">
-      <CardHeader id="campaign-report" title={t(`${r}.title`)} description={t(`${r}.help`)} action={<Badge tone="neutral">{t(`${r}.total`, { count: report.total })}</Badge>} />
+      <CardHeader id="campaign-report" title={t(`${r}.title`)} action={<Badge tone="neutral">{t(`${r}.total`, { count: report.total })}</Badge>} />
       <CardBody className="flex flex-col gap-4">
         {sending ? <Alert tone="info">{t(`${r}.sending`)}</Alert> : null}
         {rows.length === 0 ? (
@@ -344,7 +343,7 @@ interface TemplateInput {
 
 /** Saved texts a campaign can start from (a campaign keeps its own copy). Archived templates are kept, not deleted. */
 export function TemplatesPanel() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { can } = useAdminAccess()
   const toast = useToast()
   const [archived, setArchived] = useState(false)
@@ -375,7 +374,6 @@ export function TemplatesPanel() {
                 <Card className="h-full">
                   <CardHeader
                     title={item.name}
-                    description={item.updated_at ? formatDateTime(item.updated_at, i18n.resolvedLanguage) : undefined}
                     action={item.archived ? <Badge tone="neutral">{t(`${tp}.archived`)}</Badge> : undefined}
                   />
                   <CardBody className="flex flex-col gap-2">

@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Alert, Card, CardBody, CardHeader } from '@/components/ui'
-import { formatDateTime } from '@/features/dashboard/format'
 import { DetailList, QueryState } from '@/features/practice/components'
 import { formatDate } from '@/features/practice/format'
 import { FigureGrid, WorkloadList } from './components'
@@ -63,7 +62,6 @@ export function ChamberOverview({ chamber }: { chamber: Chamber }) {
             <Card data-testid="chamber-totals">
               <CardHeader
                 title={t('chambers.overview.statistics')}
-                description={t('chambers.overview.statisticsHint', { date: formatDateTime(dashboard.data.generated_at, lang) })}
               />
               <CardBody>
                 <FigureGrid
@@ -77,7 +75,7 @@ export function ChamberOverview({ chamber }: { chamber: Chamber }) {
               </CardBody>
             </Card>
             <Card data-testid="chamber-workload">
-              <CardHeader title={t('chambers.workload.title')} description={t('chambers.workload.description')} />
+              <CardHeader title={t('chambers.workload.title')} />
               <CardBody>
                 <WorkloadList items={dashboard.data.members} chamberUuid={chamber.uuid} />
               </CardBody>

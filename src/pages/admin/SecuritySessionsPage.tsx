@@ -84,7 +84,7 @@ export function SecuritySessionsPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="security-sessions">
-      <PageHeader title={t('adminSecurity.sessions.title')} description={t('adminSecurity.sessions.description')} />
+      <PageHeader title={t('adminSecurity.sessions.title')} />
       <Alert tone="info">{t('adminSecurity.sessions.notice')}</Alert>
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

@@ -26,7 +26,7 @@ export function PaymentRefundsPage() {
   const label = t('adminPayments.refunds.tabs')
   return (
     <div className="flex flex-col gap-6" data-testid="payment-refunds-page">
-      <PageHeader title={t('adminPayments.refunds.title')} description={t('adminPayments.refunds.description')} />
+      <PageHeader title={t('adminPayments.refunds.title')} />
       <Tabs
         label={label}
         value={tab}

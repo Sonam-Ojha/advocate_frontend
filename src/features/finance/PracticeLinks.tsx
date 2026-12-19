@@ -17,7 +17,7 @@ export function CaseMoneyCard({ caseUuid, archived }: { caseUuid: string; archiv
 
   return (
     <Card data-testid="case-money">
-      <CardHeader title={t('finance.caseCard.title')} description={t('finance.caseCard.description')} />
+      <CardHeader title={t('finance.caseCard.title')} />
       <CardBody className="flex flex-col items-stretch gap-2">
         {view ? (
           <ButtonLink to={paths.advocate.feesOf({ caseUuid })} variant="secondary" icon={Receipt}>
@@ -44,7 +44,7 @@ export function ClientMoneyCard({ clientUuid, archived }: { clientUuid: string; 
 
   return (
     <Card data-testid="client-money">
-      <CardHeader title={t('finance.clientCard.title')} description={t('finance.clientCard.description')} />
+      <CardHeader title={t('finance.clientCard.title')} />
       <CardBody className="flex flex-col items-stretch gap-2">
         <ButtonLink to={paths.advocate.feesOf({ client: clientUuid })} variant="secondary" icon={Receipt}>
           {t('finance.clientCard.fees')}

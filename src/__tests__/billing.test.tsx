@@ -436,7 +436,7 @@ describe('super admin: subscriptions and billing', () => {
     mockApi(({ method, path }) => (method === 'GET' && path === '/admin/billing/overview' ? ok(overview()) : undefined))
     renderRoute('/admin/billing', admin())
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Subscriptions and billing' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Subscriptions' })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Subscriptions' }).length).toBeGreaterThan(0)
     const counts = await screen.findByTestId('billing-counts')
     for (const [label, value] of [['Total subscriptions', '5'], ['Active', '2'], ['Free trials', '1'], ['Expired', '1'], ['Lifetime complimentary', '1'], ['Temporary complimentary', '1']] as const) {
@@ -464,7 +464,7 @@ describe('super admin: subscriptions and billing', () => {
         return { status: 200, body: { success: true, data: settings({ ...input, saved: true }), message: 'Billing settings saved.' } }
       }
     })
-    renderRoute('/admin/billing?tab=settings', admin())
+    renderRoute('/admin/subscriptions?tab=billing&view=settings', admin())
 
     const form = await screen.findByTestId('billing-settings')
     expect(within(form).getByText(/Everyone has full access, nobody is read-only/)).toBeInTheDocument()
@@ -508,7 +508,7 @@ describe('super admin: subscriptions and billing', () => {
         return { status: 200, body: { success: true, data: list[0], message: toggle[1] === 'activate' ? 'Plan activated.' : 'Plan deactivated.' } }
       }
     })
-    renderRoute('/admin/billing?tab=plans', admin())
+    renderRoute('/admin/subscriptions?tab=billing&view=plans', admin())
 
     // Nothing is seeded: the Super Admin creates the first plan.
     expect(await screen.findByRole('heading', { name: 'No plans yet' })).toBeInTheDocument()
@@ -571,7 +571,7 @@ describe('super admin: subscriptions and billing', () => {
         )
       }
     })
-    const view = renderRoute('/admin/billing?tab=subscribers', admin())
+    const view = renderRoute('/admin/subscriptions?tab=billing&view=subscribers', admin())
 
     const row = within(await screen.findByTestId('subscriber-list')).getByRole('row', { name: /Meera Joshi/ })
     expect(row).toHaveTextContent('+919822200007 · meera@example.test')
@@ -585,7 +585,7 @@ describe('super admin: subscriptions and billing', () => {
     })
 
     await userEvent.click(screen.getByRole('tab', { name: 'Payments' }))
-    expect(view.router.state.location.search).toBe('?tab=payments')
+    expect(view.router.state.location.search).toBe('?tab=billing&view=payments')
     const paymentRow = within(await screen.findByTestId('admin-payment-list')).getByRole('row', { name: /Meera Joshi/ })
     expect(paymentRow).toHaveTextContent('via mock')
     expect(paymentRow).toHaveTextContent('The payment was declined.')
@@ -747,7 +747,7 @@ describe('super admin: subscriptions and billing', () => {
       }
     })
     const hindiAdmin = makeUser(['super_admin'], ['portal.admin.access', 'admin.billing.manage'], { name: 'Platform Admin', locale: 'hi' })
-    renderRoute('/admin/billing?tab=plans', hindiAdmin)
+    renderRoute('/admin/subscriptions?tab=billing&view=plans', hindiAdmin)
     const plans = await screen.findByTestId('admin-plan-list')
     expect(plans).toHaveTextContent('Professional')
     expect(plans).not.toHaveTextContent('प्रोफेशनल')

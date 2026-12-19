@@ -73,7 +73,7 @@ function OverviewBody({ data }: { data: AdminBillingOverview }) {
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card role="region" aria-labelledby="billing-revenue-chart-heading">
-          <CardHeader id="billing-revenue-chart-heading" title={t('adminBilling.charts.revenueTitle')} description={t('adminBilling.charts.revenueDescription')} />
+          <CardHeader id="billing-revenue-chart-heading" title={t('adminBilling.charts.revenueTitle')} />
           <CardBody>
             <BarChart
               title={t('adminBilling.charts.revenueTitle')}
@@ -84,7 +84,7 @@ function OverviewBody({ data }: { data: AdminBillingOverview }) {
           </CardBody>
         </Card>
         <Card role="region" aria-labelledby="billing-access-chart-heading">
-          <CardHeader id="billing-access-chart-heading" title={t('adminBilling.charts.accessTitle')} description={t('adminBilling.counts.advocates', { count: counts.advocates })} />
+          <CardHeader id="billing-access-chart-heading" title={t('adminBilling.charts.accessTitle')} />
           <CardBody>
             <DonutChart title={t('adminBilling.charts.accessTitle')} hideTitle data={accessShares.filter((item) => item.value > 0)} centerLabel={t('adminBilling.charts.accessCenter')} />
           </CardBody>
@@ -96,7 +96,6 @@ function OverviewBody({ data }: { data: AdminBillingOverview }) {
           <CardHeader
             id="billing-upcoming-heading"
             title={t('adminBilling.upcoming.title')}
-            description={t('adminBilling.upcoming.description', { count: data.upcoming_days })}
             action={
               <ButtonLink to={paths.admin.billing('subscribers')} variant="ghost" size="sm">
                 {t('adminBilling.upcoming.all')}
@@ -136,7 +135,6 @@ function OverviewBody({ data }: { data: AdminBillingOverview }) {
           <CardHeader
             id="billing-revenue-heading"
             title={t('adminBilling.revenue.title')}
-            description={t('adminBilling.revenue.description', { paid: revenue.paid_payments, failed: revenue.failed_payments })}
             action={
               <ButtonLink to={paths.admin.billing('payments')} variant="ghost" size="sm">
                 {t('adminBilling.tabs.payments')}

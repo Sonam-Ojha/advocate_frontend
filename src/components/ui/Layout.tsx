@@ -24,12 +24,11 @@ export function FilterBar({ children, className, label, ...props }: HTMLAttribut
 }
 
 /**
- * A titled section of a form (Phase 15): a card with a heading, optional description and a responsive
+ * A titled section of a form (Phase 15): a card with a header bar and a responsive
  * field grid (`columns` from `sm` / `xl`). Field spacing is the same on every form.
  */
 export function FormSection({
   title,
-  description,
   action,
   columns = 2,
   children,
@@ -38,7 +37,6 @@ export function FormSection({
   id,
 }: {
   title: ReactNode
-  description?: ReactNode
   action?: ReactNode
   columns?: 1 | 2 | 3
   children: ReactNode
@@ -49,7 +47,7 @@ export function FormSection({
   const grid = columns === 1 ? 'grid-cols-1' : columns === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3'
   return (
     <Card role="group" aria-labelledby={id} className={className}>
-      <CardHeader id={id} title={title} description={description} action={action} />
+      <CardHeader id={id} title={title} action={action} />
       <CardBody className={cn('grid gap-4', grid, bodyClassName)}>{children}</CardBody>
     </Card>
   )

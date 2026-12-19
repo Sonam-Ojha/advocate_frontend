@@ -603,7 +603,7 @@ export function FeaturePreview() {
   return (
     <div className="flex flex-col gap-4" data-testid="feature-preview">
       <Card>
-        <CardHeader title={t('adminFeatures.preview.title')} description={t('adminFeatures.preview.description')} />
+        <CardHeader title={t('adminFeatures.preview.title')} />
         <CardBody>
           <AccountPicker label={t('adminFeatures.account')} value={account} onChange={setAccount} testId="preview-picker" />
         </CardBody>
@@ -615,7 +615,6 @@ export function FeaturePreview() {
           <CardHeader
             id="preview-result-heading"
             title={t('adminFeatures.preview.for', { name: query.data.user.name })}
-            description={query.data.user.roles.map((role) => t(`adminFeatures.roles.${role}`, { defaultValue: role })).join(' · ')}
           />
           <CardBody>
             <ul className="flex flex-col divide-y divide-border" data-testid="preview-features">

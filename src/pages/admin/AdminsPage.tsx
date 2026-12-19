@@ -1,29 +1,7 @@
 import { Crown, MailPlus, MoreHorizontal, Search, ShieldCheck, UserPlus, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  CardBody,
-  CardHeader,
-  Dialog,
-  EmptyState,
-  FilterBar,
-  Input,
-  Menu,
-  PageHeader,
-  Pagination,
-  QueryStates,
-  SearchField,
-  Select,
-  Table,
-  Textarea,
-  useToast,
-  type TableColumn,
-  type Tone,
-} from '@/components/ui'
+import { Alert, Badge, Button, Card, CardBody, CardHeader, Dialog, EmptyState, FilterBar, Input, Menu, PageHeader, Pagination, QueryStates, SearchField, Select, Table, Textarea, useToast, type TableColumn, type Tone, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { useAdminRoles, useAdmins, useAdminWrite } from '@/features/admin/queries'
 import { ADMIN_STATUSES, type AdminAccount, type AdminStatus } from '@/features/admin/types'
@@ -46,6 +24,7 @@ type Action =
  * Sensitive changes ask for the password again.
  */
 export function AdminsPage() {
+  const filterPanel = useFilterPanel('admins-page-filters')
   const { t, i18n } = useTranslation()
   const { can, isOwner } = useAdminAccess()
   const [search, setSearch] = useState('')
@@ -135,66 +114,70 @@ export function AdminsPage() {
     <div className="flex flex-col gap-6" data-testid="admin-admins">
       <PageHeader
         title={t('adminConsole.admins.title')}
-        description={t('adminConsole.admins.description')}
         actions={
-          can('admins.create') ? (
-            <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" icon={MailPlus} onClick={() => setAction({ kind: 'invite' })}>
-                {t('adminConsole.admins.invite')}
-              </Button>
-              <Button icon={UserPlus} onClick={() => setAction({ kind: 'create' })}>
-                {t('adminConsole.admins.create')}
-              </Button>
-            </div>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can('admins.create') ? (
+              <div className="flex flex-wrap gap-2">
+                <Button variant="secondary" icon={MailPlus} onClick={() => setAction({ kind: 'invite' })}>
+                  {t('adminConsole.admins.invite')}
+                </Button>
+                <Button icon={UserPlus} onClick={() => setAction({ kind: 'create' })}>
+                  {t('adminConsole.admins.create')}
+                </Button>
+              </div>
+            ) : null}
+          </>
         }
       />
 
-      <FilterBar label={t('adminConsole.admins.filters')}>
-        <SearchField
-          label={t('adminConsole.admins.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminConsole.admins.searchPlaceholder')}
-          onChange={(value) => {
-            setSearch(value)
-            setPage(1)
-          }}
-          className="sm:col-span-2 lg:w-80"
-        />
-        <Select
-          label={t('adminConsole.admins.table.status')}
-          value={status}
-          onChange={(e) => {
-            setStatus(e.target.value)
-            setPage(1)
-          }}
-        >
-          <option value="">{t('adminConsole.anyStatus')}</option>
-          {ADMIN_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminConsole.admins.statuses.${value}`)}
-            </option>
-          ))}
-        </Select>
-        {roles.data ? (
+      {filterPanel.wrap(
+        <FilterBar label={t('adminConsole.admins.filters')}>
+          <SearchField
+            label={t('adminConsole.admins.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminConsole.admins.searchPlaceholder')}
+            onChange={(value) => {
+              setSearch(value)
+              setPage(1)
+            }}
+            className="sm:col-span-2 lg:w-80"
+          />
           <Select
-            label={t('adminConsole.admins.table.role')}
-            value={role}
+            label={t('adminConsole.admins.table.status')}
+            value={status}
             onChange={(e) => {
-              setRole(e.target.value)
+              setStatus(e.target.value)
               setPage(1)
             }}
           >
-            <option value="">{t('adminConsole.admins.anyRole')}</option>
-            {roles.data.roles.map((item) => (
-              <option key={item.uuid} value={item.uuid}>
-                {item.name}
+            <option value="">{t('adminConsole.anyStatus')}</option>
+            {ADMIN_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminConsole.admins.statuses.${value}`)}
               </option>
             ))}
           </Select>
-        ) : null}
-      </FilterBar>
+          {roles.data ? (
+            <Select
+              label={t('adminConsole.admins.table.role')}
+              value={role}
+              onChange={(e) => {
+                setRole(e.target.value)
+                setPage(1)
+              }}
+            >
+              <option value="">{t('adminConsole.admins.anyRole')}</option>
+              {roles.data.roles.map((item) => (
+                <option key={item.uuid} value={item.uuid}>
+                  {item.name}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+        </FilterBar>
+      )}
 
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

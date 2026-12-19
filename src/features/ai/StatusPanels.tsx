@@ -35,7 +35,6 @@ export function AiConsentCard({ status }: { status: AiStatus }) {
       <CardHeader
         id="ai-consent-heading"
         title={t('ai.consent.title')}
-        description={status.reason === 'consent_required' ? t('ai.consent.requiredDescription') : t('ai.consent.optionalDescription')}
       />
       <CardBody className="flex flex-col gap-4">
         {message ? (
@@ -128,7 +127,7 @@ export function AiUsagePanel({ status }: { status: AiStatus }) {
 
   return (
     <Card role="region" aria-labelledby="ai-usage-heading" data-testid="ai-usage">
-      <CardHeader id="ai-usage-heading" title={t('ai.usage.title')} description={t('ai.usage.description')} />
+      <CardHeader id="ai-usage-heading" title={t('ai.usage.title')} />
       <CardBody className="flex flex-col gap-5">
         <Period title={t('ai.usage.today')} period={status.usage.daily} />
         <Period title={t('ai.usage.month')} period={status.usage.monthly} />

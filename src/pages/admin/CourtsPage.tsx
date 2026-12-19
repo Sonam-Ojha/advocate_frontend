@@ -26,7 +26,7 @@ export function CourtsPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-courts">
-      <PageHeader title={t('adminCourts.title')} description={t('adminCourts.description')} />
+      <PageHeader title={t('adminCourts.title')} />
       <Tabs
         label={label}
         value={tab}

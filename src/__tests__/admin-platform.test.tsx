@@ -161,7 +161,7 @@ describe('Super Admin: feature control (Phase 16)', () => {
         })
       return undefined
     })
-    renderRoute('/admin/features?tab=preview', admin(['features.view']))
+    renderRoute('/admin/settings?tab=features&view=preview', admin(['features.view']))
 
     // An account ID can be pasted when the admin cannot search people.
     await userEvent.type(await screen.findByLabelText('Account'), uuid)
@@ -195,7 +195,7 @@ describe('Super Admin: feature control (Phase 16)', () => {
     mockApi(({ method, path }) => (method === 'GET' && path === '/admin/features' ? ok({ features: features(), precedence: [] }) : undefined))
     renderRoute('/admin/features', makeUser(['super_admin'], [], { admin: summary(['features.view']), locale: 'hi' }))
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Feature control' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument()
     expect(within(await screen.findByTestId('feature-ai_assistant')).getByText('Legal AI assistant')).toBeInTheDocument()
   })
 })

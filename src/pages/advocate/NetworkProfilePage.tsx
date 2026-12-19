@@ -221,7 +221,7 @@ function ProfileForm({ profile }: { profile: OwnNetworkProfile }) {
       ) : null}
 
       <Card>
-        <CardHeader title={t('network.profile.sectionListing')} description={t('network.profile.listingHint')} />
+        <CardHeader title={t('network.profile.sectionListing')} />
         <CardBody className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-4">
             <AdvocateAvatar advocate={profile} size="lg" />
@@ -365,7 +365,7 @@ function ProfileForm({ profile }: { profile: OwnNetworkProfile }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('network.profile.sectionContact')} description={t('network.profile.contactHint')} />
+        <CardHeader title={t('network.profile.sectionContact')} />
         <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label={t('network.profile.phone')}

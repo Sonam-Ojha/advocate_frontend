@@ -211,7 +211,6 @@ function EntryForm({ entry, direction }: { entry?: FinanceEntry; direction: Fina
       <Card>
         <CardHeader
           title={t('finance.entry.billsTitle')}
-          description={t('finance.entry.billsHint', { max: MAX_BILLS, size: documents.max_upload_mb })}
           action={
             manage ? (
               <>

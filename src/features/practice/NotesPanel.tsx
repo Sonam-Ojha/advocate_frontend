@@ -49,7 +49,7 @@ export function NotesPanel({ caseUuid, readOnly }: { caseUuid: string; readOnly:
     <div className="flex flex-col gap-6">
       {!readOnly ? (
         <Card>
-          <CardHeader title={t('practice.notes.add')} description={t('practice.notes.hint')} />
+          <CardHeader title={t('practice.notes.add')} />
           <CardBody>
             <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
               <Textarea label={t('practice.notes.body')} value={body} onChange={(e) => setBody(e.target.value)} error={errors.body} rows={4} />

@@ -99,7 +99,7 @@ export function ClientDetailPage() {
           </Card>
 
           <Card data-testid="case-history">
-            <CardHeader title={t('practice.clients.caseHistory')} description={t('practice.clients.caseHistoryHint', { count: cases.length })} />
+            <CardHeader title={t('practice.clients.caseHistory')} />
             {cases.length === 0 ? (
               <EmptyState icon={Briefcase} title={t('practice.clients.noCasesTitle')} description={t('practice.clients.noCases')} as="h3" />
             ) : (
@@ -134,7 +134,7 @@ export function ClientDetailPage() {
           <InvitationPanel client={client} invitations={invitations} />
           <ClientMoneyCard clientUuid={client.uuid} archived={client.archived} />
           <Card>
-            <CardHeader title={t('practice.clients.internalNotes')} description={t('practice.clients.internalNotesHint')} />
+            <CardHeader title={t('practice.clients.internalNotes')} />
             <CardBody>
               <p className="text-sm whitespace-pre-line text-foreground">{client.internal_notes || '—'}</p>
             </CardBody>

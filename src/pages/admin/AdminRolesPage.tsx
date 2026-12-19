@@ -25,7 +25,6 @@ export function AdminRolesPage() {
     <div className="flex flex-col gap-6" data-testid="admin-roles">
       <PageHeader
         title={t('adminConsole.roles.title')}
-        description={t('adminConsole.roles.description')}
         actions={
           editable ? (
             <Button icon={Plus} onClick={() => setEditing('new')}>
@@ -47,7 +46,6 @@ export function AdminRolesPage() {
               <CardHeader
                 as="h2"
                 title={role.name}
-                description={role.description ?? undefined}
                 action={
                   <div className="flex flex-wrap justify-end gap-1">
                     {role.is_preset ? (

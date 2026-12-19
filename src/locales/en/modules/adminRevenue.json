@@ -39,7 +39,6 @@
     },
     "revenue": {
       "title": "Revenue dashboard",
-      "description": "Cash collected through real payment gateways, compared with the previous period, by plan and by provider.",
       "collected": "Collected revenue",
       "gross": "Gross (list price)",
       "discounts": "Discounts",
@@ -56,7 +55,6 @@
       "previousRange": "Compared with {{from}} – {{to}}",
       "basisNote": "Collected revenue is what the gateways received (gross list price − discounts + tax). Net revenue = collected − refunds. Sandbox payments are never included.",
       "trend": "Revenue trend",
-      "trendHint": "Collected and net revenue per period.",
       "granularity": "Show revenue by",
       "noData": "No real payments in this period yet.",
       "byPlan": "Revenue by plan",
@@ -67,7 +65,6 @@
       "share": "Share",
       "noRows": "No payments in this period.",
       "testTitle": "Test / sandbox data",
-      "testHint": "Payments through test gateways ({{gateways}}). Shown here only — never added to the figures above.",
       "testNone": "No test payments in this period.",
       "testPayments": "Test payments",
       "otherCurrencies": "Not included: {{payments}} payments in other currencies (not converted). Figures are in {{currency}}.",

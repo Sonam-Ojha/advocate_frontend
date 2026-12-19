@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next'
 import type { Tone } from '@/components/ui'
 import { formError } from '@/features/auth/formErrors'
 import { ApiError } from '@/lib/api/client'
-import type { AdminFeedbackEvent, AdminTicketEvent, FeedbackStatus, SupportPriority, SupportStatus } from './types'
+import type { AdminTicketEvent, SupportPriority, SupportStatus } from './types'
 
 export const ticketStatusTone: Record<SupportStatus, Tone> = {
   open: 'primary',
@@ -19,15 +19,6 @@ export function adminTicketStatus(t: TFunction, status: SupportStatus): string {
 }
 
 export const supportPriorityTone: Record<SupportPriority, Tone> = { low: 'neutral', normal: 'primary', high: 'warning', urgent: 'danger' }
-
-export const feedbackStatusTone: Record<FeedbackStatus, Tone> = {
-  new: 'primary',
-  under_review: 'accent',
-  planned: 'primary',
-  in_development: 'warning',
-  completed: 'success',
-  rejected: 'neutral',
-}
 
 /** Error codes of the content modules that get their own translated explanation (`contentErrors.<code>`). */
 const KNOWN_ERRORS = new Set([
@@ -65,13 +56,6 @@ export function toLocalInput(iso: string | null | undefined): string {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return ''
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
-}
-
-/** A `datetime-local` value (local time) as an ISO timestamp; null when empty. */
-export function fromLocalInput(value: string): string | null {
-  if (!value) return null
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : date.toISOString()
 }
 
 /** Plain-text paragraphs (blank lines separate them); rendered as text nodes, never as HTML. */
@@ -117,41 +101,5 @@ export function describeTicketEvent(event: AdminTicketEvent, t: TFunction): stri
       return t('adminContent.support.events.status_changed', { from: status(p.status_from), to: status(p.status_to) })
     default:
       return t('adminContent.support.events.other')
-  }
-}
-
-/** One line for a feedback history entry in the UI language. */
-export function describeFeedbackEvent(event: AdminFeedbackEvent, t: TFunction): string {
-  const p = event.properties ?? {}
-  switch (event.type) {
-    case 'created':
-      return t('adminContent.feedback.events.created')
-    case 'status_changed':
-      return t('adminContent.feedback.events.status_changed', {
-        from: t(`feedbackCenter.statuses.${str(p.from)}`),
-        to: t(`feedbackCenter.statuses.${str(p.to)}`),
-      })
-    case 'priority_changed':
-      return t('adminContent.feedback.events.priority_changed', {
-        from: t(`supportCenter.priorities.${str(p.from)}`),
-        to: t(`supportCenter.priorities.${str(p.to)}`),
-      })
-    case 'category_changed':
-      return t('adminContent.feedback.events.category_changed', {
-        from: t(`feedbackCenter.categories.${str(p.from)}`),
-        to: t(`feedbackCenter.categories.${str(p.to)}`),
-      })
-    case 'responded':
-      return t('adminContent.feedback.events.responded')
-    case 'response_removed':
-      return t('adminContent.feedback.events.response_removed')
-    case 'note_updated':
-      return t('adminContent.feedback.events.note_updated')
-    case 'duplicate_marked':
-      return t('adminContent.feedback.events.duplicate_marked')
-    case 'duplicate_cleared':
-      return t('adminContent.feedback.events.duplicate_cleared')
-    default:
-      return t('adminContent.feedback.events.other')
   }
 }

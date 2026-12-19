@@ -69,7 +69,7 @@ export function LibraryRuns({ live, courts }: { live: boolean; courts: AdminLibr
 
   return (
     <Card role="region" aria-labelledby="library-runs-heading" data-testid="library-runs">
-      <CardHeader id="library-runs-heading" title={t('adminAi.library.runsTitle')} description={t('adminAi.library.runsDescription')} />
+      <CardHeader id="library-runs-heading" title={t('adminAi.library.runsTitle')} />
       <CardBody className="flex flex-col gap-4">
         {!data ? (
           <QueryState inline isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

@@ -297,7 +297,7 @@ describe('Super Admin: subscription plans (Phase 17)', () => {
     renderRoute('/admin/plans', admin(['plans.view'], 'hi'))
 
     // Phase 18 (D1): the console is English-only (plan names in English too).
-    expect(await screen.findByRole('heading', { level: 1, name: 'Subscription plans' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Subscriptions' })).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: 'Professional' })).toBeInTheDocument()
     expect(screen.getByText('Recommended')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'New plan' })).toBeNull()

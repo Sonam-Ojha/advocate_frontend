@@ -43,7 +43,7 @@ export function AdminInvitationsCard() {
 
   return (
     <Card role="region" aria-labelledby="admin-access-heading" data-testid="admin-access-card">
-      <CardHeader id="admin-access-heading" title={t('adminConsole.access.title')} description={t('adminConsole.access.description')} />
+      <CardHeader id="admin-access-heading" title={t('adminConsole.access.title')} />
       <CardBody className="flex flex-col gap-4">
         {answer.isSuccess && answer.data ? (
           <Alert tone="success" role="status">

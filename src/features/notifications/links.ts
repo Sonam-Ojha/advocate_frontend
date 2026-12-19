@@ -22,7 +22,6 @@ export function notificationHref(link: NotificationLink | null | undefined, port
     // devices and sessions list in the settings.
     if (link.type === 'account_security') return `${paths[portal].settings}#devices`
     if (link.type === 'support_ticket' && id('ticket')) return paths[portal].supportTicket(id('ticket')!)
-    if (link.type === 'feedback' && id('feedback')) return paths[portal].feedbackItem(id('feedback')!)
   }
   // Phase 16 (group D): library entries published or waiting for approval (console).
   if (portal === 'admin' && (link.type === 'legal_source' || link.type === 'legal_library')) return paths.admin.aiLibrary

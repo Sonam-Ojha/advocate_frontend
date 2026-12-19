@@ -102,7 +102,7 @@ export function PersonSessionsCard({ userUuid, manageable }: { userUuid: string;
 
   return (
     <Card role="region" aria-labelledby="people-sessions">
-      <CardHeader id="people-sessions" title={t('adminSecurity.people.title')} description={t('adminSecurity.people.description')} />
+      <CardHeader id="people-sessions" title={t('adminSecurity.people.title')} />
       <CardBody data-testid="people-sessions">
         {!query.data ? (
           <QueryStates inline isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

@@ -161,7 +161,7 @@ function TaskForm({ task, initialCase = null, reminder = false }: { task?: Task;
       </Card>
 
       <Card>
-        <CardHeader title={t('tasks.form.sectionLinks')} description={t('tasks.form.linksHint')} />
+        <CardHeader title={t('tasks.form.sectionLinks')} />
         <CardBody className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <CasePicker label={t('tasks.form.case')} value={linkedCase} onChange={setLinkedCase} optional error={errors.case_id} />
           <Select

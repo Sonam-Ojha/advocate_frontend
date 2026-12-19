@@ -143,7 +143,6 @@
     "import": {
       "open": "Import CSV",
       "title": "Import courts from a CSV file",
-      "intro": "The first line names the columns: {{columns}} (name and type are required). Every line is checked and shown as new, a duplicate or invalid; nothing is saved until you import the checked file.",
       "choose": "Choose CSV file",
       "hint": "A .csv file of up to {{kb}} KB.",
       "fileType": "Choose a .csv file.",

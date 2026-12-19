@@ -102,7 +102,7 @@ function PlanBuilder({ plan }: { plan: AdminSubscriptionPlan | null }) {
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="plan-builder">
-      <PageHeader title={title} description={t('adminSubscriptions.builder.description')} breadcrumbs={crumbs} />
+      <PageHeader title={title} breadcrumbs={crumbs} />
       {failure && Object.keys(serverErrors(save.error)).length === 0 ? (
         <Alert tone="danger" role="alert">
           {failure}
@@ -117,7 +117,7 @@ function PlanBuilder({ plan }: { plan: AdminSubscriptionPlan | null }) {
         <span data-testid="plan-version-notice">{creating ? t('adminSubscriptions.builder.draftNotice') : t('adminSubscriptions.builder.versionNotice')}</span>
       </Alert>
 
-      <FormSection id="plan-basics" title={t('adminSubscriptions.builder.basics')} description={t('adminSubscriptions.builder.basicsHelp')}>
+      <FormSection id="plan-basics" title={t('adminSubscriptions.builder.basics')}>
         <Input
           label={t('adminSubscriptions.builder.code')}
           value={form.code}
@@ -143,7 +143,7 @@ function PlanBuilder({ plan }: { plan: AdminSubscriptionPlan | null }) {
         />
       </FormSection>
 
-      <FormSection id="plan-price" title={t('adminSubscriptions.builder.pricing')} description={t('adminSubscriptions.builder.pricingHelp')} columns={3}>
+      <FormSection id="plan-price" title={t('adminSubscriptions.builder.pricing')} columns={3}>
         <Input
           label={t('adminSubscriptions.builder.price', { currency })}
           inputMode="decimal"
@@ -186,7 +186,7 @@ function PlanBuilder({ plan }: { plan: AdminSubscriptionPlan | null }) {
         </div>
       </FormSection>
 
-      <FormSection id="plan-visibility" title={t('adminSubscriptions.builder.visibilityTitle')} description={t('adminSubscriptions.builder.visibilityHelp')}>
+      <FormSection id="plan-visibility" title={t('adminSubscriptions.builder.visibilityTitle')}>
         <Select label={t('adminSubscriptions.plans.visibility')} value={form.visibility} onChange={(e) => set('visibility', e.target.value as PlanVisibility)} hint={t(`adminSubscriptions.builder.visibilityHints.${form.visibility}`)} error={errors.visibility}>
           {PLAN_VISIBILITIES.map((value) => (
             <option key={value} value={value}>
@@ -224,7 +224,7 @@ function PlanBuilder({ plan }: { plan: AdminSubscriptionPlan | null }) {
         />
       </FormSection>
 
-      <FormSection id="plan-trial" title={t('adminSubscriptions.builder.trialTitle')} description={t('adminSubscriptions.builder.trialHelp')}>
+      <FormSection id="plan-trial" title={t('adminSubscriptions.builder.trialTitle')}>
         <Checkbox className="sm:col-span-2" label={t('adminSubscriptions.builder.trialEligible')} checked={form.trial_eligible} onChange={(e) => set('trial_eligible', e.target.checked)} />
         <Input
           label={t('adminSubscriptions.builder.trialDays')}
@@ -249,7 +249,7 @@ function PlanBuilder({ plan }: { plan: AdminSubscriptionPlan | null }) {
         </div>
       </FormSection>
 
-      <FormSection id="plan-entitlements" title={t('adminSubscriptions.builder.entitlements')} description={t('adminSubscriptions.builder.entitlementsHelp')} columns={1}>
+      <FormSection id="plan-entitlements" title={t('adminSubscriptions.builder.entitlements')} columns={1}>
         <EntitlementsEditor
           idPrefix="plan"
           features={form.features}

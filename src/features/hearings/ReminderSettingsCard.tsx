@@ -22,7 +22,6 @@ export function ReminderSettingsCard() {
       <CardHeader
         id="reminder-settings-heading"
         title={t('reminderSettings.title')}
-        description={t('reminderSettings.description')}
         action={
           query.data ? (
             <Badge tone={query.data.settings.customized ? 'primary' : 'neutral'}>

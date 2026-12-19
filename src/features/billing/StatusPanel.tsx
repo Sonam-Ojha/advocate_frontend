@@ -305,7 +305,7 @@ export function ExportCard() {
   const error = requestError(exportData.error, t)
   return (
     <Card role="region" aria-labelledby="subscription-export-heading">
-      <CardHeader id="subscription-export-heading" title={t('billing.export.title')} description={t('billing.export.description')} />
+      <CardHeader id="subscription-export-heading" title={t('billing.export.title')} />
       <CardBody className="flex flex-col gap-3">
         {error ? (
           <Alert tone="danger" role="alert">

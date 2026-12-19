@@ -20,7 +20,7 @@ export function AuditPanel({ chamber }: { chamber: Chamber }) {
 
   return (
     <Card data-testid="chamber-audit">
-      <CardHeader title={t('chambers.audit.title')} description={t('chambers.audit.description')} />
+      <CardHeader title={t('chambers.audit.title')} />
       <CardBody className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-2xl">
           <Select

@@ -27,7 +27,7 @@ export function AiProvidersPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-ai-providers">
-      <PageHeader title={t('adminAi.providers.title')} description={t('adminAi.providers.description')} />
+      <PageHeader title={t('adminAi.providers.title')} />
       <Alert tone="info" title={t('adminAi.providers.keysTitle')}>
         {t('adminAi.providers.keysBody')}
       </Alert>

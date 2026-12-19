@@ -401,7 +401,7 @@ export function ImportCard({ options, overview }: { options: AdminLibraryImportO
 
   return (
     <Card role="region" aria-labelledby="library-import-heading" data-testid="library-import">
-      <CardHeader id="library-import-heading" title={t('adminAi.library.importTitle')} description={t('adminAi.library.importDescription')} />
+      <CardHeader id="library-import-heading" title={t('adminAi.library.importTitle')} />
       <CardBody className="flex flex-col gap-4">
         <Tabs
           label={label}

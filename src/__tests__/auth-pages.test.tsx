@@ -143,21 +143,25 @@ describe('sign in', () => {
     await userEvent.type(await screen.findByLabelText('Email address'), 'c@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'secret-secret')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    // Home is sign-in: a client (app only) stays there, never in a portal.
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
     expect(document.querySelector('[data-layout^="portal"]')).toBeNull()
   })
 })
 
 describe('Super Admin sign in', () => {
-  it('sends signed-out visitors of the admin panel to the admin sign-in', async () => {
+  it('sends signed-out visitors of the admin panel to the one sign-in screen', async () => {
     const { router } = renderRoute('/admin/users')
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/login'))
-    expect(await screen.findByRole('heading', { name: 'Super Admin sign in' })).toBeInTheDocument()
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
+    expect(router.state.location.search).toBe('?redirect=%2Fadmin%2Fusers')
   })
 
-  it('signs a Super Admin in through the admin endpoint', async () => {
-    const fetchMock = mockFetchRoutes({ 'POST /auth/admin/login': session(makeUser(['super_admin'])) })
-    const { router } = renderRoute('/admin/login')
+  it('signs a Super Admin in from the same form, through the admin endpoint', async () => {
+    const fetchMock = mockFetchRoutes({
+      'POST /auth/login': { status: 403, body: { success: false, message: 'Refused.', code: 'admin_sign_in_required' } },
+      'POST /auth/admin/login': session(makeUser(['super_admin'])),
+    })
+    const { router } = renderRoute('/login')
     await userEvent.type(await screen.findByLabelText('Email address'), 'root@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'not-a-real-password')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))

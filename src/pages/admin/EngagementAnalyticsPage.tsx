@@ -1,7 +1,7 @@
 import { Activity, CalendarDays, CalendarRange, Repeat } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BarChart, Card, CardBody, CardHeader, FilterBar, Input, LineChart, PageHeader, QueryStates, Select, StatCard } from '@/components/ui'
+import { BarChart, Card, CardBody, CardHeader, FilterBar, Input, LineChart, PageHeader, QueryStates, Select, StatCard, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { DateRangeInputs, ExportButton, FigureBadge, FigureList, NotAvailable, OnboardingCard, RangeNote } from '@/features/admin/business/components'
 import { useDateRange } from '@/features/admin/business/hooks'
@@ -15,6 +15,7 @@ import { useDebouncedValue } from '@/features/practice/hooks'
  * and new active users, platforms, weekly retention cohorts (small cohorts hidden by the server) and onboarding completion.
  */
 export function EngagementAnalyticsPage() {
+  const filterPanel = useFilterPanel('engagement-analytics-page-filters')
   const { t } = useTranslation()
   const { can } = useAdminAccess()
   const dates = useDateRange(() => lastDays(30))
@@ -28,22 +29,28 @@ export function EngagementAnalyticsPage() {
     <div className="flex flex-col gap-6" data-testid="admin-engagement">
       <PageHeader
         title={t('adminBusiness.engagement.title')}
-        description={t('adminBusiness.engagement.description')}
-        actions={can('analytics.export') ? <ExportButton testId="export-engagement" onExport={() => downloadAnalyticsCsv('engagement', filters)} /> : null}
+        actions={
+          <>
+            {filterPanel.button}
+            {can('analytics.export') ? <ExportButton testId="export-engagement" onExport={() => downloadAnalyticsCsv('engagement', filters)} /> : null}
+          </>
+        }
       />
 
-      <FilterBar label={t('adminBusiness.filters.label')}>
-        <DateRangeInputs range={dates.range} invalid={dates.invalid} onChange={dates.change} />
-        <Select label={t('adminBusiness.filters.role')} value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="">{t('adminBusiness.filters.allRoles')}</option>
-          {ANALYTICS_ROLES.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminBusiness.roles.${value}`)}
-            </option>
-          ))}
-        </Select>
-        <Input label={t('adminBusiness.filters.plan')} value={plan} maxLength={60} placeholder={t('adminBusiness.filters.planPlaceholder')} onChange={(e) => setPlan(e.target.value)} />
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminBusiness.filters.label')}>
+          <DateRangeInputs range={dates.range} invalid={dates.invalid} onChange={dates.change} />
+          <Select label={t('adminBusiness.filters.role')} value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="">{t('adminBusiness.filters.allRoles')}</option>
+            {ANALYTICS_ROLES.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminBusiness.roles.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Input label={t('adminBusiness.filters.plan')} value={plan} maxLength={60} placeholder={t('adminBusiness.filters.planPlaceholder')} onChange={(e) => setPlan(e.target.value)} />
+        </FilterBar>
+      )}
 
       {query.data ? (
         <EngagementContent data={query.data} query={query} />
@@ -95,7 +102,7 @@ function EngagementContent({ data, query }: { data: EngagementReport; query: Ret
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader title={t('adminBusiness.engagement.returningTitle')} description={t('adminBusiness.engagement.returningHint')} />
+          <CardHeader title={t('adminBusiness.engagement.returningTitle')} />
           <CardBody>
             <FigureList
               testId="engagement-returning"
@@ -108,7 +115,7 @@ function EngagementContent({ data, query }: { data: EngagementReport; query: Ret
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title={t('adminBusiness.engagement.byPlatform')} description={t('adminBusiness.engagement.byPlatformHint')} />
+          <CardHeader title={t('adminBusiness.engagement.byPlatform')} />
           <CardBody>
             <BarChart
               title={t('adminBusiness.engagement.byPlatform')}
@@ -143,7 +150,7 @@ function RetentionCard({ data }: { data: EngagementReport }) {
   const hasUsers = cohorts.some((c) => c.suppressed || (c.users ?? 0) > 0)
   return (
     <Card data-testid="retention-card">
-      <CardHeader title={t('adminBusiness.engagement.retention')} description={t('adminBusiness.engagement.retentionHint', { min: data.retention.min_group_size })} />
+      <CardHeader title={t('adminBusiness.engagement.retention')} />
       <CardBody>
         {!hasUsers ? (
           <NotAvailable>{t('adminBusiness.engagement.noCohorts')}</NotAvailable>

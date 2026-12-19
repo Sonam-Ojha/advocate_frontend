@@ -52,7 +52,6 @@ function InvoiceCard({ invoice }: { invoice: BillingInvoice }) {
       <CardHeader
         id="invoice-heading"
         title={invoice.seller.name}
-        description={[invoice.seller.address, seller ? t('billing.invoices.taxId', { id: seller }) : null].filter(Boolean).join(' · ') || undefined}
         action={
           <Button size="sm" icon={Download} loading={download.isPending} onClick={() => download.mutate(invoice)}>
             {t('billing.invoices.downloadPdf')}
@@ -60,6 +59,9 @@ function InvoiceCard({ invoice }: { invoice: BillingInvoice }) {
         }
       />
       <CardBody className="flex flex-col gap-5">
+        {invoice.seller.address || seller ? (
+          <p className="text-sm text-muted">{[invoice.seller.address, seller ? t('billing.invoices.taxId', { id: seller }) : null].filter(Boolean).join(' · ')}</p>
+        ) : null}
         {error ? (
           <Alert tone="danger" role="alert">
             {error}

@@ -56,7 +56,7 @@ export function DesignSystemPhase15() {
   return (
     <div className="flex flex-col gap-6" data-testid="design-system-phase15">
       <Card>
-        <CardHeader title={t('designSystem.overlays')} description={t('designSystem.overlaysHint')} />
+        <CardHeader title={t('designSystem.overlays')} />
         <CardBody className="flex flex-wrap gap-3">
           <Button onClick={() => toast.show({ title: t('designSystem.sampleLabel'), description: t('designSystem.sampleHint'), tone: 'success' })}>Toast</Button>
           <Button variant="secondary" onClick={() => toast.show({ title: t('designSystem.sampleError'), tone: 'danger' })}>

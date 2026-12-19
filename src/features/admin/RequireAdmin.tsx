@@ -25,7 +25,7 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   const location = useLocation()
   if (status === 'loading') return <Loading />
   const redirect = encodeURIComponent(location.pathname + location.search)
-  if (status !== 'authenticated' || !user) return <Navigate to={`${paths.adminLogin}?redirect=${redirect}`} replace />
+  if (status !== 'authenticated' || !user) return <Navigate to={`${paths.login}?redirect=${redirect}`} replace />
   if (!user.admin) return <Navigate to={paths.forbidden} replace />
   if (!user.admin.session_active) return <Navigate to={`${paths.adminLogin}?redirect=${redirect}&reason=session`} replace />
   // Phase 18 (D1): English-only console.
@@ -33,16 +33,19 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
 }
 
 /**
- * The admin sign-in page: open to visitors and to signed-in people who have admin access but no open admin session.
+ * The admin sign-in page: only for signed-in people who have admin access but no open admin session (visitors go to /login).
  * Anyone with an open admin session continues to the console; other signed-in people go to their own portal.
  */
 export function AdminGuestOnly({ children }: { children: ReactNode }) {
   const { status, user } = useAuth()
   const [params] = useSearchParams()
+  const { search } = useLocation()
   if (status === 'loading') return <Loading fullScreen={false} />
-  if (user?.admin?.session_active) {
+  // Signed out: the one sign-in screen serves the Super Admin too.
+  if (!user) return <Navigate to={`${paths.login}${search}`} replace />
+  if (user.admin?.session_active) {
     return <Navigate to={safeRedirect(params.get('redirect'), paths.admin.root) ?? paths.admin.root} replace />
   }
-  if (user && !user.admin) return <Navigate to={homeFor(user)} replace />
+  if (!user.admin) return <Navigate to={homeFor(user)} replace />
   return <AdminEnglishOnly>{children}</AdminEnglishOnly>
 }

@@ -78,7 +78,7 @@ export function AccessActionForm({ panel, current, revoked, error, pending, onCa
 
   return (
     <Card role="region" aria-labelledby="subscriber-action-heading">
-      <CardHeader id="subscriber-action-heading" title={t(`adminBilling.actions.${panel}.title`)} description={t(`adminBilling.actions.${panel}.description`)} />
+      <CardHeader id="subscriber-action-heading" title={t(`adminBilling.actions.${panel}.title`)} />
       <CardBody>
         <form onSubmit={submit} noValidate className="flex max-w-2xl flex-col gap-4" data-testid={`subscriber-action-${panel}`}>
           {message ? (

@@ -183,7 +183,6 @@ function PaymentView({ payment }: { payment: ClientPayment }) {
         <Card>
           <CardHeader
             title={money(payment.amount_minor)}
-            description={`${formatDate(payment.paid_on, language)} · ${t(`finance.method.${payment.method}`)}`}
             action={<PaymentBadges payment={payment} />}
           />
           <CardBody className="flex flex-col gap-5">

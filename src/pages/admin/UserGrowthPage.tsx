@@ -1,23 +1,7 @@
 import { BadgeCheck, MapPin, TrendingUp, UserPlus, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Badge,
-  BarChart,
-  Card,
-  CardBody,
-  CardHeader,
-  FilterBar,
-  GroupedBarChart,
-  Input,
-  LineChart,
-  PageHeader,
-  QueryStates,
-  Select,
-  StatCard,
-  Table,
-  type TableColumn,
-} from '@/components/ui'
+import { Badge, BarChart, Card, CardBody, CardHeader, FilterBar, GroupedBarChart, Input, LineChart, PageHeader, QueryStates, Select, StatCard, Table, type TableColumn, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { DateRangeInputs, ExportButton, FigureBadge, FigureList, NotAvailable, OnboardingCard, RangeNote } from '@/features/admin/business/components'
 import { useDateRange } from '@/features/admin/business/hooks'
@@ -32,6 +16,7 @@ import { useDebouncedValue } from '@/features/practice/hooks'
  * onboarding completion. Aggregates only; every figure comes from the server.
  */
 export function UserGrowthPage() {
+  const filterPanel = useFilterPanel('user-growth-page-filters')
   const { t } = useTranslation()
   const { can } = useAdminAccess()
   const dates = useDateRange(() => lastDays(30))
@@ -49,31 +34,37 @@ export function UserGrowthPage() {
     <div className="flex flex-col gap-6" data-testid="admin-user-growth">
       <PageHeader
         title={t('adminBusiness.growth.title')}
-        description={t('adminBusiness.growth.description')}
-        actions={can('analytics.export') ? <ExportButton testId="export-growth" onExport={() => downloadAnalyticsCsv('growth', filters)} /> : null}
+        actions={
+          <>
+            {filterPanel.button}
+            {can('analytics.export') ? <ExportButton testId="export-growth" onExport={() => downloadAnalyticsCsv('growth', filters)} /> : null}
+          </>
+        }
       />
 
-      <FilterBar label={t('adminBusiness.filters.label')}>
-        <DateRangeInputs range={dates.range} invalid={dates.invalid} onChange={dates.change} />
-        <Select label={t('adminBusiness.filters.role')} value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="">{t('adminBusiness.filters.allRoles')}</option>
-          {ANALYTICS_ROLES.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminBusiness.roles.${value}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminBusiness.filters.verification')} value={verification} onChange={(e) => setVerification(e.target.value)}>
-          <option value="">{t('adminBusiness.filters.anyVerification')}</option>
-          {VERIFICATION_FILTERS.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminBusiness.verification.${value}`)}
-            </option>
-          ))}
-        </Select>
-        <Input label={t('adminBusiness.filters.state')} value={state} maxLength={100} placeholder={t('adminBusiness.filters.statePlaceholder')} onChange={(e) => setState(e.target.value)} />
-        <Input label={t('adminBusiness.filters.plan')} value={plan} maxLength={60} placeholder={t('adminBusiness.filters.planPlaceholder')} onChange={(e) => setPlan(e.target.value)} />
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminBusiness.filters.label')}>
+          <DateRangeInputs range={dates.range} invalid={dates.invalid} onChange={dates.change} />
+          <Select label={t('adminBusiness.filters.role')} value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="">{t('adminBusiness.filters.allRoles')}</option>
+            {ANALYTICS_ROLES.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminBusiness.roles.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('adminBusiness.filters.verification')} value={verification} onChange={(e) => setVerification(e.target.value)}>
+            <option value="">{t('adminBusiness.filters.anyVerification')}</option>
+            {VERIFICATION_FILTERS.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminBusiness.verification.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Input label={t('adminBusiness.filters.state')} value={state} maxLength={100} placeholder={t('adminBusiness.filters.statePlaceholder')} onChange={(e) => setState(e.target.value)} />
+          <Input label={t('adminBusiness.filters.plan')} value={plan} maxLength={60} placeholder={t('adminBusiness.filters.planPlaceholder')} onChange={(e) => setPlan(e.target.value)} />
+        </FilterBar>
+      )}
 
       {growth.data ? (
         <GrowthContent data={growth.data} onboarding={onboarding} />
@@ -173,7 +164,7 @@ function GrowthContent({ data, onboarding }: { data: GrowthReport; onboarding: R
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title={t('adminBusiness.growth.conversion')} description={t('adminBusiness.growth.conversionHint')} />
+          <CardHeader title={t('adminBusiness.growth.conversion')} />
           <CardBody>
             <FigureList
               testId="growth-conversion"

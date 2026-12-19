@@ -63,7 +63,7 @@ export function ReportForm({ roomUuid, state, lastItem }: { roomUuid: string; st
 
   return (
     <Card data-testid="report-form">
-      <CardHeader title={t('courts.report.title')} description={t('courts.report.description')} />
+      <CardHeader title={t('courts.report.title')} />
       <CardBody>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           {message && Object.keys(fieldErrors(report.error)).length === 0 ? (

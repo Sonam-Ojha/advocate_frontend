@@ -113,7 +113,7 @@ export function GroupFormPage() {
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title={t('chat.groups.addMembers')} description={t('chat.groups.addMembersHint')} />
+          <CardHeader title={t('chat.groups.addMembers')} />
           <CardBody className="flex flex-col gap-4">
             <Input label={t('chat.newChat.search')} hideLabel type="search" placeholder={t('chat.newChat.search')} value={q} onChange={(event) => setQ(event.target.value)} />
             {advocates.length === 0 ? (

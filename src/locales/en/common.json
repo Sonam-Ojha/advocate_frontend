@@ -57,69 +57,8 @@
   "language": {
     "label": "Language"
   },
-  "home": {
-    "title": "{{appName}}",
-    "headline": "Your practice, organised.",
-    "intro": "Cases, hearings, tasks, documents, fees, messages, a live court tracker and Legal AI: one secure workspace for advocates and their teams.",
-    "ctaRegister": "Create your account",
-    "trustLabel": "Why advocates trust it",
-    "trust": {
-      "languages": "English and Hindi",
-      "otp": "Mobile OTP sign-in",
-      "private": "Private to your practice"
-    },
-    "featuresEyebrow": "Everything in one place",
-    "featuresHeading": "Built for the way advocates work",
-    "features": {
-      "cases": {
-        "title": "Cases and clients",
-        "body": "Every case with its parties, notes, timeline and client in one organised file."
-      },
-      "hearings": {
-        "title": "Hearings and reminders",
-        "body": "A practice diary that reminds you before every date, so no hearing is missed."
-      },
-      "documents": {
-        "title": "Documents",
-        "body": "Upload or scan petitions, orders and vakalatnamas, kept private to your practice."
-      },
-      "fees": {
-        "title": "Fees and payments",
-        "body": "Invoices, receipts, income and expenses, with what is still pending at a glance."
-      },
-      "courts": {
-        "title": "Live court tracker",
-        "body": "Follow the cause list and see where your matter stands on the board."
-      },
-      "ai": {
-        "title": "Legal AI",
-        "body": "Draft, summarise and research with an assistant that draws on Indian acts and judgments."
-      }
-    },
-    "ctaHeading": "Ready to organise your practice?",
-    "ctaBody": "Create your account in a minute and bring your cases, hearings and documents together.",
-    "adminLink": "Super Admin sign in",
-    "preview": {
-      "cases": "Cases",
-      "hearings": "Hearings",
-      "tasks": "Tasks",
-      "documents": "Documents",
-      "secure": "Secure and private"
-    }
-  },
   "system": {
-    "heading": "System status",
-    "api": "API",
-    "database": "Database",
-    "cache": "Cache",
-    "redis": "Redis",
-    "checking": "Checking…",
-    "ok": "OK",
-    "unavailable": "Unavailable",
-    "error": "Error",
-    "notConfigured": "Not configured",
-    "apiVersion": "API version {{version}}",
-    "unreachable": "The API at {{url}} could not be reached."
+    "checking": "Checking…"
   },
   "auth": {
     "signInTitle": "Welcome back",
@@ -198,13 +137,12 @@
       "footer": "Available in English and Hindi.",
       "secure": "Secure sign-in. Your practice data stays private."
     },
-    "adminSignInLink": "Open the administrator sign-in"
+    "adminUseEmail": "The Super Admin signs in with email and password."
   },
   "account": {
     "title": "Settings",
     "description": "Your profile, language, password and signed-in devices.",
     "profileTitle": "Profile",
-    "profileDescription": "Your name and contact details.",
     "name": "Full name",
     "email": "Email address",
     "phone": "Mobile number",
@@ -235,7 +173,6 @@
     "updatePassword": "Update password",
     "setPassword": "Set password",
     "devicesTitle": "Devices and sessions",
-    "devicesDescription": "Mobile app sign-ins and website sessions on this account. End any you don't recognise.",
     "noDevices": "No signed-in devices or sessions.",
     "devicesError": "Signed-in devices could not be loaded.",
     "lastUsed": "Last used {{date}}",
@@ -244,7 +181,6 @@
     "signOutDevice": "Sign out",
     "signOutDeviceLabel": "Sign out {{name}}",
     "sessionTitle": "Sign out",
-    "sessionDescription": "Sign out of this browser, or of every website session and mobile app sign-in.",
     "signOut": "Sign out",
     "signOutEverywhere": "Sign out everywhere",
     "signOutEverywhereNote": "Signing out everywhere ends every website session (in other browsers too) and every mobile app sign-in.",
@@ -252,7 +188,6 @@
     "passwordSaved": "Your password has been updated. Other devices have been signed out.",
     "emailVerification": {
       "title": "Email verification",
-      "description": "Confirm that this email address belongs to you.",
       "verified": "Your email address has been verified.",
       "verifiedOn": "{{email}} was verified on {{date}}.",
       "explain": "Verify {{email}} with a one-time code. Chamber invitations sent to this address reach your account only after it is verified.",
@@ -284,7 +219,6 @@
     "unavailableLabel": "Coming in a later phase",
     "quickActions": {
       "title": "Quick actions",
-      "description": "Greyed-out actions become available with their modules.",
       "edit_profile": "Edit profile",
       "new_case": "New case",
       "add_client": "Add client",
@@ -627,7 +561,6 @@
       "noMatchesTitle": "No matching clients",
       "sectionIdentity": "Client",
       "sectionContact": "Contact details",
-      "contactHint": "Mobile numbers without a country code are treated as Indian (+91).",
       "name": "Full name",
       "type": "Client type",
       "language": "Preferred language",
@@ -640,7 +573,6 @@
       "state": "State",
       "pincode": "PIN code",
       "internalNotes": "Internal notes",
-      "internalNotesHint": "Only your practice sees these notes. Never shown to the client.",
       "advocate": "Responsible advocate",
       "added": "Added on",
       "caseHistory": "Case history",
@@ -654,7 +586,6 @@
     },
     "invite": {
       "title": "Client portal",
-      "description": "Invite the client to follow their cases, hearing dates and shared notes.",
       "send": "Create invitation link",
       "newLink": "Create a new link",
       "revoke": "Revoke link",
@@ -731,7 +662,6 @@
       "petitioner": "Petitioner / plaintiff",
       "respondent": "Respondent / defendant",
       "opposingAdvocate": "Opposing advocate",
-      "clientsHint": "A case can have several clients; a client can have several cases.",
       "findClient": "Find a client",
       "selectedClients": "Selected clients",
       "removeClient": "Remove {{name}}",
@@ -739,7 +669,6 @@
       "clientResults": "Matching clients",
       "noClientResults": "No other matching clients.",
       "createClientFirst": "Client not in the list? Add the client first",
-      "actsHint": "Each Act with the sections invoked, e.g. Bharatiya Nyaya Sanhita, 2023 — 318, 316(2).",
       "act": "Act",
       "actPlaceholder": "e.g. Bharatiya Nyaya Sanhita, 2023",
       "sectionsPlaceholder": "e.g. 318, 316(2)",
@@ -748,7 +677,6 @@
       "removeAct": "Remove Act {{number}}",
       "noActs": "No Acts added.",
       "descriptionLabel": "Description",
-      "descriptionHint": "Background and strategy. Only your practice sees this.",
       "archiveConfirm": "Archive this case? It leaves your lists and the client portal; you can restore it.",
       "restoreConfirm": "Restore this case?",
       "archivedNotice": "This case is archived and hidden from the client portal. Restore it to make changes.",
@@ -757,7 +685,6 @@
     "notes": {
       "title": "Notes",
       "add": "Add a note",
-      "hint": "Private notes stay within your practice. Notes visible to the client also appear in their mobile app.",
       "body": "Note",
       "visibility": "Who can see this note",
       "private": "Private",
@@ -769,9 +696,7 @@
     },
     "timeline": {
       "title": "Timeline and activity",
-      "description": "Events you add, and every change made to the case.",
       "addEvent": "Add timeline event",
-      "addHint": "Record something that happened, e.g. \"Written statement filed\".",
       "eventTitle": "What happened",
       "eventDate": "Date",
       "eventDescription": "Details (optional)",
@@ -876,7 +801,8 @@
     },
     "form": {
       "required": "Fields marked as required must be filled in."
-    }
+    },
+    "filters": "Filters"
   },
   "documents": {
     "title": "Documents",
@@ -1055,7 +981,6 @@
       "tabSharing": "Sharing",
       "tabActivity": "Activity",
       "details": "Details",
-      "detailsHint": "Rename the document or change how it is filed.",
       "saved": "Changes saved.",
       "uploadedBy": "Uploaded by",
       "added": "Added",
@@ -1074,7 +999,6 @@
     },
     "text": {
       "title": "Searchable text",
-      "description": "Text read from the file (OCR for scans and photos, in English and Hindi).",
       "explain_pending": "Waiting to read the text.",
       "explain_processing": "Reading the text now. This page updates by itself.",
       "explain_completed": "The text was read and can be searched.",
@@ -1099,7 +1023,6 @@
     },
     "share": {
       "title": "Share with clients",
-      "description": "Clients of this case see shared documents in their mobile app and can view and download them.",
       "noClients": "This case has no clients to share with.",
       "portal": "Portal access",
       "noPortal": "No portal access",
@@ -1111,7 +1034,6 @@
     },
     "versions": {
       "title": "Version history",
-      "description": "Upload a new version or bring back an earlier one. Earlier versions are never deleted.",
       "upload": "Upload new version",
       "uploading": "Uploading…",
       "label": "Version {{number}}",
@@ -1124,7 +1046,6 @@
     },
     "activity": {
       "title": "Activity",
-      "description": "Who uploaded, changed, shared, viewed or downloaded this document.",
       "empty": "No activity yet.",
       "client": "client",
       "uploaded": "Uploaded {{file}}",
@@ -1228,8 +1149,7 @@
     },
     "needsOutcome": {
       "title_one": "{{count}} hearing needs an outcome",
-      "title_other": "{{count}} hearings need an outcome",
-      "description": "These dates have passed. Record whether each hearing was held, adjourned or cancelled."
+      "title_other": "{{count}} hearings need an outcome"
     },
     "list": {
       "label": "Hearings",
@@ -1271,14 +1191,11 @@
       "courtDefault": "Leave empty to use the case's court: {{court}}",
       "judgeDefault": "Leave empty to use the case's judge: {{judge}}",
       "sectionOutcome": "Outcome",
-      "outcomeCorrection": "Correct the recorded outcome if needed.",
       "notes": "Preparation notes",
-      "notesHint": "Only your practice sees these; clients never do.",
       "create": "Schedule hearing"
     },
     "outcome": {
       "title": "Record outcome",
-      "description": "What happened at this hearing?",
       "what": "Outcome",
       "outcome": "Outcome / order",
       "outcomeHint": "e.g. Arguments heard in part; order reserved.",
@@ -1299,14 +1216,12 @@
       "result": "Result",
       "recordedAt": "Recorded on",
       "chain": "Adjournments",
-      "chainHint": "The hearing before and after this one.",
       "previous": "Previous hearing",
       "next": "Next hearing",
       "none": "None"
     },
     "reminders": {
       "title": "Reminders",
-      "description": "Planned and sent reminders for this hearing, and what each channel did.",
       "empty": "No reminders planned",
       "emptyHint": "Reminders are planned only for future dates and active cases, following the practice's reminder settings.",
       "audience": {
@@ -1389,7 +1304,6 @@
     },
     "quickAdd": {
       "title": "Quick add",
-      "description": "Add a task to this case. Use the full form for a time, details or another assignee.",
       "fullForm": "Full form",
       "submit": "Add task"
     },
@@ -1406,7 +1320,6 @@
       "dueTimeHint": "Optional",
       "timeNeedsDate": "Set a due date first.",
       "sectionLinks": "Case and assignee",
-      "linksHint": "Link the task to a case (optional) and choose who does it.",
       "case": "Case (optional)",
       "assignee": "Assigned to",
       "assigneeSelfHint": "Tasks you create are assigned to you.",
@@ -1418,7 +1331,6 @@
   },
   "notificationSettings": {
     "title": "Notifications",
-    "description": "Choose how you hear about hearings. Changes are saved straight away.",
     "loadError": "Your notification settings could not be loaded.",
     "categories": {
       "hearing_reminders": {
@@ -1473,7 +1385,6 @@
     "notSetUp": "Not set up yet",
     "unavailableNote": "Channels marked “Not set up yet” are not set up on this server yet, so nothing is sent through them.",
     "historyTitle": "Delivery history",
-    "historyDescription": "Messages sent to your account and what happened on each channel.",
     "historyError": "The delivery history could not be loaded.",
     "historyEmpty": "Nothing has been sent to you yet.",
     "channelFilter": "Channel",
@@ -1491,7 +1402,6 @@
   },
   "reminderSettings": {
     "title": "Hearing reminders",
-    "description": "When your practice and its clients are reminded of upcoming hearings.",
     "customized": "Customised",
     "usingDefaults": "Default settings",
     "loadError": "Reminder settings could not be loaded.",
@@ -1539,13 +1449,11 @@
     "notFound": "This chamber does not exist or you are not a member.",
     "mine": {
       "title": "My chambers",
-      "description": "Chambers you own or belong to. Your independent practice stays separate.",
       "emptyTitle": "No chambers yet",
       "empty": "Create a chamber to work with other advocates, or accept an invitation from a chamber."
     },
     "inbox": {
       "title": "Invitations for you",
-      "description": "Chambers that invited you. Accepting adds the chamber to your practices; nothing moves between practices.",
       "empty": "No pending invitations.",
       "from": "{{chamber}} · as {{role}}",
       "invitedBy": "Invited by {{name}}",
@@ -1588,7 +1496,6 @@
       "owner": "Owner",
       "created": "Created",
       "statistics": "Chamber figures",
-      "statisticsHint": "Updated {{date}}",
       "noStatistics": "Chamber figures and member workload are shown to members with the “Chamber statistics” permission.",
       "totals": {
         "members": "Members",
@@ -1609,7 +1516,6 @@
     },
     "workload": {
       "title": "Member workload",
-      "description": "Active cases are the ones a member is responsible for or on the team of.",
       "empty": "No members yet.",
       "active_cases": "Active cases",
       "hearings_next_7_days": "Hearings (7 days)",
@@ -1622,7 +1528,6 @@
     },
     "members": {
       "title": "Members",
-      "description": "Active members of the chamber, owner first.",
       "you": "You",
       "owner": "Owner",
       "custom": "Custom permissions",
@@ -1652,7 +1557,6 @@
     },
     "invite": {
       "title": "Invite an advocate",
-      "description": "They see the invitation after signing in with this mobile number or email (or after registering with it).",
       "contact": "Mobile number or email",
       "contactHint": "Mobile with country code, e.g. +919876543210",
       "contactRequired": "Enter a mobile number or an email.",
@@ -1664,7 +1568,6 @@
     },
     "invitations": {
       "title": "Invitations",
-      "description": "Invitations sent by the chamber.",
       "filter": "Show",
       "pending": "Pending",
       "all": "All",
@@ -1701,7 +1604,6 @@
     },
     "audit": {
       "title": "Audit log",
-      "description": "Invitations, membership, role and permission changes and work assignment in this chamber.",
       "type": "Activity",
       "allTypes": "All activity",
       "member": "Member",
@@ -1716,7 +1618,6 @@
       "noPermissions": "No permissions in this chamber.",
       "workload": "Workload",
       "activity": "Activity history",
-      "activityHint": "Chamber changes, case and document activity of this member in the chamber.",
       "activityEmpty": "No activity yet.",
       "activityHidden": "Activity history is shown to members with the “Chamber statistics” permission.",
       "loadMore": "Load more",
@@ -1836,7 +1737,6 @@
     },
     "assign": {
       "caseTeam": "Responsible advocate and team",
-      "caseTeamHint": "The responsible advocate and team members work on this case.",
       "responsible": "Responsible advocate",
       "team": "Team",
       "noTeam": "No other team members.",
@@ -1844,7 +1744,6 @@
       "save": "Save assignment",
       "saved": "Assignment saved.",
       "clientAdvocate": "Responsible advocate",
-      "clientAdvocateHint": "Who looks after this client in the practice.",
       "assignedTo": "Assigned to",
       "notAssigned": "Not assigned",
       "assignedToName": "Assigned to {{name}}",
@@ -1892,8 +1791,6 @@
     },
     "consent": {
       "title": "Before you use an external AI provider",
-      "requiredDescription": "Your questions can only be answered by an external provider. Please read and confirm the following.",
-      "optionalDescription": "Some answers may come from an external provider. Until you confirm, only local providers are used.",
       "external": "Your messages are sent to an external AI provider: {{providers}}.",
       "noCaseData": "No case, client or document data is sent automatically — only what you type.",
       "noConfidential": "Do not paste confidential client information unless you are authorised to share it.",
@@ -1906,7 +1803,6 @@
     },
     "usage": {
       "title": "Usage and privacy",
-      "description": "Your limits, the providers in use and your confirmation.",
       "today": "Today",
       "month": "This month",
       "requests": "Questions",
@@ -2126,7 +2022,6 @@
   "adminAi": {
     "providers": {
       "title": "AI providers",
-      "description": "Turn providers on or off, choose models and test connections.",
       "keysTitle": "API keys stay on the server",
       "keysBody": "Keys are stored encrypted and are never shown again, logged or sent to the apps. Enter a key only to save or replace it.",
       "saved": "Provider settings saved.",
@@ -2177,18 +2072,15 @@
     },
     "settings": {
       "title": "AI settings",
-      "description": "Default provider, fallback order and default usage limits.",
       "saved": "AI settings saved.",
       "featureOffTitle": "The AI assistant is turned off",
       "featureOff": "The AI feature flag is off on the server, so advocates cannot use the assistant. These settings apply when it is turned on.",
       "chainTitle": "Provider chain",
-      "chainDescription": "Providers a question tries, in this order. Only enabled and configured providers take part.",
       "chainEmpty": "No provider is usable: advocates cannot use the assistant until a provider is enabled and configured.",
       "timezone": "Days and months follow {{timezone}}",
       "updated": "saved {{time}}",
       "notSaved": "using server defaults",
       "providersTitle": "Providers",
-      "providersDescription": "Choose the default provider and which providers take over when it fails.",
       "defaultProvider": "Default provider",
       "noDefault": "None",
       "notUsableOption": "{{provider}} (not usable yet)",
@@ -2198,7 +2090,6 @@
       "moveDown": "Move {{provider}} down",
       "fallbackHint": "A refused question never falls back. The default provider is never listed as a fallback.",
       "limitsTitle": "Default limits per advocate",
-      "limitsDescription": "Apply to every advocate without their own limits.",
       "maxOutputTokens": "Maximum answer length (tokens)",
       "maxOutputHint": "64 to 64,000 tokens.",
       "save": "Save settings"
@@ -2213,7 +2104,6 @@
     },
     "usage": {
       "title": "AI usage",
-      "description": "Questions, tokens and estimated costs. Conversation text is never shown here.",
       "from": "From",
       "to": "To",
       "invalidRange": "The end date must be on or after the start date.",
@@ -2240,7 +2130,6 @@
       "chartLabel": "{{metric}} per day; highest {{max}}",
       "peak": "Highest: {{value}}",
       "byPurpose": "By purpose",
-      "byPurposeDescription": "What the AI requests were for.",
       "purpose": "Purpose",
       "purposes": {
         "chat": "General questions",
@@ -2252,7 +2141,6 @@
     },
     "users": {
       "title": "Advocates",
-      "description": "Usage in the selected period and each advocate's limits.",
       "search": "Search by name, email or mobile",
       "empty": "No advocates found.",
       "lastUsed": "Last used {{time}}",
@@ -2267,11 +2155,9 @@
     },
     "library": {
       "title": "Legal library",
-      "description": "Acts and judgments the assistant searches for answers and checks citations against.",
       "sourcesTitle": "Only imported and checked sources",
       "sourcesNote": "The library holds only what has really been imported and checked. Judgments come from the free court open datasets (CC-BY-4.0) or from files you prepare. India Code does not allow its act texts to be copied without written permission, so the main acts are added as official links with their status and dates, and are marked “Text not imported” until their text is imported. Citations in answers are marked verified only when they match imported text here or the case's own documents.",
       "importTitle": "Import",
-      "importDescription": "Prepared JSON, court judgments from the open datasets, or the official links of the main acts.",
       "importMode": "Import from",
       "modeFile": "JSON file",
       "modePaste": "Paste JSON",
@@ -2298,7 +2184,6 @@
       "imported_one": "Imported {{count}} entry ({{replaced}} replaced).",
       "imported_other": "Imported {{count}} entries ({{replaced}} replaced).",
       "listTitle": "Library entries",
-      "listDescription": "Acts first, then judgments. An act marked “Text not imported” is only a link: it never verifies a citation.",
       "search": "Search title, citation, case number or court",
       "kind": "Type",
       "allKinds": "Acts and judgments",
@@ -2413,7 +2298,6 @@
         "hc_open_data": "High Court open data"
       },
       "runsTitle": "Import history",
-      "runsDescription": "Every import, update check and indexing run, with what it really wrote and what it refused.",
       "runsEmpty": "Nothing has been imported yet",
       "runTypes": {
         "file": "JSON import",
@@ -2639,7 +2523,6 @@
     },
     "export": {
       "title": "Export your data",
-      "description": "Download your clients, cases, notes, hearings, tasks and document list as a file. Available at any time, also in read-only mode.",
       "done": "Your data file has been downloaded.",
       "action": "Download my data"
     },
@@ -2846,7 +2729,6 @@
   },
   "adminBilling": {
     "title": "Subscriptions and billing",
-    "description": "Plans, advocates' access, complimentary access, payments and enforcement.",
     "tabs": {
       "label": "Billing sections",
       "overview": "Dashboard",
@@ -2880,7 +2762,6 @@
       "thisMonth": "Revenue this month",
       "total": "{{amount}} in total",
       "title": "Revenue",
-      "description": "{{paid}} paid · {{failed}} failed payments",
       "month": "Month",
       "share": "Share of the best month",
       "payments": "Payments",
@@ -2988,14 +2869,12 @@
       "sortOrder": "Position",
       "sortHint": "Lower numbers are shown first.",
       "featuresTitle": "Features and limits",
-      "featuresDescription": "Premium features this plan includes and its usage limits.",
       "limitsHint": "Leave a limit empty for unlimited.",
       "save": "Save plan"
     },
     "settings": {
       "saved": "Billing settings saved.",
       "enforcementTitle": "Enforcement",
-      "enforcementDescription": "Whether advocates need a subscription, trial or complimentary access.",
       "enforcement": "Require a valid subscription",
       "enforcementOn": "Advocates without a valid subscription, trial or complimentary access become read-only after the grace period. Their data is never deleted.",
       "enforcementOff": "Everyone has full access, nobody is read-only and no expiry reminders are sent.",
@@ -3005,7 +2884,6 @@
       "updated": "Last saved {{time}}",
       "notSaved": "Using the server defaults",
       "periodsTitle": "Trial, grace period and reminders",
-      "periodsDescription": "Applied to every advocate from their next request.",
       "trialEnabled": "Give new advocates a free trial",
       "trialDays": "Trial length (days)",
       "graceDays": "Grace period (days)",
@@ -3110,7 +2988,6 @@
     },
     "charts": {
       "revenueTitle": "Revenue by month",
-      "revenueDescription": "Paid subscription payments per month.",
       "accessTitle": "Advocates by access",
       "accessCenter": "Advocates"
     }
@@ -3219,7 +3096,6 @@
     },
     "report": {
       "title": "Report what the court is hearing",
-      "description": "Help advocates waiting outside: say which item the court is on now.",
       "blocked": "You cannot report on the live board. Contact support if you think this is a mistake.",
       "approval_required": "Only approved advocates can report on the live board. Contact support to ask for approval.",
       "itemRequired": "Enter the item number or the case number being heard.",
@@ -3251,7 +3127,6 @@
       "openEcourts": "Open eCourts case status (official site)",
       "sms": "Or send an SMS \"{{text}}\" to {{number}}.",
       "statusTitle": "Case status in court",
-      "statusDescription": "What the court's record says about this case.",
       "edit": "Edit",
       "enter": "Enter status",
       "enteredBy": "Entered by {{name}} · {{when}}",
@@ -3278,7 +3153,6 @@
     },
     "causeList": {
       "caseTitle": "Cause list",
-      "caseDescription": "Where this case is listed: court room, day and item number.",
       "add": "Add listing",
       "emptyTitle": "No listings",
       "caseEmpty": "Add the court room and item number from the cause list. On the day, the live board shows how far the court is from this matter and alerts you when it is close.",
@@ -3329,14 +3203,12 @@
     },
     "room": {
       "nowTitle": "Now",
-      "historyTitle": "Today's updates",
-      "historyDescription": "Every report for this room today, newest first."
+      "historyTitle": "Today's updates"
     },
     "directory": {
       "intro": "Courts and court rooms on the shared list. Open a court room to see its board or to report what it is hearing.",
       "emptyTitle": "No courts found",
       "empty": "Add the court below. It becomes available to every advocate.",
-      "addHint": "Add a court that is not on the list yet.",
       "rooms": "Court rooms"
     },
     "widget": {
@@ -3349,7 +3221,6 @@
   },
   "adminCourts": {
     "title": "Court tracker",
-    "description": "Court data providers, the shared court list, who may report on the live board, and board rules. Counts and account details only — never case data.",
     "tabs": {
       "label": "Court tracker sections",
       "overview": "Overview",
@@ -3364,7 +3235,6 @@
     "overview": {
       "disabled": "The court tracker is switched off for this deployment (FEATURE_COURT_TRACKER). Advocates do not see it.",
       "sourceTitle": "Court data source",
-      "sourceDescription": "Where case status, hearing history and orders come from.",
       "activeProvider": "In use: {{provider}}",
       "noProviderTitle": "No court data provider is connected",
       "noProvider": "Advocates enter court status, hearings, orders and cause list entries by hand, and the live board is reported by advocates in court. There is no free official eCourts API open to private products; connect an authorised service under Data providers when you have one.",
@@ -3385,7 +3255,6 @@
       "providerCalls": "Provider requests",
       "last30": "Last 30 days",
       "officialTitle": "Official services shown to advocates",
-      "officialDescription": "Links and the SMS number advocates are pointed to for checking a case themselves. Set in the server configuration.",
       "cnrSearch": "CNR search: {{url}}",
       "highCourts": "High Courts: {{url}}",
       "causeLists": "Cause lists: {{url}}",
@@ -3474,7 +3343,6 @@
     },
     "settings": {
       "title": "Live board rules",
-      "description": "Who may report, when advocates are alerted, and when a report counts as old.",
       "saved": "Settings saved.",
       "mode": "Who may report",
       "modes": {
@@ -3579,14 +3447,12 @@
     },
     "caseCard": {
       "title": "Fees and referral",
-      "description": "Fees of this case, and referring it to another advocate.",
       "fees": "Fees of this case",
       "refer": "Refer this case",
       "referHint": "Nothing is shared until you confirm the client's consent."
     },
     "clientCard": {
       "title": "Fees",
-      "description": "Invoices, payments and advance of this client.",
       "fees": "Fees of this client"
     },
     "dashboard": {
@@ -3604,17 +3470,14 @@
       "unpaidInvoices_one": "{{count}} unpaid invoice",
       "unpaidInvoices_other": "{{count}} unpaid invoices",
       "monthlyTitle": "Income and expenses by month",
-      "monthlyDescription": "The last twelve months, by the date money was received or spent.",
       "monthAria": "{{month}}: income {{income}}, expenses {{expense}}",
       "casesTitle": "Case-wise summary",
-      "casesDescription": "Cases with the most money received, spent or pending in this period.",
       "casesEmpty": "No fees, income or expenses are linked to a case in this period.",
       "caseReceived": "Received {{amount}}",
       "caseSpent": "Spent {{amount}}",
       "casePending": "Pending {{amount}}",
       "recentTitle": "Recent transactions",
       "recentEmpty": "No transactions yet",
-      "recentEmptyHint": "Payments you record and income or expenses you add will appear here.",
       "fullReport": "Full report"
     },
     "fees": {
@@ -3649,7 +3512,6 @@
       "titleRequired": "Enter a title.",
       "feeType": "Fee type",
       "sectionItems": "Fee lines",
-      "itemsHint": "One line for a fixed fee, or several for a custom fee structure.",
       "itemDescription": "Description",
       "itemDescriptionRequired": "Describe this line.",
       "quantity": "Quantity",
@@ -3665,7 +3527,6 @@
       "taxHint": "Leave empty when no tax applies.",
       "taxInvalid": "Enter a tax rate between 0 and 100.",
       "sectionDates": "Dates",
-      "datesHint": "Without a due date, the invoice is due {{days}} days after it is issued.",
       "dueBeforeIssue": "The due date cannot be before the invoice date.",
       "notes": "Note for the client",
       "notesHint": "Printed on the invoice.",
@@ -3814,7 +3675,6 @@
       "noMethod": "Not recorded",
       "case": "Case (optional)",
       "billsTitle": "Bills and receipts",
-      "billsHint": "Up to {{max}} files, {{size}} MB each. Stored privately.",
       "addBill": "Attach file",
       "noBills": "No file attached.",
       "downloadBill": "Download {{name}}",
@@ -3842,7 +3702,6 @@
       "incomeHint_other": "{{count}} payments received in this period",
       "monthlyTitle": "Month by month",
       "month": "Month",
-      "casesHint": "Fees billed, money received and spent, case by case.",
       "billed": "Billed",
       "received": "Received",
       "pending": "Pending",
@@ -3884,7 +3743,6 @@
       "description": "Invoice and receipt numbers, due dates, reminders and the details printed on invoices.",
       "readOnly": "You can view these settings. The owner of this practice decides who can change them.",
       "numbering": "Invoice and receipt numbers",
-      "numberingHint": "Numbers are given in order and never reused.",
       "invoicePrefix": "Invoice prefix",
       "invoiceNext": "Next invoice number",
       "receiptPrefix": "Receipt prefix",
@@ -3895,7 +3753,6 @@
       "preview": "Next invoice: {{invoice}} · next receipt: {{receipt}}",
       "numberRange": "Enter a whole number from {{min}} to {{max}}.",
       "reminders": "Due dates and reminders",
-      "remindersHint": "Reminders go to clients who have a portal account, on the channels they have switched on.",
       "dueDays": "Due after (days)",
       "dueDaysHint": "Used when an invoice has no due date.",
       "remindersEnabled": "Send fee reminders automatically",
@@ -3905,7 +3762,6 @@
       "overdueEvery": "Remind when overdue, every (days)",
       "overdueEveryHint": "0 switches overdue reminders off.",
       "invoiceDetails": "Details on invoices",
-      "invoiceDetailsHint": "Printed on invoices and receipts.",
       "businessName": "Name on invoices",
       "businessAddress": "Address",
       "taxLabel": "Tax ID label",
@@ -3914,7 +3770,6 @@
       "termsHint": "Printed at the bottom of every invoice.",
       "save": "Save settings",
       "categories": "Categories",
-      "categoriesHint": "Your own income and expense categories, beside the standard ones.",
       "categoryKind": "For",
       "categoryName": "Category name",
       "addCategory": "Add category",
@@ -4040,7 +3895,6 @@
       "editOwn": "Edit my profile",
       "refer": "Refer a case",
       "noDetails": "This advocate has not added practice details yet.",
-      "contactHint": "Shown as this advocate allows.",
       "contactHidden": "Not shared",
       "contactConnections": "Shared with connections only"
     },
@@ -4048,7 +3902,6 @@
       "title": "My network profile",
       "description": "What other advocates see about you. Clients never see this profile.",
       "sectionListing": "Directory listing",
-      "listingHint": "Listed profiles appear in advocate search.",
       "verification": "Professional verification:",
       "verificationHint": "Set by the platform after checking your enrolment. It cannot be changed here.",
       "uploadPhoto": "Upload photo",
@@ -4075,7 +3928,6 @@
       "add": "Add",
       "removeItem": "Remove {{item}}",
       "sectionContact": "Contact details",
-      "contactHint": "Choose who can see each detail. Hidden details are never sent to other advocates.",
       "phone": "Professional phone",
       "email": "Professional email",
       "accountFallback": "If empty, your account's is used: {{value}}",
@@ -4126,7 +3978,6 @@
       "title": "Refer a case",
       "description_page": "Share a matter with another advocate. They see the details now and the documents only after they accept.",
       "sectionAdvocate": "Advocate",
-      "advocateHint": "One of your connections, or any advocate listed in the directory.",
       "advocateRequired": "Choose the advocate you are referring this matter to.",
       "advocateUnavailable": "This advocate is not available.",
       "changeAdvocate": "Change",
@@ -4135,7 +3986,6 @@
       "noConnections": "You have no connections yet. Search the directory below.",
       "searchAdvocates": "Search the directory",
       "sectionMatter": "Matter",
-      "matterHint": "Share only what the other advocate needs to decide.",
       "linkedCase": "Case in your practice (optional)",
       "linkedCaseHint": "Links the referral to your case and lets you attach its documents. The other advocate never gets access to your case.",
       "matterTitle": "Title",
@@ -4148,7 +3998,6 @@
       "descriptionHint": "The facts, the stage of the matter and what help is needed.",
       "descriptionRequired": "Describe the matter in at least 10 characters.",
       "sectionDocuments": "Documents",
-      "documentsHint": "Up to {{max}} documents, {{size}} MB each. Copies are made for this referral.",
       "caseDocuments": "Documents of the case",
       "noCaseDocuments": "This case has no documents that can be shared.",
       "restrictedNote": "Restricted documents are never shared in a referral.",
@@ -4174,7 +4023,6 @@
       "consentSent": "You confirmed the client's consent on {{date}}.",
       "consentReceived": "The referring advocate confirmed the client's consent on {{date}}.",
       "documents": "Documents",
-      "documentsHint": "Stored privately for this referral. Every download is recorded.",
       "addDocument": "Add document",
       "filesLocked_one": "{{count}} document is attached. You can open it after you accept the referral.",
       "filesLocked_other": "{{count}} documents are attached. You can open them after you accept the referral.",
@@ -4185,7 +4033,6 @@
       "removeDocument": "Remove {{name}}",
       "copiesNote": "These are copies made for this referral. The receiving advocate has no access to the sender's case.",
       "history": "History",
-      "historyHint": "The complete record of this referral.",
       "from": "Referred by",
       "to": "Referred to",
       "actions": "Actions",
@@ -4320,7 +4167,6 @@
       "chamberHint": "A chamber group is for that chamber's members only.",
       "noChamber": "No chamber",
       "addMembers": "Add members",
-      "addMembersHint": "Pick advocates from your connections and chambers. They get an invitation.",
       "noContacts": "No advocates to add.",
       "selected_one": "{{count}} selected",
       "selected_other": "{{count}} selected",
@@ -4329,7 +4175,6 @@
       "closed": "Closed",
       "openChat": "Open chat",
       "photo": "Group photo",
-      "photoHint": "JPG, PNG or WebP.",
       "addPhoto": "Add photo",
       "changePhoto": "Change photo",
       "removePhoto": "Remove photo",
@@ -4337,13 +4182,10 @@
       "details": "Group details",
       "saved": "Group details saved.",
       "requests": "Join requests",
-      "requestsHint": "Advocates who asked to join this group.",
       "noRequests": "No join requests.",
       "approve": "Approve",
       "decline": "Decline",
       "invite": "Invite advocates",
-      "inviteHint": "Invited advocates join after they accept.",
-      "inviteChamberHint": "Only members of this chamber can be invited.",
       "inviteSubmit_one": "Invite {{count}}",
       "inviteSubmit_other": "Invite {{count}}",
       "invited_one": "{{count}} invitation sent.",
@@ -4363,8 +4205,6 @@
       "remove": "Remove",
       "removeConfirm": "Remove {{name}} from the group?",
       "leave": "Leave group",
-      "leaveHint": "You will stop receiving this group's messages.",
-      "ownerLeaveHint": "As the owner, make someone else the owner before you leave.",
       "leaveConfirm": "Leave this group?",
       "discoverTitle": "Find groups",
       "discoverDescription": "Public groups of advocates, and invitations you have received.",
@@ -4570,7 +4410,6 @@
     },
     "privacy": {
       "title": "Chat privacy",
-      "description": "Who sees when you were last online, read receipts and blocked people.",
       "lastSeen": "Who can see when I was last online",
       "visibility": {
         "everyone": "Everyone I can message",
@@ -4672,7 +4511,6 @@
   },
   "appearance": {
     "title": "Appearance",
-    "description": "Theme and reading size. Saved to your account so your other devices follow.",
     "theme": "Theme",
     "themeHint": "System follows your device's light or dark setting.",
     "themes": {
@@ -4682,7 +4520,9 @@
     },
     "languageHint": "Change the language under Profile, or with the language menu in the header.",
     "language": "Language",
-    "languageHintSaved": "Saved to your profile, so your other devices follow."
+    "languageHintSaved": "Saved to your profile, so your other devices follow.",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   },
   "search": {
     "trigger": "Search",
@@ -4744,13 +4584,11 @@
     "title": "Help and support",
     "description": "Short guides to {{app}} and how to reach us.",
     "topicsTitle": "Help topics",
-    "topicsDescription": "Open a topic to read more.",
     "supportTitle": "Contact support",
     "supportBody": "Write to us and include what you were doing. Never send passwords or one-time codes.",
     "noSupportEmail": "A support email has not been set up on this installation yet.",
     "noTickets": "Support requests inside the app are planned for a later phase.",
     "guidelinesTitle": "Community guidelines",
-    "guidelinesBody": "Keep community posts professional and never share client details, phone numbers, emails or CNR numbers.",
     "guidelinesLink": "Open the community",
     "topics": {
       "gettingStarted": {
@@ -4831,7 +4669,6 @@
     "doneTitle": "You are all set",
     "doneBody": "Every step is done. You can replay the guide from settings at any time.",
     "replayTitle": "Getting-started guide",
-    "replayDescription": "Show the setup checklist and the dashboard tour again.",
     "replay": "Replay the guide",
     "resume": "Resume the guide",
     "replayed": "The guide is back on your dashboard.",

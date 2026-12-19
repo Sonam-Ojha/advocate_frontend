@@ -13,7 +13,7 @@ export function FeatureMatrixPanel() {
   const query = useFeatureMatrix()
   return (
     <Card role="region" aria-labelledby="feature-matrix" data-testid="feature-matrix">
-      <CardHeader id="feature-matrix" title={t('adminControl.matrix.title')} description={t('adminControl.matrix.description')} />
+      <CardHeader id="feature-matrix" title={t('adminControl.matrix.title')} />
       <CardBody>
         {query.data ? (
           query.data.plans.length === 0 ? (

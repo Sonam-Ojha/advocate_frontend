@@ -8,7 +8,6 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 
 interface CardHeaderProps {
   title: ReactNode
-  description?: ReactNode
   /** Element rendered on the right (e.g. a button or menu). */
   action?: ReactNode
   /** Heading level for the title; defaults to h2. */
@@ -17,16 +16,14 @@ interface CardHeaderProps {
   className?: string
 }
 
-export function CardHeader({ title, description, action, as: Heading = 'h2', id, className }: CardHeaderProps) {
+/** The card's header bar: one height on every card, the title only (no subtitle) and an optional action on the right. */
+export function CardHeader({ title, action, as: Heading = 'h2', id, className }: CardHeaderProps) {
   return (
-    <div className={cn('flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6', className)}>
-      <div className="min-w-0">
-        <Heading id={id} className="text-base font-semibold text-foreground">
-          {title}
-        </Heading>
-        {description ? <p className="mt-1 text-sm text-muted">{description}</p> : null}
-      </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
+    <div className={cn('flex min-h-14 items-center justify-between gap-4 border-b border-border px-5 py-3 sm:px-6', className)}>
+      <Heading id={id} className="min-w-0 text-base font-semibold text-foreground">
+        {title}
+      </Heading>
+      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
     </div>
   )
 }

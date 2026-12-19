@@ -29,8 +29,9 @@ export function VerificationCard() {
 
   return (
     <Card role="region" aria-labelledby="verification-card-heading" data-testid="verification-card">
-      <CardHeader id="verification-card-heading" title={t('peopleAccount.verification.title')} description={t('peopleAccount.verification.manualNote')} />
+      <CardHeader id="verification-card-heading" title={t('peopleAccount.verification.title')} />
       <CardBody className="flex flex-col gap-4">
+        <p className="text-sm text-muted">{t('peopleAccount.verification.manualNote')}</p>
         {query.isPending ? (
           <SkeletonRows rows={2} avatar={false} label={t('ui.loading')} />
         ) : query.isError || !state ? (

@@ -125,14 +125,14 @@ export function ReferralFormPage() {
         ) : null}
 
         <Card>
-          <CardHeader title={t('referrals.form.sectionAdvocate')} description={t('referrals.form.advocateHint')} />
+          <CardHeader title={t('referrals.form.sectionAdvocate')} />
           <CardBody>
             <Recipient value={advocateUuid} onChange={setAdvocateUuid} error={errors.advocate} />
           </CardBody>
         </Card>
 
         <Card>
-          <CardHeader title={t('referrals.form.sectionMatter')} description={t('referrals.form.matterHint')} />
+          <CardHeader title={t('referrals.form.sectionMatter')} />
           <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {can('cases.manage') ? (
               <div className="sm:col-span-2">
@@ -165,7 +165,6 @@ export function ReferralFormPage() {
         <Card data-testid="referral-attachments">
           <CardHeader
             title={t('referrals.form.sectionDocuments')}
-            description={t('referrals.form.documentsHint', { max: MAX_FILES, size: documentsConfig.max_upload_mb })}
           />
           <CardBody className="flex flex-col gap-4">
             {fileError ? (

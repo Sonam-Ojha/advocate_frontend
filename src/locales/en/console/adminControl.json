@@ -31,7 +31,6 @@
     },
     "app": {
       "title": "App control",
-      "description": "Maintenance mode, registration and support contacts for the website and the mobile apps. App versions are in Settings.",
       "notice": "Changes reach the website and the apps within a minute. Turning maintenance on, raising a minimum version and closing registration ask for your password again.",
       "maintenance": {
         "title": "Maintenance mode",
@@ -82,7 +81,6 @@
     "matrix": {
       "tab": "By plan",
       "title": "Features by plan",
-      "description": "What each active plan includes (edited in the plan builder) and the plan overrides of the feature switches (edited above). Read-only.",
       "caption": "Plan entitlements and switch overrides",
       "entitlements": "Plan features",
       "switches": "Feature switches",
@@ -105,7 +103,6 @@
     },
     "campaigns": {
       "title": "Notification campaigns",
-      "description": "Send notifications to advocates and clients, now or at a set time, in English and Hindi.",
       "tabs": {
         "label": "Campaign sections",
         "campaigns": "Campaigns",
@@ -243,7 +240,6 @@
     },
     "integrations": {
       "title": "Integrations",
-      "description": "Payment, push, email, SMS and WhatsApp providers, and their credentials.",
       "notice": "Credentials are encrypted and never shown again after saving; you see only whether a value is set and its last four characters. A value set here takes the place of the server environment value. Every change asks for your password again.",
       "categories": {
         "payment": "Payments",

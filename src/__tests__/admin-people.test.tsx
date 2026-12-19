@@ -91,7 +91,14 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     expect(screen.getByText('MH/1234/2015')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Export CSV' })).toBeInTheDocument()
 
-    await userEvent.click(within(screen.getByRole('tablist', { name: 'Verification' })).getByRole('tab', { name: /Under review/ }))
+    await userEvent.click(within(screen.getByRole('group', { name: 'Verification' })).getByRole('button', { name: /Under review/ }))
+    // The filters are hidden until the Filters button opens them.
+    expect(document.getElementById('advocates-filters')).toHaveAttribute('inert')
+    const toggle = screen.getByRole('button', { name: 'Filters' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(document.getElementById('advocates-filters')).not.toHaveAttribute('inert')
     await userEvent.selectOptions(screen.getByLabelText('Access'), 'grace')
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search' }), 'MH/1234')
     await waitFor(() => {
@@ -107,10 +114,10 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     renderRoute('/admin/verification', adminUser(['advocates.view', 'verification.view']))
 
     expect(await screen.findByRole('link', { name: 'Meera Iyer' })).toBeInTheDocument()
-    expect(within(screen.getByRole('tablist', { name: 'Verification' })).getByRole('tab', { name: /Under review/ })).toHaveAttribute('aria-selected', 'true')
+    expect(within(screen.getByRole('group', { name: 'Verification' })).getByRole('button', { name: /Under review/ })).toHaveAttribute('aria-pressed', 'true')
     expect(calls(fetchMock, 'GET', '/admin/advocates').at(-1)!.url.searchParams.get('verification')).toBe('pending')
-    expect(screen.getByRole('tab', { name: 'Under review 1' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'All 4' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Under review 1' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'All 4' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Verification' })).not.toBeInTheDocument()
   })
 
@@ -155,7 +162,7 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     renderRoute('/admin/advocates/adv-1', adminUser(['advocates.view', 'advocates.edit', 'advocates.suspend']))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Meera Iyer' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'All advocates' })).toHaveAttribute('href', '/admin/advocates')
+    expect(screen.getByRole('link', { name: 'All advocates' })).toHaveAttribute('href', '/admin/users?tab=advocates')
     expect(within(screen.getByTestId('people-counts')).getByText('40')).toBeInTheDocument()
     expect(within(screen.getByTestId('sign-in-events')).getByText('Signed in')).toBeInTheDocument()
     expect(within(screen.getByTestId('admin-notes')).getByText('<b>Called the advocate</b>')).toBeInTheDocument()
@@ -293,7 +300,7 @@ describe('Super Admin people console (Phase 16, group A)', () => {
     mockApi(({ method, path }) => (method === 'GET' && path === '/admin/advocates' ? ok(paged([advocateRow()])) : undefined))
     await i18n.changeLanguage('hi')
     renderRoute('/admin/advocates', makeUser(['super_admin'], [], { locale: 'hi', admin: summary(['advocates.view']) }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Advocates' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Users' })).toBeInTheDocument()
     expect(within(await screen.findByRole('table')).getByText(i18n.t('peopleAccount.verificationStates.pending', { lng: 'en' }))).toBeInTheDocument()
   })
 })

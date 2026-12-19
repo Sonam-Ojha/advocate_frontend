@@ -46,8 +46,9 @@ describe('portal shell (sidebar + bottom navigation)', () => {
     expect(more).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('sends the old reserved admin "Users" page to the advocate module (Phase 16)', async () => {
-    const { router } = renderRoute('/admin/users', makeUser(['super_admin']))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/advocates'))
+  it('sends the old admin advocates page to the Users page, advocates tab', async () => {
+    const { router } = renderRoute('/admin/advocates', makeUser(['super_admin']))
+    await waitFor(() => expect(router.state.location.search).toBe('?tab=advocates'))
+    expect(router.state.location.pathname).toBe('/admin/users')
   })
 })

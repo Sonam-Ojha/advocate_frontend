@@ -586,7 +586,8 @@ describe('Super Admin: legal library', () => {
     renderRoute('/admin/ai/library', admin())
 
     const nav = await screen.findByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('link', { name: 'Legal library' })).toHaveAttribute('href', '/admin/ai/library')
+    expect(within(nav).getByRole('link', { name: 'AI' })).toHaveAttribute('href', '/admin/ai')
+    expect(await screen.findByRole('tab', { name: 'Legal library' })).toHaveAttribute('aria-selected', 'true')
     const note = screen.getByTestId('library-sources-note')
     expect(note).toHaveTextContent('only what has really been imported and checked')
     expect(note).toHaveTextContent('India Code does not allow its act texts to be copied without written permission')

@@ -20,7 +20,7 @@ interface TabsProps<T extends string> {
 }
 
 /**
- * Underlined tab list (WAI-ARIA tabs: arrow keys move between tabs). Render
+ * Pill tab list on a white bar; the selected tab sits on a soft grey pill (WAI-ARIA tabs: arrow keys move between tabs). Render
  * the active panel with `<TabPanel>` using the same id prefix.
  */
 export function Tabs<T extends string>({ label, value, items, onChange, className }: TabsProps<T>) {
@@ -52,7 +52,7 @@ export function Tabs<T extends string>({ label, value, items, onChange, classNam
   }
 
   return (
-    <div ref={listRef} role="tablist" aria-label={label} className={cn('flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', className)}>
+    <div ref={listRef} role="tablist" aria-label={label} className={cn('flex w-fit max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-card border border-border bg-surface p-1.5 shadow-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', className)}>
       {items.map((item, index) => {
         const selected = item.value === value
         const Icon = item.icon
@@ -71,9 +71,9 @@ export function Tabs<T extends string>({ label, value, items, onChange, classNam
             onClick={() => onChange(item.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              '-mb-px flex h-12 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-[15px]',
+              'flex h-10 shrink-0 items-center gap-2 rounded-control px-4 text-sm whitespace-nowrap transition-colors sm:px-5',
               'focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none',
-              selected ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-foreground',
+              selected ? 'bg-console font-semibold text-foreground' : 'font-medium text-muted hover:text-foreground',
             )}
           >
             {Icon ? <Icon aria-hidden="true" className="size-4.5 shrink-0" /> : null}

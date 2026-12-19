@@ -41,7 +41,6 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
   complimentary: ['view', 'create', 'edit'],
   ai: ['view', 'edit'],
   support: ['view', 'edit'],
-  feedback: ['view', 'edit'],
   legal: ['view', 'create', 'edit', 'approve'],
   courts: ['view', 'create', 'edit'],
   cms: ['view', 'edit', 'approve'],

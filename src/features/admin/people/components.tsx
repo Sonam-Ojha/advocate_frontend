@@ -182,7 +182,7 @@ export function SignInHistoryCard({ events }: { events: SignInEvent[] }) {
   const label = useLabel()
   return (
     <Card role="region" aria-labelledby="people-sign-ins">
-      <CardHeader id="people-sign-ins" title={t('adminPeople.detail.signIns')} description={t('adminPeople.detail.signInsHelp')} />
+      <CardHeader id="people-sign-ins" title={t('adminPeople.detail.signIns')} />
       <CardBody>
         {events.length === 0 ? (
           <EmptyState icon={LogIn} title={t('adminPeople.detail.noSignIns')} as="h3" className="py-6" />
@@ -223,7 +223,7 @@ export function NotesCard({ notes, path, canAdd }: { notes: AdminNote[]; path: s
   }
   return (
     <Card role="region" aria-labelledby="people-notes">
-      <CardHeader id="people-notes" title={t('adminPeople.detail.notes')} description={t('adminPeople.detail.notesHelp')} />
+      <CardHeader id="people-notes" title={t('adminPeople.detail.notes')} />
       <CardBody className="flex flex-col gap-4">
         {canAdd ? (
           <form onSubmit={submit} className="flex flex-col gap-3" noValidate data-testid="note-form">
@@ -268,7 +268,7 @@ export function AuditCard({ entries }: { entries: PersonAuditEntry[] }) {
   }
   return (
     <Card role="region" aria-labelledby="people-audit">
-      <CardHeader id="people-audit" title={t('adminPeople.detail.audit')} description={t('adminPeople.detail.auditHelp')} />
+      <CardHeader id="people-audit" title={t('adminPeople.detail.audit')} />
       <CardBody>
         {entries.length === 0 ? (
           <EmptyState icon={History} title={t('adminPeople.detail.noAudit')} as="h3" className="py-6" />

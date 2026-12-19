@@ -76,7 +76,6 @@ export function HearingsPage() {
                 {t('hearings.needsOutcome.title', { count: overdue.data.pagination.total })}
               </span>
             }
-            description={t('hearings.needsOutcome.description')}
             action={
               overdue.data.pagination.total > overdue.data.items.length ? (
                 <Button variant="ghost" size="sm" onClick={() => update({ view: 'list', scope: 'overdue', page: null })}>

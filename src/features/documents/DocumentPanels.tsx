@@ -64,7 +64,7 @@ export function DocumentEditPanel({ detail, folders, readOnly }: { detail: Docum
 
   return (
     <Card>
-      <CardHeader title={t('documents.detail.details')} description={t('documents.detail.detailsHint')} />
+      <CardHeader title={t('documents.detail.details')} />
       <CardBody>
         <form
           className="flex flex-col gap-4"
@@ -126,7 +126,6 @@ export function DocumentTextPanel({ detail, readOnly }: { detail: DocumentDetail
     <Card data-testid="document-text">
       <CardHeader
         title={t('documents.text.title')}
-        description={t('documents.text.description')}
         action={<TextStatusBadge status={text.status} />}
       />
       <CardBody className="flex flex-col gap-3">
@@ -179,7 +178,7 @@ export function SharePanel({ detail, readOnly }: { detail: DocumentDetail; readO
 
   return (
     <Card data-testid="share-panel">
-      <CardHeader title={t('documents.share.title')} description={t('documents.share.description')} />
+      <CardHeader title={t('documents.share.title')} />
       <CardBody className="flex flex-col gap-4">
         {blocked ? <Alert tone="warning">{blocked}</Alert> : null}
         {detail.case_clients.length === 0 ? (
@@ -244,7 +243,6 @@ export function VersionsPanel({ detail, readOnly }: { detail: DocumentDetail; re
     <Card data-testid="versions-panel">
       <CardHeader
         title={t('documents.versions.title')}
-        description={t('documents.versions.description')}
         action={
           readOnly ? undefined : (
             <label htmlFor={inputId} className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-control border border-border bg-surface px-3 text-sm font-medium text-foreground shadow-card hover:bg-surface-muted focus-within:ring-2 focus-within:ring-primary/30">
@@ -341,7 +339,7 @@ export function ActivityPanel({ uuid }: { uuid: string }) {
 
   return (
     <Card data-testid="activity-panel">
-      <CardHeader title={t('documents.activity.title')} description={t('documents.activity.description')} />
+      <CardHeader title={t('documents.activity.title')} />
       <CardBody className="flex flex-col gap-4">
         {!data ? (
           <QueryState inline isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

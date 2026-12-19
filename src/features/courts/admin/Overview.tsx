@@ -18,7 +18,7 @@ export function CourtOverview() {
     <div className="flex flex-col gap-6" data-testid="courts-overview">
       {!data.feature_enabled ? <Alert tone="warning">{t('adminCourts.overview.disabled')}</Alert> : null}
       <Card>
-        <CardHeader title={t('adminCourts.overview.sourceTitle')} description={t('adminCourts.overview.sourceDescription')} />
+        <CardHeader title={t('adminCourts.overview.sourceTitle')} />
         <CardBody className="flex flex-col gap-3">
           {data.provider ? (
             <p className="flex flex-wrap items-center gap-2 text-sm text-foreground">
@@ -47,7 +47,7 @@ export function CourtOverview() {
       </div>
 
       <Card>
-        <CardHeader title={t('adminCourts.overview.officialTitle')} description={t('adminCourts.overview.officialDescription')} />
+        <CardHeader title={t('adminCourts.overview.officialTitle')} />
         <CardBody>
           <ul className="flex flex-col gap-1.5 text-sm break-all text-foreground">
             {official.cnr_search_url ? <li>{t('adminCourts.overview.cnrSearch', { url: official.cnr_search_url })}</li> : null}

@@ -64,7 +64,6 @@ export function GroupInfoPage() {
       </div>
     )
   const me = user?.uuid ?? null
-  const role = data.group.my_role
   const admin = data.can.manage
 
   return (
@@ -109,7 +108,7 @@ export function GroupInfoPage() {
         </div>
         <div className="flex flex-col gap-6">
           <MembersCard data={data} me={me} />
-          <LeaveCard uuid={uuid} owner={role === 'owner'} />
+          <LeaveCard uuid={uuid} />
         </div>
       </div>
     </div>
@@ -136,7 +135,7 @@ function PhotoCard({ data }: { data: ConversationDetail }) {
   const error = errorText(upload.error ?? remove.error, t) ?? fieldErrors(upload.error).photo
   return (
     <Card>
-      <CardHeader title={t('chat.groups.photo')} description={t('chat.groups.photoHint')} />
+      <CardHeader title={t('chat.groups.photo')} />
       <CardBody className="flex flex-wrap items-center gap-3">
         <ChatAvatar initials={data.initials} size="lg" group={data.group} groupUuid={data.uuid} />
         <input
@@ -245,7 +244,7 @@ function RequestsCard({ uuid }: { uuid: string }) {
   const items = (requests.data?.items ?? []).filter((item) => item.type === 'request')
   return (
     <Card>
-      <CardHeader title={t('chat.groups.requests')} description={t('chat.groups.requestsHint')} />
+      <CardHeader title={t('chat.groups.requests')} />
       <CardBody>
         {requests.isPending ? (
           <SkeletonRows rows={2} label={t('chat.loading')} />
@@ -293,7 +292,7 @@ function InviteCard({ data }: { data: ConversationDetail }) {
   const options = (contacts.data?.items ?? []).filter((contact) => contact.role === 'advocate' && !memberIds.has(contact.uuid))
   return (
     <Card>
-      <CardHeader title={t('chat.groups.invite')} description={data.group?.chamber ? t('chat.groups.inviteChamberHint') : t('chat.groups.inviteHint')} />
+      <CardHeader title={t('chat.groups.invite')} />
       <CardBody className="flex flex-col gap-3">
         <Input label={t('chat.newChat.search')} hideLabel type="search" placeholder={t('chat.newChat.search')} value={q} onChange={(event) => setQ(event.target.value)} />
         {options.length === 0 ? (
@@ -410,14 +409,14 @@ function MembersCard({ data, me }: { data: ConversationDetail; me: string | null
   )
 }
 
-function LeaveCard({ uuid, owner }: { uuid: string; owner: boolean }) {
+function LeaveCard({ uuid }: { uuid: string }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { leave } = useMemberActions(uuid)
   const toast = useToast()
   return (
     <Card>
-      <CardHeader title={t('chat.groups.leave')} description={owner ? t('chat.groups.ownerLeaveHint') : t('chat.groups.leaveHint')} />
+      <CardHeader title={t('chat.groups.leave')} />
       <CardBody className="flex flex-col gap-3">
         {errorText(leave.error, t) ? (
           <Alert tone="danger" role="alert">

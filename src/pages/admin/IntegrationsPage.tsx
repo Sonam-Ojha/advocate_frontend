@@ -20,7 +20,7 @@ export function IntegrationsPage() {
   const query = useIntegrations()
   return (
     <div className="flex flex-col gap-6" data-testid="integrations">
-      <PageHeader title={t('adminControl.integrations.title')} description={t('adminControl.integrations.description')} />
+      <PageHeader title={t('adminControl.integrations.title')} />
       <Alert tone="info">
         <span className="flex items-start gap-2">
           <KeyRound size={16} aria-hidden className="mt-0.5 shrink-0" />
@@ -79,7 +79,6 @@ function IntegrationCard({ item }: { item: Integration }) {
       <CardHeader
         id={headingId}
         title={categoryName}
-        description={t(`${i}.about.${item.category}`)}
         action={
           item.channel_active === null ? undefined : (
             <Badge tone={!item.channel_active ? 'neutral' : item.development_only ? 'warning' : 'success'} data-testid="channel-state">

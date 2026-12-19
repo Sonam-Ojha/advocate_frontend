@@ -28,7 +28,7 @@ export function BillingSettingsAdminPage() {
   const reminders = useReminderSettings()
   return (
     <div className="flex flex-col gap-6" data-testid="billing-settings">
-      <PageHeader title={t('adminPayments.settings.title')} description={t('adminPayments.settings.description')} />
+      <PageHeader title={t('adminPayments.settings.title')} />
       {invoices.data ? (
         <InvoiceSettingsCard key={`invoices-${invoices.data.updated_at ?? 'new'}`} settings={invoices.data} />
       ) : (
@@ -72,7 +72,7 @@ function InvoiceSettingsCard({ settings }: { settings: InvoiceSettings }) {
         </Alert>
       ) : null}
       {!editable ? <Alert tone="info">{t('adminPayments.settings.readOnly')}</Alert> : null}
-      <FormSection id="billing-business" title={t('adminPayments.settings.businessTitle')} description={t('adminPayments.settings.businessHelp')}>
+      <FormSection id="billing-business" title={t('adminPayments.settings.businessTitle')}>
         <Input label={t('adminPayments.settings.sellerName')} value={form.seller_name} maxLength={160} disabled={!editable} onChange={(e) => set('seller_name', e.target.value)} error={error('seller_name')} />
         <Input label={t('adminPayments.settings.sellerState')} value={form.seller_state} maxLength={80} disabled={!editable} onChange={(e) => set('seller_state', e.target.value)} error={error('seller_state')} />
         <Textarea
@@ -104,7 +104,7 @@ function InvoiceSettingsCard({ settings }: { settings: InvoiceSettings }) {
           error={error('invoice_prefix')}
         />
       </FormSection>
-      <FormSection id="billing-tax" title={t('adminPayments.settings.taxTitle')} description={t('adminPayments.settings.taxHelp')}>
+      <FormSection id="billing-tax" title={t('adminPayments.settings.taxTitle')}>
         <Input label={t('adminPayments.settings.taxLabel')} value={form.tax_label} maxLength={40} disabled={!editable} onChange={(e) => set('tax_label', e.target.value)} hint={t('adminPayments.settings.taxLabelHint')} error={error('tax_label')} />
         <Input
           label={t('adminPayments.settings.taxPercent')}
@@ -240,7 +240,7 @@ function ReminderSettingsCard({ settings }: { settings: ReminderSettings }) {
         </Alert>
       ) : null}
       {!settings.enforcement_enabled ? <Alert tone="info">{t('adminPayments.settings.remindersOff')}</Alert> : null}
-      <FormSection id="billing-reminders" title={t('adminPayments.settings.remindersTitle')} description={t('adminPayments.settings.remindersHelp')}>
+      <FormSection id="billing-reminders" title={t('adminPayments.settings.remindersTitle')}>
         <DayChips
           testId="reminder-days"
           label={t('adminPayments.settings.beforeDays')}
@@ -269,7 +269,7 @@ function ReminderSettingsCard({ settings }: { settings: ReminderSettings }) {
         {firstError('after_expiry_days') ? <p className="text-xs text-danger-strong sm:col-span-2">{firstError('after_expiry_days')}</p> : null}
         <p className="text-xs text-muted sm:col-span-2">{t('adminPayments.settings.afterDaysHelp')}</p>
       </FormSection>
-      <FormSection id="billing-channels" title={t('adminPayments.settings.channelsTitle')} description={t('adminPayments.settings.channelsHelp')} columns={1}>
+      <FormSection id="billing-channels" title={t('adminPayments.settings.channelsTitle')} columns={1}>
         <ul className="flex flex-col divide-y divide-border" data-testid="reminder-channels">
           {REMINDER_CHANNELS.map((channel) => (
             <li key={channel} className="flex flex-col gap-1 py-2">

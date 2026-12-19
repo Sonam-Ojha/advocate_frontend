@@ -2,7 +2,7 @@ import { paths } from '@/routes/paths'
 
 /** One result of `GET /admin/search` (account-level data only, contact details masked by the server). */
 export interface AdminSearchResult {
-  type: 'advocate' | 'client' | 'ticket' | 'feedback' | 'admin'
+  type: 'advocate' | 'client' | 'ticket' | 'admin'
   uuid: string
   title: string
   subtitle: string | null
@@ -16,8 +16,6 @@ export function adminResultHref(result: AdminSearchResult): string {
       return paths.admin.client(result.uuid)
     case 'ticket':
       return paths.admin.supportTicket(result.uuid)
-    case 'feedback':
-      return paths.admin.feedbackItem(result.uuid)
     case 'admin':
       return paths.admin.admins
   }

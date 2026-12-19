@@ -259,7 +259,7 @@ function PlanForm({ plan, options, onClose }: { plan: AdminBillingPlan | null; o
           </Card>
 
           <Card role="region" aria-labelledby="plan-features-heading">
-            <CardHeader id="plan-features-heading" title={t('adminBilling.plans.featuresTitle')} description={t('adminBilling.plans.featuresDescription')} />
+            <CardHeader id="plan-features-heading" title={t('adminBilling.plans.featuresTitle')} />
             <CardBody className="flex flex-col gap-4">
               <fieldset className="flex flex-col gap-2">
                 <legend className="sr-only">{t('adminBilling.plans.featuresTitle')}</legend>

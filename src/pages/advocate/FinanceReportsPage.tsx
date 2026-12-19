@@ -137,7 +137,6 @@ function Report({ report }: { report: FinanceReport }) {
       <Card>
         <CardHeader
           title={t('finance.reports.summaryTitle')}
-          description={`${formatDate(summary.from, language)} – ${formatDate(summary.to, language)}`}
         />
         <CardBody className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 lg:grid-cols-4" data-testid="report-summary">
           <Figure label={t('finance.dashboard.totalIncome')} value={money(summary.income_minor)} tone="success" testId="report-income" />
@@ -149,7 +148,7 @@ function Report({ report }: { report: FinanceReport }) {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader title={t('finance.reports.incomeTitle')} description={t('finance.reports.incomeHint', { count: summary.payments_count })} />
+          <CardHeader title={t('finance.reports.incomeTitle')} />
           <CardBody className="flex flex-col gap-6">
             <CategoryDonut
               title={t('finance.charts.incomeCategoriesTitle')}
@@ -227,7 +226,7 @@ function Report({ report }: { report: FinanceReport }) {
       </Card>
 
       <Card className="overflow-hidden">
-        <CardHeader title={t('finance.dashboard.casesTitle')} description={t('finance.reports.casesHint')} />
+        <CardHeader title={t('finance.dashboard.casesTitle')} />
         {report.cases.length === 0 ? (
           <EmptyState icon={FileText} tone="neutral" title={t('finance.dashboard.casesEmpty')} />
         ) : (

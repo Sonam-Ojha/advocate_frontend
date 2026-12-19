@@ -103,7 +103,7 @@ export function HearingDetailPage() {
 
         <div className="flex flex-col gap-6">
           <Card data-testid="hearing-chain">
-            <CardHeader title={t('hearings.detail.chain')} description={t('hearings.detail.chainHint')} />
+            <CardHeader title={t('hearings.detail.chain')} />
             <CardBody className="flex flex-col gap-3">
               <ChainLink label={t('hearings.detail.previous')} link={hearing.previous} icon="previous" />
               <ChainLink label={t('hearings.detail.next')} link={hearing.next} icon="next" />

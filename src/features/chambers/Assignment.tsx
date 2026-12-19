@@ -23,7 +23,6 @@ export function CaseTeamCard({ record }: { record: LegalCase }) {
     <Card data-testid="case-team">
       <CardHeader
         title={t('chambers.assign.caseTeam')}
-        description={t('chambers.assign.caseTeamHint')}
         action={
           canAssign && !record.archived && !editing ? (
             <Button variant="ghost" size="sm" icon={Pencil} onClick={() => setEditing(true)}>
@@ -156,7 +155,6 @@ export function ClientAdvocateCard({ clientUuid, advocate, archived }: { clientU
     <Card data-testid="client-advocate">
       <CardHeader
         title={t('chambers.assign.clientAdvocate')}
-        description={t('chambers.assign.clientAdvocateHint')}
         action={
           canAssign && !archived && !editing ? (
             <Button

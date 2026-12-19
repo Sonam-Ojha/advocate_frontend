@@ -3,27 +3,7 @@ import { CalendarClock, Gift, Infinity as InfinityIcon, MoreHorizontal, RotateCc
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import {
-  Button,
-  Card,
-  CardBody,
-  CardHeader,
-  EmptyState,
-  FilterBar,
-  IconButton,
-  Menu,
-  PageHeader,
-  Pagination,
-  QueryStates,
-  SearchField,
-  Select,
-  StatCard,
-  Table,
-  useToast,
-  Badge,
-  type TableColumn,
-  type Tone,
-} from '@/components/ui'
+import { Button, Card, CardBody, CardHeader, EmptyState, FilterBar, IconButton, Menu, PageHeader, Pagination, QueryStates, SearchField, Select, StatCard, Table, useToast, Badge, type TableColumn, type Tone, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { AccountPicker } from '@/features/admin/platform/AccountPicker'
 import { platformKeys, useComplimentaryList, useComplimentaryStats } from '@/features/admin/platform/queries'
@@ -46,6 +26,7 @@ type Action = { panel: AccessPanel; advocate: { uuid: string; name: string }; ro
  * Account-level data only.
  */
 export function ComplimentaryPage() {
+  const filterPanel = useFilterPanel('complimentary-page-filters')
   const { t, i18n } = useTranslation()
   const { can } = useAdminAccess()
   const navigate = useNavigate()
@@ -155,19 +136,21 @@ export function ComplimentaryPage() {
     <div className="flex flex-col gap-6" data-testid="admin-complimentary">
       <PageHeader
         title={t('adminComplimentary.title')}
-        description={t('adminComplimentary.description')}
         actions={
-          can('complimentary.create') ? (
-            <Button
-              icon={Gift}
-              onClick={() => {
-                setAction(null)
-                setGranting(true)
-              }}
-            >
-              {t('adminComplimentary.grant')}
-            </Button>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can('complimentary.create') ? (
+              <Button
+                icon={Gift}
+                onClick={() => {
+                  setAction(null)
+                  setGranting(true)
+                }}
+              >
+                {t('adminComplimentary.grant')}
+              </Button>
+            ) : null}
+          </>
         }
       />
 
@@ -196,37 +179,39 @@ export function ComplimentaryPage() {
       {granting ? <GrantPicker onPick={(account) => open({ panel: 'grant', advocate: { uuid: account.uuid, name: account.name }, row: null })} onCancel={() => setGranting(false)} /> : null}
       {action ? <ActionPanel key={`${action.panel}-${action.advocate.uuid}-${action.row?.uuid ?? ''}`} action={action} onClose={() => setAction(null)} /> : null}
 
-      <FilterBar label={t('adminComplimentary.filters')}>
-        <SearchField
-          label={t('adminComplimentary.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminComplimentary.searchPlaceholder')}
-          onChange={reset(setSearch)}
-          className="sm:col-span-2 lg:w-80"
-        />
-        <Select label={t('adminComplimentary.table.status')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
-          <option value="">{t('adminConsole.anyStatus')}</option>
-          {COMPLIMENTARY_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminComplimentary.statuses.${value}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminComplimentary.type')} value={type} onChange={(e) => reset(setType)(e.target.value)}>
-          <option value="">{t('adminComplimentary.anyType')}</option>
-          <option value="lifetime">{t('adminBilling.complimentary.lifetime')}</option>
-          <option value="temporary">{t('adminBilling.complimentary.temporary')}</option>
-        </Select>
-        <Select label={t('adminComplimentary.expiring')} value={expiring} onChange={(e) => reset(setExpiring)(e.target.value)}>
-          <option value="">{t('adminComplimentary.anyExpiry')}</option>
-          {EXPIRING.map((value) => (
-            <option key={value} value={value}>
-              {t('adminComplimentary.expiringWithin', { value })}
-            </option>
-          ))}
-        </Select>
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminComplimentary.filters')}>
+          <SearchField
+            label={t('adminComplimentary.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminComplimentary.searchPlaceholder')}
+            onChange={reset(setSearch)}
+            className="sm:col-span-2 lg:w-80"
+          />
+          <Select label={t('adminComplimentary.table.status')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
+            <option value="">{t('adminConsole.anyStatus')}</option>
+            {COMPLIMENTARY_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminComplimentary.statuses.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('adminComplimentary.type')} value={type} onChange={(e) => reset(setType)(e.target.value)}>
+            <option value="">{t('adminComplimentary.anyType')}</option>
+            <option value="lifetime">{t('adminBilling.complimentary.lifetime')}</option>
+            <option value="temporary">{t('adminBilling.complimentary.temporary')}</option>
+          </Select>
+          <Select label={t('adminComplimentary.expiring')} value={expiring} onChange={(e) => reset(setExpiring)(e.target.value)}>
+            <option value="">{t('adminComplimentary.anyExpiry')}</option>
+            {EXPIRING.map((value) => (
+              <option key={value} value={value}>
+                {t('adminComplimentary.expiringWithin', { value })}
+              </option>
+            ))}
+          </Select>
+        </FilterBar>
+      )}
 
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
@@ -261,7 +246,6 @@ function GrantPicker({ onPick, onCancel }: { onPick: (account: PickedAccount) =>
       <CardHeader
         id="complimentary-grant-heading"
         title={t('adminComplimentary.grantTitle')}
-        description={t('adminComplimentary.grantHelp')}
         action={<IconButton icon={X} label={t('ui.close')} onClick={onCancel} />}
       />
       <CardBody>

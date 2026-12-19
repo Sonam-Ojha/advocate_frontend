@@ -39,17 +39,16 @@ describe('theme (D1)', () => {
     expect(document.documentElement.style.colorScheme).toBe('dark')
   })
 
-  it('saves the theme to the account from the account menu', async () => {
+  it('saves the theme to the account from the header button', async () => {
     const fetchMock = mockApi(({ method, path, body }) => {
       if (method === 'PATCH' && path === '/account/preferences') return ok({ ...(body as object) })
       if (path === '/dashboard/advocate') return { status: 500, body: { success: false, message: 'x' } }
       return undefined
     })
     renderRoute('/advocate/help', makeUser(['advocate'], ['portal.advocate.access']))
-    await userEvent.click(await screen.findByRole('button', { name: 'Account menu' }))
-    const menu = screen.getByTestId('appearance-menu')
-    await userEvent.click(within(within(menu).getByRole('radiogroup', { name: 'Theme' })).getByRole('radio', { name: 'Dark' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Switch to dark mode' }))
     expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument()
     await waitFor(() => expect(calls(fetchMock, 'PATCH', '/account/preferences')).toHaveLength(1))
     expect(JSON.parse(String(calls(fetchMock, 'PATCH', '/account/preferences')[0].init?.body))).toEqual({ theme: 'dark' })
   })

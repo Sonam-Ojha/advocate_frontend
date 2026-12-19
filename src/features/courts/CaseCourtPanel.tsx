@@ -129,7 +129,6 @@ function StatusCard({ record }: { record: CaseCourtRecord }) {
     <Card data-testid="court-status-card">
       <CardHeader
         title={t('courts.record.statusTitle')}
-        description={t('courts.record.statusDescription')}
         action={
           record.can_manage && !editing ? (
             <Button variant="secondary" size="sm" icon={Pencil} onClick={() => setEditing(true)}>
@@ -243,7 +242,6 @@ function CauseListCard({ record }: { record: CaseCourtRecord }) {
     <Card data-testid="cause-list-card">
       <CardHeader
         title={t('courts.causeList.caseTitle')}
-        description={t('courts.causeList.caseDescription')}
         action={
           record.can_manage && !adding ? (
             <Button variant="secondary" size="sm" icon={Plus} onClick={() => setAdding(true)}>
@@ -372,7 +370,6 @@ function EntriesCard({ record, kind }: { record: CaseCourtRecord; kind: CourtEnt
     <Card data-testid={`court-${copy}-card`}>
       <CardHeader
         title={t(`courts.${copy}.title`)}
-        description={t(`courts.${copy}.description`)}
         action={
           record.can_manage && open !== 'new' ? (
             <Button variant="secondary" size="sm" icon={Plus} onClick={() => setOpen('new')}>

@@ -90,7 +90,6 @@ export function ProviderHealthCard() {
       <CardHeader
         id="ai-health-heading"
         title={t('adminAiExtra.health.title')}
-        description={t('adminAiExtra.health.description')}
         action={
           <Select
             label={t('adminAiExtra.health.range')}

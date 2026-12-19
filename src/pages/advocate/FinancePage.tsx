@@ -129,13 +129,13 @@ function Dashboard({
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card role="region" aria-labelledby="finance-monthly" className="min-w-0 xl:col-span-2">
-          <CardHeader id="finance-monthly" title={t('finance.dashboard.monthlyTitle')} description={t('finance.dashboard.monthlyDescription')} />
+          <CardHeader id="finance-monthly" title={t('finance.dashboard.monthlyTitle')} />
           <CardBody>
             <MonthlyChart months={data.monthly} currency={summary.currency} />
           </CardBody>
         </Card>
         <Card role="region" aria-labelledby="finance-expense-categories" className="min-w-0">
-          <CardHeader id="finance-expense-categories" title={t('finance.charts.expenseCategoriesTitle')} description={range} />
+          <CardHeader id="finance-expense-categories" title={t('finance.charts.expenseCategoriesTitle')} />
           <CardBody>
             <CategoryDonut
               title={t('finance.charts.expenseCategoriesTitle')}
@@ -154,7 +154,6 @@ function Dashboard({
           <CardHeader
             id="finance-cases"
             title={t('finance.dashboard.casesTitle')}
-            description={t('finance.dashboard.casesDescription')}
             action={
               <Link to={paths.advocate.financeReports()} className="text-sm font-medium text-primary hover:underline">
                 {t('finance.dashboard.fullReport')}
@@ -184,7 +183,7 @@ function Dashboard({
         <Card role="region" aria-labelledby="finance-recent" className="overflow-hidden">
           <CardHeader id="finance-recent" title={t('finance.dashboard.recentTitle')} />
           {data.recent.length === 0 ? (
-            <EmptyState icon={IndianRupee} tone="neutral" title={t('finance.dashboard.recentEmpty')} description={t('finance.dashboard.recentEmptyHint')} />
+            <EmptyState icon={IndianRupee} tone="neutral" title={t('finance.dashboard.recentEmpty')} />
           ) : (
             <ul className="mt-4 divide-y divide-border border-t border-border" data-testid="finance-recent-list">
               {data.recent.map((row) => (

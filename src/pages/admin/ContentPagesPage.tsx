@@ -90,7 +90,7 @@ export function ContentPagesPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-pages">
-      <PageHeader title={t('adminContent.pages.title')} description={t('adminContent.pages.description')} />
+      <PageHeader title={t('adminContent.pages.title')} />
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
       ) : (

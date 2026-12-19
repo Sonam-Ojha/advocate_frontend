@@ -4,11 +4,13 @@ import { env } from '@/config/env'
 import { makeUser, renderRoute } from '@/test/utils'
 
 describe('routing, layouts and guards', () => {
-  it('renders the public website with the public layout', async () => {
-    const { container } = renderRoute('/')
+  it('opens on sign-in: no landing page', async () => {
+    const { router, container } = renderRoute('/')
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Welcome back' })).toBeInTheDocument()
+    expect(container.querySelector('[data-layout="auth"]')).not.toBeNull()
     // The product name comes from configuration (VITE_APP_NAME), never a fixed string.
-    expect(await screen.findByRole('heading', { level: 1, name: env.appName })).toBeInTheDocument()
-    expect(container.querySelector('[data-layout="public"]')).not.toBeNull()
+    expect(screen.getAllByText(env.appName).length).toBeGreaterThan(0)
   })
 
   it('redirects signed-out visitors from a portal to sign-in, keeping the target', async () => {
@@ -35,9 +37,10 @@ describe('routing, layouts and guards', () => {
     ['client', '/client'],
     ['advocate', '/client/cases/case-1'],
     [null, '/client-app'],
-  ] as const)('sends a %s opening %s home, never to a client portal', async (role, path) => {
+  ] as const)('sends a %s opening %s away, never to a client portal', async (role, path) => {
     const { router, container } = renderRoute(path, role ? makeUser([role]) : undefined)
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    // Home is sign-in now; an advocate goes on from there to their own portal.
+    await waitFor(() => expect(router.state.location.pathname).toBe(role === 'advocate' ? '/advocate' : '/login'))
     expect(container.querySelector('[data-layout="portal-client"]')).toBeNull()
   })
 

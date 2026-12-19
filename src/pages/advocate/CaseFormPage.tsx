@@ -175,7 +175,7 @@ function CaseForm({ record, initialClients = [] }: { record?: LegalCase; initial
       </Card>
 
       <Card>
-        <CardHeader title={t('practice.cases.sectionClients')} description={t('practice.cases.clientsHint')} />
+        <CardHeader title={t('practice.cases.sectionClients')} />
         <CardBody>
           <ClientPicker value={clients} onChange={setClients} error={clientError} />
           <div className="mt-3">
@@ -213,7 +213,7 @@ function CaseForm({ record, initialClients = [] }: { record?: LegalCase; initial
       </Card>
 
       <Card>
-        <CardHeader title={t('practice.cases.sectionActs')} description={t('practice.cases.actsHint')} />
+        <CardHeader title={t('practice.cases.sectionActs')} />
         <CardBody className="flex flex-col gap-3">
           {acts.map((act, index) => (
             <div key={index} className="grid grid-cols-1 gap-3 rounded-control border border-border p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] sm:items-end">
@@ -247,7 +247,7 @@ function CaseForm({ record, initialClients = [] }: { record?: LegalCase; initial
       </Card>
 
       <Card>
-        <CardHeader title={t('practice.cases.descriptionLabel')} description={t('practice.cases.descriptionHint')} />
+        <CardHeader title={t('practice.cases.descriptionLabel')} />
         <CardBody>
           <Textarea label={t('practice.cases.descriptionLabel')} hideLabel rows={5} {...bind('description')} />
         </CardBody>

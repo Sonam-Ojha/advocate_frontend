@@ -127,7 +127,7 @@ function CampaignView({ campaign }: { campaign: CampaignDetail }) {
       {campaign.status === 'draft' ? (
         can('notifications.send') ? (
           <Card role="region" aria-labelledby="campaign-send" data-testid="campaign-send">
-            <CardHeader id="campaign-send" title={t(`${c}.send.title`)} description={t(`${c}.send.help`)} />
+            <CardHeader id="campaign-send" title={t(`${c}.send.title`)} />
             <CardBody className="flex flex-col gap-4">
               <SegmentedControl
                 label={t(`${c}.send.title`)}

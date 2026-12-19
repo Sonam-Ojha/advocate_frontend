@@ -85,7 +85,7 @@ export function TimelinePanel({ caseUuid, readOnly }: { caseUuid: string; readOn
       {!readOnly ? (
         open ? (
           <Card>
-            <CardHeader title={t('practice.timeline.addEvent')} description={t('practice.timeline.addHint')} />
+            <CardHeader title={t('practice.timeline.addEvent')} />
             <CardBody>
               <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                 {message ? (
@@ -132,7 +132,7 @@ export function TimelinePanel({ caseUuid, readOnly }: { caseUuid: string; readOn
       <QueryState isPending={timeline.isPending} isError={timeline.isError} error={timeline.error} onRetry={() => void timeline.refetch()} />
       {timeline.data ? (
         <Card>
-          <CardHeader title={t('practice.timeline.title')} description={t('practice.timeline.description')} />
+          <CardHeader title={t('practice.timeline.title')} />
           <CardBody>
             {timeline.data.items.length === 0 ? (
               <EmptyState icon={History} title={t('practice.timeline.emptyTitle')} as="h3" />

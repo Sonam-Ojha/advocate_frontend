@@ -124,7 +124,7 @@ function SettingsForm({ settings }: { settings: FinanceSettings }) {
       ) : null}
 
       <Card>
-        <CardHeader title={t('finance.settings.numbering')} description={t('finance.settings.numberingHint')} />
+        <CardHeader title={t('finance.settings.numbering')} />
         <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Input label={t('finance.settings.invoicePrefix')} maxLength={20} {...bind('invoice_prefix')} />
           <Input label={t('finance.settings.invoiceNext')} inputMode="numeric" {...bind('invoice_next_number')} />
@@ -148,7 +148,7 @@ function SettingsForm({ settings }: { settings: FinanceSettings }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('finance.settings.reminders')} description={t('finance.settings.remindersHint')} />
+        <CardHeader title={t('finance.settings.reminders')} />
         <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Input label={t('finance.settings.dueDays')} hint={t('finance.settings.dueDaysHint')} inputMode="numeric" {...bind('default_due_days')} />
           <Checkbox
@@ -167,7 +167,7 @@ function SettingsForm({ settings }: { settings: FinanceSettings }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('finance.settings.invoiceDetails')} description={t('finance.settings.invoiceDetailsHint')} />
+        <CardHeader title={t('finance.settings.invoiceDetails')} />
         <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input label={t('finance.settings.businessName')} placeholder={settings.business_name_default} maxLength={200} {...bind('business_name')} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -208,7 +208,7 @@ function Categories({ canManage }: { canManage: boolean }) {
 
   return (
     <Card role="region" aria-labelledby="finance-categories">
-      <CardHeader id="finance-categories" title={t('finance.settings.categories')} description={t('finance.settings.categoriesHint')} />
+      <CardHeader id="finance-categories" title={t('finance.settings.categories')} />
       <CardBody className="flex flex-col gap-4">
         {failure ? (
           <Alert tone="danger" role="alert">

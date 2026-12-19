@@ -1,7 +1,6 @@
 {
   "adminDashboard": {
     "title": "Platform dashboard",
-    "description": "Live figures from the platform for the chosen dates. Only modules your role may view are shown.",
     "refresh": "Refresh",
     "range": "Date range",
     "ranges": {
@@ -15,7 +14,8 @@
       "people": "People",
       "locations": "Where advocates practise",
       "queues": "Waiting for action",
-      "business": "Subscriptions and AI"
+      "business": "Subscriptions and AI",
+      "usage": "App usage"
     },
     "advocates": "Advocates",
     "clients": "Clients",
@@ -38,7 +38,6 @@
     "openTickets": "Open support tickets",
     "waitingForUser_one": "{{count}} waiting for the user",
     "waitingForUser_other": "{{count}} waiting for the user",
-    "newFeedback": "New feedback",
     "paidSubscriptions": "Paid subscriptions",
     "trials_one": "{{count}} on trial",
     "trials_other": "{{count}} on trial",
@@ -49,6 +48,22 @@
     "aiRequests": "AI requests",
     "aiFoot": "{{users}} users · {{failed}} failed · {{tokens}} tokens",
     "open": "Open",
-    "nothing": "Your role does not include any dashboard figures. Ask the Owner Admin for the modules you need."
+    "nothing": "Your role does not include any dashboard figures. Ask the Owner Admin for the modules you need.",
+    "signIns": "Sign-ins per day",
+    "signInsHelp": "People who signed in each day (each person counted once a day).",
+    "cases": "New cases",
+    "hearings": "New hearings",
+    "tasks": "New tasks",
+    "createdInRange": "Created in the period, all practices",
+    "usageChart": "App activity per day",
+    "usageHelp": "Cases, hearings and tasks created each day across all practices.",
+    "revenueChart": "Revenue per day",
+    "revenueHelp": "Paid payments on each day.",
+    "plansChart": "Subscribers by plan",
+    "plansHelp": "Trial, active and grace subscriptions right now.",
+    "aiChart": "AI requests per day",
+    "aiChartHelp": "Every AI request, including failed ones.",
+    "aiCost": "AI cost per day",
+    "aiCostHelp": "Estimated provider cost in US dollars · {{total}} in the period."
   }
 }

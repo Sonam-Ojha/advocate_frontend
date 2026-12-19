@@ -2,7 +2,7 @@ import { Clock, Inbox, LifeBuoy, Search, Timer, UserX } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Badge, Card, Checkbox, EmptyState, FilterBar, PageHeader, Pagination, QueryStates, SearchField, Select, StatCard, Table, type TableColumn } from '@/components/ui'
+import { Badge, Card, Checkbox, EmptyState, FilterBar, PageHeader, Pagination, QueryStates, SearchField, Select, StatCard, Table, type TableColumn, useFilterPanel } from '@/components/ui'
 import { adminTicketStatus, formatDuration, supportPriorityTone, ticketStatusTone } from '@/features/admin/content/format'
 import { useAdminTickets, useSupportStatistics } from '@/features/admin/content/queries'
 import { SUPPORT_CATEGORIES, SUPPORT_PRIORITIES, SUPPORT_STATUSES, type AdminTicketSummary } from '@/features/admin/content/types'
@@ -12,6 +12,7 @@ import { paths } from '@/routes/paths'
 
 /** Super Admin: the support queue (Phase 16, group C) — response-time figures for the last 30 days and the filtered list. */
 export function SupportTicketsPage() {
+  const filterPanel = useFilterPanel('support-tickets-page-filters')
   const { t, i18n } = useTranslation()
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('unfinished')
@@ -90,7 +91,7 @@ export function SupportTicketsPage() {
   const stats = statistics.data
   return (
     <div className="flex flex-col gap-6" data-testid="admin-support">
-      <PageHeader title={t('adminContent.support.title')} description={t('adminContent.support.description')} />
+      <PageHeader actions={filterPanel.button} title={t('adminContent.support.title')} />
       {stats ? (
         <section aria-label={t('adminContent.support.statistics', { from: stats.from, to: stats.to })} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="support-statistics">
           <StatCard icon={Inbox} label={t('adminContent.support.stats.openNow')} value={stats.open_now} />
@@ -111,61 +112,63 @@ export function SupportTicketsPage() {
           />
         </section>
       ) : null}
-      <FilterBar label={t('adminContent.filters')}>
-        <SearchField
-          label={t('adminContent.support.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminContent.support.searchPlaceholder')}
-          onChange={change(setSearch)}
-          className="sm:col-span-2 lg:w-72"
-        />
-        <Select label={t('adminContent.support.table.status')} value={status} onChange={(e) => change(setStatus)(e.target.value)}>
-          <option value="">{t('adminContent.any')}</option>
-          <option value="unfinished">{t('adminContent.support.unfinished')}</option>
-          {SUPPORT_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {adminTicketStatus(t, value)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminContent.support.table.priority')} value={priority} onChange={(e) => change(setPriority)(e.target.value)}>
-          <option value="">{t('adminContent.any')}</option>
-          {SUPPORT_PRIORITIES.map((value) => (
-            <option key={value} value={value}>
-              {t(`supportCenter.priorities.${value}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('supportCenter.category')} value={category} onChange={(e) => change(setCategory)(e.target.value)}>
-          <option value="">{t('adminContent.any')}</option>
-          {SUPPORT_CATEGORIES.map((value) => (
-            <option key={value} value={value}>
-              {t(`supportCenter.categories.${value}`)}
-            </option>
-          ))}
-        </Select>
-        {query.data && query.data.options.assignees.length > 0 ? (
-          <Select label={t('adminContent.support.table.assignee')} value={assignee} disabled={unassigned} onChange={(e) => change(setAssignee)(e.target.value)}>
-            <option value="">{t('adminContent.anyone')}</option>
-            {query.data.options.assignees.map((admin) => (
-              <option key={admin.uuid} value={admin.uuid}>
-                {admin.name}
+      {filterPanel.wrap(
+        <FilterBar label={t('adminContent.filters')}>
+          <SearchField
+            label={t('adminContent.support.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminContent.support.searchPlaceholder')}
+            onChange={change(setSearch)}
+            className="sm:col-span-2 lg:w-72"
+          />
+          <Select label={t('adminContent.support.table.status')} value={status} onChange={(e) => change(setStatus)(e.target.value)}>
+            <option value="">{t('adminContent.any')}</option>
+            <option value="unfinished">{t('adminContent.support.unfinished')}</option>
+            {SUPPORT_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {adminTicketStatus(t, value)}
               </option>
             ))}
           </Select>
-        ) : null}
-        <Checkbox
-          label={t('adminContent.support.onlyUnassigned')}
-          checked={unassigned}
-          onChange={(e) => {
-            setUnassigned(e.target.checked)
-            if (e.target.checked) setAssignee('')
-            setPage(1)
-          }}
-          className="lg:h-11"
-        />
-      </FilterBar>
+          <Select label={t('adminContent.support.table.priority')} value={priority} onChange={(e) => change(setPriority)(e.target.value)}>
+            <option value="">{t('adminContent.any')}</option>
+            {SUPPORT_PRIORITIES.map((value) => (
+              <option key={value} value={value}>
+                {t(`supportCenter.priorities.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('supportCenter.category')} value={category} onChange={(e) => change(setCategory)(e.target.value)}>
+            <option value="">{t('adminContent.any')}</option>
+            {SUPPORT_CATEGORIES.map((value) => (
+              <option key={value} value={value}>
+                {t(`supportCenter.categories.${value}`)}
+              </option>
+            ))}
+          </Select>
+          {query.data && query.data.options.assignees.length > 0 ? (
+            <Select label={t('adminContent.support.table.assignee')} value={assignee} disabled={unassigned} onChange={(e) => change(setAssignee)(e.target.value)}>
+              <option value="">{t('adminContent.anyone')}</option>
+              {query.data.options.assignees.map((admin) => (
+                <option key={admin.uuid} value={admin.uuid}>
+                  {admin.name}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+          <Checkbox
+            label={t('adminContent.support.onlyUnassigned')}
+            checked={unassigned}
+            onChange={(e) => {
+              setUnassigned(e.target.checked)
+              if (e.target.checked) setAssignee('')
+              setPage(1)
+            }}
+            className="lg:h-11"
+          />
+        </FilterBar>
+      )}
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
       ) : query.data.items.length === 0 ? (

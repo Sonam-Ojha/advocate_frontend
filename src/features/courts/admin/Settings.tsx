@@ -32,7 +32,7 @@ function SettingsForm({ settings }: { settings: CourtAdminSettings }) {
 
   return (
     <Card data-testid="courts-settings">
-      <CardHeader title={t('adminCourts.settings.title')} description={t('adminCourts.settings.description')} />
+      <CardHeader title={t('adminCourts.settings.title')} />
       <CardBody>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           {message && Object.keys(errors).length === 0 ? (

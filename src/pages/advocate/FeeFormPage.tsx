@@ -175,7 +175,7 @@ function FeeForm({ fee }: { fee?: FeeDetail }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('finance.form.sectionItems')} description={t('finance.form.itemsHint')} />
+        <CardHeader title={t('finance.form.sectionItems')} />
         <CardBody className="flex flex-col gap-4">
           {errors.items ? (
             <Alert tone="danger" role="alert">
@@ -267,7 +267,7 @@ function FeeForm({ fee }: { fee?: FeeDetail }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('finance.form.sectionDates')} description={t('finance.form.datesHint', { days: settings.data?.default_due_days ?? 15 })} />
+        <CardHeader title={t('finance.form.sectionDates')} />
         <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input type="date" label={t('finance.fee.issueDate')} value={issueDate} onChange={(event) => setIssueDate(event.target.value)} error={errors.issue_date} />
           <Input type="date" label={t('finance.fee.dueDate')} value={dueDate} onChange={(event) => setDueDate(event.target.value)} error={errors.due_date} />

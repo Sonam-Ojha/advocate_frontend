@@ -178,7 +178,7 @@ function TermsCard({ detail }: { detail: PlanDetail }) {
   ]
   return (
     <Card role="region" aria-labelledby="plan-terms-heading">
-      <CardHeader id="plan-terms-heading" title={t('adminSubscriptions.plan.terms')} description={t('adminSubscriptions.plan.termsHelp')} />
+      <CardHeader id="plan-terms-heading" title={t('adminSubscriptions.plan.terms')} />
       <CardBody>
         <Facts items={items} testId="plan-terms" />
       </CardBody>
@@ -374,7 +374,7 @@ function InvitationsCard({ plan, canEdit }: { plan: AdminSubscriptionPlan; canEd
 
   return (
     <Card role="region" aria-labelledby="plan-invitations-heading" data-testid="plan-invitations">
-      <CardHeader id="plan-invitations-heading" title={t('adminSubscriptions.invitations.title')} description={t('adminSubscriptions.invitations.help')} />
+      <CardHeader id="plan-invitations-heading" title={t('adminSubscriptions.invitations.title')} />
       <CardBody className="flex flex-col gap-4">
         {canEdit ? (
           <form onSubmit={submit} noValidate className="grid grid-cols-1 items-end gap-3 md:grid-cols-[minmax(0,1fr)_12rem_auto]" data-testid="plan-invite-form">

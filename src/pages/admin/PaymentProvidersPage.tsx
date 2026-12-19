@@ -16,7 +16,7 @@ export function PaymentProvidersPage() {
   const query = usePaymentProviders()
   return (
     <div className="flex flex-col gap-6" data-testid="payment-providers">
-      <PageHeader title={t('adminPayments.providers.title')} description={t('adminPayments.providers.description')} />
+      <PageHeader title={t('adminPayments.providers.title')} />
       <Alert tone="info" title={t('adminPayments.providers.keysTitle')}>
         <span className="inline-flex items-start gap-2">
           <KeyRound size={16} aria-hidden className="mt-0.5 shrink-0" />
@@ -69,7 +69,7 @@ function ProvidersView({ data }: { data: ProvidersPayload }) {
       {selected?.sandbox ? <Alert tone="info">{t('adminPayments.providers.sandboxSelected')}</Alert> : null}
       <Table<ProviderStatus> caption={t('adminPayments.providers.tableCaption')} columns={columns} rows={data.providers} rowKey={(row) => row.key} />
       <Card role="region" aria-labelledby="platforms-heading">
-        <CardHeader id="platforms-heading" title={t('adminPayments.providers.platformsTitle')} description={t('adminPayments.providers.platformsHelp')} />
+        <CardHeader id="platforms-heading" title={t('adminPayments.providers.platformsTitle')} />
         <CardBody>
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-3" data-testid="provider-platforms">
             {platforms.map(({ key, icon: Icon, note }) => (

@@ -24,7 +24,7 @@ export function RolesPanel({ chamber }: { chamber: Chamber }) {
 
   return (
     <Card data-testid="chamber-roles">
-      <CardHeader title={t('chambers.roles.title')} description={t('chambers.roles.description')} />
+      <CardHeader title={t('chambers.roles.title')} />
       <CardBody className="flex flex-col gap-4">
         {notice ? (
           <Alert tone="success" role="status">

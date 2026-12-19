@@ -76,7 +76,6 @@ function ProviderCard({ provider, active }: { provider: CourtProvider; active: b
     <Card data-testid={`provider-${provider.key}`}>
       <CardHeader
         title={provider.label}
-        description={t(`adminCourts.providers.about.${provider.key}`, { defaultValue: '' })}
         action={
           <span className="flex flex-wrap items-center gap-2">
             <SourceBadge source={provider.source} />

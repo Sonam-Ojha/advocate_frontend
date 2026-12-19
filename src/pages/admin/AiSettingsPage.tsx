@@ -26,7 +26,7 @@ export function AiSettingsPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-ai-settings">
-      <PageHeader title={t('adminAi.settings.title')} description={t('adminAi.settings.description')} />
+      <PageHeader title={t('adminAi.settings.title')} />
       {!ready ? (
         <QueryState
           skeleton="form"
@@ -116,7 +116,7 @@ function SettingsForm({ settings, providers }: { settings: AdminAiSettings; prov
       ) : null}
 
       <Card role="region" aria-labelledby="ai-chain-heading">
-        <CardHeader id="ai-chain-heading" title={t('adminAi.settings.chainTitle')} description={t('adminAi.settings.chainDescription')} />
+        <CardHeader id="ai-chain-heading" title={t('adminAi.settings.chainTitle')} />
         <CardBody className="flex flex-col gap-3">
           {settings.chain.length === 0 ? (
             <Alert tone="warning" role="status">
@@ -143,7 +143,7 @@ function SettingsForm({ settings, providers }: { settings: AdminAiSettings; prov
 
       <fieldset role="none" disabled={!editable} className="m-0 grid min-w-0 grid-cols-1 items-start gap-6 border-0 p-0 xl:grid-cols-2">
         <Card role="region" aria-labelledby="ai-providers-heading">
-          <CardHeader id="ai-providers-heading" title={t('adminAi.settings.providersTitle')} description={t('adminAi.settings.providersDescription')} />
+          <CardHeader id="ai-providers-heading" title={t('adminAi.settings.providersTitle')} />
           <CardBody className="flex flex-col gap-4">
             <Select label={t('adminAi.settings.defaultProvider')} value={defaultProvider} onChange={(e) => setDefaultProvider(e.target.value)} error={errors.default_provider}>
               <option value="">{t('adminAi.settings.noDefault')}</option>
@@ -183,7 +183,7 @@ function SettingsForm({ settings, providers }: { settings: AdminAiSettings; prov
         </Card>
 
         <Card role="region" aria-labelledby="ai-limits-heading">
-          <CardHeader id="ai-limits-heading" title={t('adminAi.settings.limitsTitle')} description={t('adminAi.settings.limitsDescription')} />
+          <CardHeader id="ai-limits-heading" title={t('adminAi.settings.limitsTitle')} />
           <CardBody className="flex flex-col gap-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {AI_LIMIT_FIELDS.map((field) => (

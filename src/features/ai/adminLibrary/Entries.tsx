@@ -55,7 +55,7 @@ export function LibraryEntries() {
 
   return (
     <Card role="region" aria-labelledby="library-list-heading" data-testid="library-list">
-      <CardHeader id="library-list-heading" title={t('adminAi.library.listTitle')} description={t('adminAi.library.listDescription')} />
+      <CardHeader id="library-list-heading" title={t('adminAi.library.listTitle')} />
       <CardBody className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end">
           <SearchField

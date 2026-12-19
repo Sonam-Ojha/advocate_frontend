@@ -3,23 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { LucideIcon } from 'lucide-react'
-import {
-  Badge,
-  Card,
-  CardBody,
-  CardHeader,
-  FilterBar,
-  Input,
-  LineChart,
-  PageHeader,
-  Pagination,
-  QueryStates,
-  Select,
-  StatCard,
-  Table,
-  type TableColumn,
-  type Tone,
-} from '@/components/ui'
+import { Badge, Card, CardBody, CardHeader, FilterBar, Input, LineChart, PageHeader, Pagination, QueryStates, Select, StatCard, Table, type TableColumn, type Tone, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { DateRangeInputs, ExportButton, FigureBadge, FigureList, NotAvailable, RangeNote } from '@/features/admin/business/components'
 import { formatCount, formatMinor, formatPercent, lastDays, longDate } from '@/features/admin/business/format'
@@ -50,6 +34,7 @@ import { paths } from '@/routes/paths'
  * (masked contacts), the CSV export `analytics.export` (re-auth through `apiBlob`).
  */
 export function RevenueDashboardPage() {
+  const filterPanel = useFilterPanel('revenue-dashboard-page-filters')
   const { t } = useTranslation()
   const { can } = useAdminAccess()
   const dates = useDateRange(() => lastDays(30))
@@ -64,14 +49,20 @@ export function RevenueDashboardPage() {
     <div className="flex flex-col gap-6" data-testid="admin-revenue">
       <PageHeader
         title={t('adminRevenue.revenue.title')}
-        description={t('adminRevenue.revenue.description')}
-        actions={mayExport ? <ExportButton testId="export-revenue" onExport={() => downloadRevenueCsv('series', filters)} /> : null}
+        actions={
+          <>
+            {filterPanel.button}
+            {mayExport ? <ExportButton testId="export-revenue" onExport={() => downloadRevenueCsv('series', filters)} /> : null}
+          </>
+        }
       />
 
-      <FilterBar label={t('adminBusiness.filters.label')}>
-        <DateRangeInputs range={dates.range} invalid={dates.invalid} onChange={dates.change} />
-        <Input label={t('adminBusiness.filters.plan')} value={plan} maxLength={60} placeholder={t('adminBusiness.filters.planPlaceholder')} onChange={(e) => setPlan(e.target.value)} />
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminBusiness.filters.label')}>
+          <DateRangeInputs range={dates.range} invalid={dates.invalid} onChange={dates.change} />
+          <Input label={t('adminBusiness.filters.plan')} value={plan} maxLength={60} placeholder={t('adminBusiness.filters.planPlaceholder')} onChange={(e) => setPlan(e.target.value)} />
+        </FilterBar>
+      )}
 
       {query.data ? (
         <RevenueContent data={query.data} filters={filters} interval={interval || query.data.interval} onInterval={setGranularity} mayExport={mayExport} />
@@ -206,7 +197,6 @@ function RevenueContent({
       <Card data-testid="revenue-trend">
         <CardHeader
           title={t('adminRevenue.revenue.trend')}
-          description={t('adminRevenue.revenue.trendHint')}
           action={
             // A select, not a segmented control: five options do not fit beside the card title (labels broke mid-word).
             <Select
@@ -278,7 +268,6 @@ function RevenueContent({
       <Card data-testid="revenue-test-data">
         <CardHeader
           title={t('adminRevenue.revenue.testTitle')}
-          description={t('adminRevenue.revenue.testHint', { gateways: data.test_data.gateways.join(', ') || '—' })}
           action={<FigureBadge label="test" />}
         />
         <CardBody>

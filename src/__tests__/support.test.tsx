@@ -14,7 +14,7 @@ afterEach(async () => {
 const advocate = makeUser(['advocate'], ['portal.advocate.access'])
 
 describe('help page', () => {
-  it('links to support, feedback and the published pages', async () => {
+  it('links to support and the published pages', async () => {
     mockApi(({ method, path }) => {
       if (method === 'GET' && path === '/pages') return ok({ items: [{ key: 'terms', title: 'Terms of use', content_locale: 'en', requested_locale: 'en', version: 2, published_at: null }] })
       return undefined
@@ -22,7 +22,7 @@ describe('help page', () => {
     renderRoute('/advocate/help', advocate)
     const card = await screen.findByTestId('support-links')
     expect(within(card).getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/advocate/support')
-    expect(within(card).getByRole('link', { name: 'Feedback' })).toHaveAttribute('href', '/advocate/feedback')
+    expect(within(card).queryByRole('link', { name: 'Feedback' })).toBeNull()
     expect(within(card).queryByRole('link', { name: 'Announcements' })).toBeNull()
     expect(await within(card).findByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/pages/terms')
   })
@@ -156,47 +156,6 @@ describe('support tickets (advocates; clients use the mobile app)', () => {
   })
 })
 
-describe('feedback (advocates; clients send theirs from the mobile app)', () => {
-  it('sends feedback and shows the team response', async () => {
-    const item = {
-      uuid: 'fb-1',
-      type: 'feature_request',
-      category: 'courts',
-      title: 'Show board history',
-      description: 'Yesterday’s board would help.',
-      status: 'planned',
-      is_duplicate: false,
-      admin_response: 'Planned for next month.',
-      responded_at: '2026-12-12T10:00:00+00:00',
-      status_changed_at: null,
-      created_at: '2026-12-10T10:00:00+00:00',
-      updated_at: null,
-    }
-    const fetchMock = mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/feedback') return ok({ ...paged([]), options: {} })
-      if (method === 'POST' && path === '/feedback') return { status: 201, body: { success: true, data: item, message: 'Thank you for your feedback.' } }
-      if (method === 'GET' && path === '/feedback/fb-1') return ok(item)
-      return undefined
-    })
-    const { router } = renderRoute('/advocate/feedback', advocate)
-    expect(await screen.findByText('No feedback yet')).toBeInTheDocument()
-    await userEvent.click(screen.getAllByRole('link', { name: 'Send feedback' })[0])
-
-    const form = await screen.findByTestId('feedback-form')
-    await userEvent.selectOptions(within(form).getByLabelText('Type'), 'feature_request')
-    await userEvent.selectOptions(within(form).getByLabelText('Area'), 'courts')
-    await userEvent.type(within(form).getByLabelText('Title'), 'Show board history')
-    await userEvent.type(within(form).getByLabelText('Details'), 'Yesterday’s board would help.')
-    await userEvent.click(within(form).getByRole('button', { name: 'Send' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/feedback')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/feedback')[0])).toEqual({ type: 'feature_request', category: 'courts', title: 'Show board history', description: 'Yesterday’s board would help.' })
-
-    await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/feedback/fb-1'))
-    expect(await screen.findByText('Planned for next month.')).toBeInTheDocument()
-    expect(screen.getByText('Planned')).toBeInTheDocument()
-  })
-})
-
 describe('public content pages', () => {
   it('renders the published page as plain text paragraphs', async () => {
     mockApi(({ method, path, search }) => {
@@ -227,7 +186,7 @@ describe('public footer', () => {
         ? ok({ items: [{ key: 'privacy', title: 'Privacy policy', content_locale: 'en', requested_locale: 'en', version: 1, published_at: null }] })
         : undefined,
     )
-    renderRoute('/')
+    renderRoute('/403')
     const footer = await screen.findByRole('contentinfo')
     expect(await within(footer).findByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/pages/privacy')
     expect(within(footer).queryByRole('link', { name: 'Terms of use' })).toBeNull()
@@ -235,10 +194,9 @@ describe('public footer', () => {
 })
 
 describe('notification links (group C)', () => {
-  it('maps tickets and feedback to the right portal', () => {
+  it('maps tickets to the right portal', () => {
     expect(notificationHref({ type: 'announcement', announcement: 'a-1' }, 'advocate')).toBeNull()
     expect(notificationHref({ type: 'support_ticket', ticket: 't-1' }, 'advocate')).toBe('/advocate/support/t-1')
-    expect(notificationHref({ type: 'feedback', feedback: 'f-1' }, 'advocate')).toBe('/advocate/feedback/f-1')
     expect(notificationHref({ type: 'admin_support_ticket', ticket: 't-1' }, 'admin')).toBe('/admin/support/t-1')
     expect(notificationHref({ type: 'admin_support_ticket', ticket: 't-1' }, 'advocate')).toBeNull()
     expect(notificationHref({ type: 'support_ticket' }, 'advocate')).toBeNull()

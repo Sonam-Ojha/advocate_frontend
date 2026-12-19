@@ -1,7 +1,7 @@
 import { CircleX, RefreshCw, Receipt, Search } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Alert, Button, Card, CardBody, CardHeader, EmptyState, FilterBar, Input, PageHeader, Pagination, QueryStates, SearchField, Select, useToast } from '@/components/ui'
+import { Alert, Button, Card, CardBody, CardHeader, EmptyState, FilterBar, Input, PageHeader, Pagination, QueryStates, SearchField, Select, useToast, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { FigureList } from '@/features/admin/business/components'
 import { DownloadButton, PaymentsTable } from '@/features/admin/payments/components'
@@ -24,6 +24,7 @@ export function FailedPaymentsPage() {
 }
 
 function PaymentListPage({ kind }: { kind: PaymentListKind }) {
+  const filterPanel = useFilterPanel('payment-list-page-filters')
   const { t, i18n } = useTranslation()
   const { can } = useAdminAccess()
   const label = usePaymentLabel()
@@ -68,83 +69,87 @@ function PaymentListPage({ kind }: { kind: PaymentListKind }) {
     <div className="flex flex-col gap-6" data-testid={`payments-${kind}`}>
       <PageHeader
         title={title}
-        description={t(`adminPayments.lists.${kind}.description`)}
         actions={
-          can('payments.export') ? (
-            <DownloadButton testId="export-payments" onDownload={() => downloadPaymentsCsv({ ...filters, status: failed ? 'failed' : filters.status })}>
-              {t('adminPayments.exportCsv')}
-            </DownloadButton>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can('payments.export') ? (
+              <DownloadButton testId="export-payments" onDownload={() => downloadPaymentsCsv({ ...filters, status: failed ? 'failed' : filters.status })}>
+                {t('adminPayments.exportCsv')}
+              </DownloadButton>
+            ) : null}
+          </>
         }
       />
       {failed ? <Alert tone="info">{t('adminPayments.lists.failed.retryNote')}</Alert> : null}
-      <FilterBar label={t('adminPayments.filters')}>
-        <SearchField
-          label={t('adminPayments.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminPayments.searchPlaceholder')}
-          onChange={reset(setSearch)}
-          className="sm:col-span-2 lg:w-72"
-        />
-        {failed ? null : (
-          <Select label={t('adminPayments.table.status')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminPayments.filters')}>
+          <SearchField
+            label={t('adminPayments.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminPayments.searchPlaceholder')}
+            onChange={reset(setSearch)}
+            className="sm:col-span-2 lg:w-72"
+          />
+          {failed ? null : (
+            <Select label={t('adminPayments.table.status')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
+              <option value="">{t('adminPayments.any')}</option>
+              {PAYMENT_STATUSES.map((value) => (
+                <option key={value} value={value}>
+                  {label('statuses', value)}
+                </option>
+              ))}
+            </Select>
+          )}
+          <Select label={t('adminPayments.table.provider')} value={gateway} onChange={(e) => reset(setGateway)(e.target.value)}>
             <option value="">{t('adminPayments.any')}</option>
-            {PAYMENT_STATUSES.map((value) => (
+            {GATEWAYS.map((value) => (
               <option key={value} value={value}>
-                {label('statuses', value)}
+                {label('gateways', value)}
               </option>
             ))}
           </Select>
-        )}
-        <Select label={t('adminPayments.table.provider')} value={gateway} onChange={(e) => reset(setGateway)(e.target.value)}>
-          <option value="">{t('adminPayments.any')}</option>
-          {GATEWAYS.map((value) => (
-            <option key={value} value={value}>
-              {label('gateways', value)}
-            </option>
-          ))}
-        </Select>
-        {can('plans.view') ? (
-          <Select label={t('adminPayments.table.plan')} value={plan} onChange={(e) => reset(setPlan)(e.target.value)}>
-            <option value="">{t('adminPayments.any')}</option>
-            {(plans.data?.plans ?? []).map((item) => (
-              <option key={item.uuid} value={item.uuid}>
-                {planName(item, i18n.resolvedLanguage)}
-              </option>
-            ))}
-          </Select>
-        ) : null}
-        {failed ? null : (
-          <>
-            <Select label={t('adminPayments.table.refund')} value={refund} onChange={(e) => reset(setRefund)(e.target.value)}>
+          {can('plans.view') ? (
+            <Select label={t('adminPayments.table.plan')} value={plan} onChange={(e) => reset(setPlan)(e.target.value)}>
               <option value="">{t('adminPayments.any')}</option>
-              {REFUND_STATES.map((value) => (
-                <option key={value} value={value}>
-                  {label('refundStates', value)}
+              {(plans.data?.plans ?? []).map((item) => (
+                <option key={item.uuid} value={item.uuid}>
+                  {planName(item, i18n.resolvedLanguage)}
                 </option>
               ))}
             </Select>
-            <Select label={t('adminPayments.table.reconciliation')} value={reconciliation} onChange={(e) => reset(setReconciliation)(e.target.value)}>
-              <option value="">{t('adminPayments.any')}</option>
-              {RECONCILIATION_STATUSES.map((value) => (
-                <option key={value} value={value}>
-                  {label('reconciliationStatuses', value)}
-                </option>
-              ))}
-            </Select>
-          </>
-        )}
-        <Input label={t('adminPayments.from')} type="date" value={from} max={to || undefined} onChange={(e) => reset(setFrom)(e.target.value)} />
-        <Input
-          label={t('adminPayments.to')}
-          type="date"
-          value={to}
-          min={from || undefined}
-          onChange={(e) => reset(setTo)(e.target.value)}
-          error={badRange ? t('adminPayments.badRange') : undefined}
-        />
-      </FilterBar>
+          ) : null}
+          {failed ? null : (
+            <>
+              <Select label={t('adminPayments.table.refund')} value={refund} onChange={(e) => reset(setRefund)(e.target.value)}>
+                <option value="">{t('adminPayments.any')}</option>
+                {REFUND_STATES.map((value) => (
+                  <option key={value} value={value}>
+                    {label('refundStates', value)}
+                  </option>
+                ))}
+              </Select>
+              <Select label={t('adminPayments.table.reconciliation')} value={reconciliation} onChange={(e) => reset(setReconciliation)(e.target.value)}>
+                <option value="">{t('adminPayments.any')}</option>
+                {RECONCILIATION_STATUSES.map((value) => (
+                  <option key={value} value={value}>
+                    {label('reconciliationStatuses', value)}
+                  </option>
+                ))}
+              </Select>
+            </>
+          )}
+          <Input label={t('adminPayments.from')} type="date" value={from} max={to || undefined} onChange={(e) => reset(setFrom)(e.target.value)} />
+          <Input
+            label={t('adminPayments.to')}
+            type="date"
+            value={to}
+            min={from || undefined}
+            onChange={(e) => reset(setTo)(e.target.value)}
+            error={badRange ? t('adminPayments.badRange') : undefined}
+          />
+        </FilterBar>
+      )}
 
       {totals && !failed ? (
         <p className="text-sm text-muted-strong" data-testid="payments-totals">
@@ -201,7 +206,6 @@ function ReconciliationCard() {
       <CardHeader
         id="reconciliation-heading"
         title={t('adminPayments.reconciliation.title')}
-        description={t('adminPayments.reconciliation.description')}
         action={
           can('payments.edit') ? (
             <Button variant="secondary" icon={RefreshCw} loading={run.isPending} onClick={start} data-testid="run-reconciliation">

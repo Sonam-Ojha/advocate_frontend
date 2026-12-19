@@ -34,7 +34,7 @@ export function InvitationPanel({ client, invitations }: { client: Client; invit
 
   return (
     <Card data-testid="invitation-panel">
-      <CardHeader title={t('practice.invite.title')} description={t('practice.invite.description')} action={<PortalBadge status={status} />} />
+      <CardHeader title={t('practice.invite.title')} action={<PortalBadge status={status} />} />
       <CardBody className="flex flex-col gap-4">
         {error ? (
           <Alert tone="danger" role="alert">

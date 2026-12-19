@@ -20,15 +20,6 @@ export interface ApiFailure {
 
 export type ApiEnvelope<T> = ApiSuccess<T> | ApiFailure
 
-export type HealthStatus = 'ok' | 'error' | 'not_configured'
-
-export interface HealthReport {
-  status: 'ok' | 'degraded'
-  version: string
-  checks: Record<string, { status: HealthStatus; message?: string | null }>
-  timestamp: string
-}
-
 export interface PublicConfig {
   branding: {
     app_name: string

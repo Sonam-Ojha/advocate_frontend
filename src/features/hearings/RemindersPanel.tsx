@@ -16,7 +16,7 @@ export function RemindersPanel({ hearingUuid }: { hearingUuid: string }) {
 
   return (
     <Card data-testid="reminders-panel">
-      <CardHeader title={t('hearings.reminders.title')} description={t('hearings.reminders.description')} />
+      <CardHeader title={t('hearings.reminders.title')} />
       <CardBody>
         <QueryState inline isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
         {query.data ? (

@@ -34,7 +34,7 @@ describe('maintenance mode on the website', () => {
       }
       return undefined
     })
-    renderRoute('/advocate/feedback', hindiAdvocate)
+    renderRoute('/advocate/support', hindiAdvocate)
     const notice = await screen.findByTestId('maintenance-notice')
     await waitFor(() => expect(notice).toHaveTextContent('सर्वर अपग्रेड हो रहे हैं।'))
   })
@@ -42,12 +42,12 @@ describe('maintenance mode on the website', () => {
   it('shows the notice when a request is refused for maintenance while the page is open', async () => {
     mockApi(({ method, path }) => {
       if (method === 'GET' && path === '/config') return config()
-      if (method === 'GET' && path === '/feedback') {
+      if (method === 'GET' && path === '/support/tickets') {
         return { status: 503, body: { success: false, code: 'maintenance', message: 'Back at 6 pm.', meta: { ends_at: null } } }
       }
       return undefined
     })
-    renderRoute('/advocate/feedback', advocate)
+    renderRoute('/advocate/support', advocate)
     const notice = await screen.findByTestId('maintenance-notice')
     expect(notice).toHaveTextContent('Back at 6 pm.')
     expect(notice).toHaveTextContent('Your data is safe.')

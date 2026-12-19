@@ -29,7 +29,8 @@ describe('localization', () => {
   })
 
   it('switches the UI to Hindi from the language switcher and remembers it', async () => {
-    renderRoute('/')
+    // A public page (the site itself opens on sign-in).
+    renderRoute('/403')
     await screen.findByRole('heading', { level: 1 })
 
     await userEvent.selectOptions(screen.getByLabelText('Language'), 'hi')

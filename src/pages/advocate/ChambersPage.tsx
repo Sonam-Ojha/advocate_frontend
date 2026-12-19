@@ -31,7 +31,7 @@ export function ChambersPage() {
       <InvitationsInbox />
 
       <Card role="region" aria-labelledby="my-chambers-heading" data-testid="my-chambers">
-        <CardHeader id="my-chambers-heading" title={t('chambers.mine.title')} description={t('chambers.mine.description')} />
+        <CardHeader id="my-chambers-heading" title={t('chambers.mine.title')} />
         {!query.data ? (
           <div className="p-5 sm:p-6">
             <QueryState inline isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

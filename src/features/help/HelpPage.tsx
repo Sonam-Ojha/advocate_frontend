@@ -12,7 +12,7 @@ const CLIENT_TOPICS = ['clientStart', 'clientCases', 'clientDocuments', 'clientC
 /**
  * Help and support (Phase 15, D13): short translated help topics, the support email when the
  * deployment has one (`BRAND_SUPPORT_EMAIL` through the public config), the community guidelines and
- * the onboarding replay. Phase 16: support tickets, feedback and published pages (`SupportLinksCard`).
+ * the onboarding replay. Phase 16: support tickets and published pages (`SupportLinksCard`).
  */
 export function HelpPage({ portal }: { portal: 'advocate' }) {
   const { t } = useTranslation()
@@ -24,7 +24,7 @@ export function HelpPage({ portal }: { portal: 'advocate' }) {
       <PageHeader title={t('help.title')} description={t('help.description', { app: appName })} />
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2" role="region" aria-labelledby="help-topics">
-          <CardHeader id="help-topics" title={t('help.topicsTitle')} description={t('help.topicsDescription')} />
+          <CardHeader id="help-topics" title={t('help.topicsTitle')} />
           <CardBody className="flex flex-col gap-2">
             {topics.map((topic) => (
               <details key={topic} className="group rounded-control border border-border bg-surface open:bg-surface-muted">
@@ -57,14 +57,14 @@ export function HelpPage({ portal }: { portal: 'advocate' }) {
             </CardBody>
           </Card>
           <Card role="region" aria-labelledby="help-tour">
-            <CardHeader id="help-tour" title={t('onboarding.replayTitle')} description={t('onboarding.replayDescription')} />
+            <CardHeader id="help-tour" title={t('onboarding.replayTitle')} />
             <CardBody>
               <ReplayOnboardingButton portal={portal} icon={PlayCircle} />
             </CardBody>
           </Card>
           {portal === 'advocate' ? (
             <Card role="region" aria-labelledby="help-guidelines">
-              <CardHeader id="help-guidelines" title={t('help.guidelinesTitle')} description={t('help.guidelinesBody')} />
+              <CardHeader id="help-guidelines" title={t('help.guidelinesTitle')} />
               <CardBody>
                 <ButtonLink to={paths.advocate.community()} variant="secondary" icon={Newspaper}>
                   {t('help.guidelinesLink')}

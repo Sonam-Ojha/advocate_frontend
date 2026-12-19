@@ -60,7 +60,7 @@ function SettingsForm({ settings }: { settings: AdminBillingSettings }) {
       ) : null}
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
         <Card role="region" aria-labelledby="billing-enforcement-heading">
-          <CardHeader id="billing-enforcement-heading" title={t('adminBilling.settings.enforcementTitle')} description={t('adminBilling.settings.enforcementDescription')} />
+          <CardHeader id="billing-enforcement-heading" title={t('adminBilling.settings.enforcementTitle')} />
           <CardBody className="flex flex-col gap-4">
             <Checkbox label={t('adminBilling.settings.enforcement')} checked={enforcement} onChange={(e) => setEnforcement(e.target.checked)} />
             <Alert tone={enforcement ? 'warning' : 'info'}>{enforcement ? t('adminBilling.settings.enforcementOn') : t('adminBilling.settings.enforcementOff')}</Alert>
@@ -76,7 +76,7 @@ function SettingsForm({ settings }: { settings: AdminBillingSettings }) {
         </Card>
 
         <Card role="region" aria-labelledby="billing-periods-heading">
-          <CardHeader id="billing-periods-heading" title={t('adminBilling.settings.periodsTitle')} description={t('adminBilling.settings.periodsDescription')} />
+          <CardHeader id="billing-periods-heading" title={t('adminBilling.settings.periodsTitle')} />
           <CardBody className="flex flex-col gap-4">
             <Checkbox label={t('adminBilling.settings.trialEnabled')} checked={trial} onChange={(e) => setTrial(e.target.checked)} />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

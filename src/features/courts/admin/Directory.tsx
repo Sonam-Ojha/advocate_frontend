@@ -93,7 +93,6 @@ function CourtAdminCard({ court }: { court: Court }) {
     <Card data-testid="admin-court">
       <CardHeader
         title={courtLabel(court)}
-        description={[t(`courts.type.${court.type}`), court.state].filter(Boolean).join(' · ')}
         as="h2"
         action={
           <span className="flex flex-wrap items-center gap-2">

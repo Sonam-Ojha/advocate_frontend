@@ -153,7 +153,7 @@ function PaymentView({ data, title }: { data: PaymentDetail; title: string }) {
       </div>
 
       <Card role="region" aria-labelledby="payment-refunds-heading">
-        <CardHeader id="payment-refunds-heading" title={t('adminPayments.detail.refunds')} description={t('adminPayments.detail.refundsHelp')} />
+        <CardHeader id="payment-refunds-heading" title={t('adminPayments.detail.refunds')} />
         <CardBody>
           {data.refunds.length === 0 ? (
             <EmptyState icon={Undo2} title={t('adminPayments.detail.noRefunds')} as="h3" className="py-6" />
@@ -168,7 +168,7 @@ function PaymentView({ data, title }: { data: PaymentDetail; title: string }) {
       </Card>
 
       <Card role="region" aria-labelledby="payment-disputes-heading">
-        <CardHeader id="payment-disputes-heading" title={t('adminPayments.detail.disputes')} description={t('adminPayments.detail.disputesHelp')} />
+        <CardHeader id="payment-disputes-heading" title={t('adminPayments.detail.disputes')} />
         <CardBody>
           {data.disputes.length === 0 ? (
             <EmptyState icon={Scale} title={t('adminPayments.detail.noDisputes')} as="h3" className="py-6" />
@@ -202,7 +202,7 @@ function PaymentView({ data, title }: { data: PaymentDetail; title: string }) {
       </Card>
 
       <Card role="region" aria-labelledby="payment-timeline-heading">
-        <CardHeader id="payment-timeline-heading" title={t('adminPayments.detail.timeline')} description={t('adminPayments.detail.timelineHelp')} />
+        <CardHeader id="payment-timeline-heading" title={t('adminPayments.detail.timeline')} />
         <CardBody>
           {timeline.length === 0 ? (
             <EmptyState icon={History} title={t('adminPayments.detail.noEvents')} as="h3" className="py-6" />

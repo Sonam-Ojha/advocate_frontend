@@ -31,7 +31,6 @@ export function SubscriptionDashboardPage() {
     <div className="flex flex-col gap-6" data-testid="subscription-dashboard">
       <PageHeader
         title={t('adminSubscriptions.dashboard.title')}
-        description={t('adminSubscriptions.dashboard.description')}
         actions={
           <div className="flex flex-wrap gap-2">
             {plans ? (
@@ -88,10 +87,10 @@ function AccessCounts() {
   )
 }
 
-function DashboardCard({ id, title, description, action, children }: { id: string; title: string; description?: string; action?: ReactNode; children: ReactNode }) {
+function DashboardCard({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <Card role="region" aria-labelledby={id}>
-      <CardHeader id={id} title={title} description={description} action={action} />
+      <CardHeader id={id} title={title} action={action} />
       <CardBody>{children}</CardBody>
     </Card>
   )
@@ -216,7 +215,6 @@ function ExpiringCard() {
     <DashboardCard
       id="dashboard-expiring"
       title={t('adminSubscriptions.dashboard.expiring')}
-      description={expiring.data ? t('adminSubscriptions.dashboard.expiringCount', { count: expiring.data.pagination.total }) : undefined}
       action={
         <ButtonLink to={paths.admin.subscriptionsExpiring} variant="ghost" size="sm" icon={CalendarClock}>
           {t('adminSubscriptions.dashboard.open')}
@@ -239,7 +237,6 @@ function NewestCard() {
     <DashboardCard
       id="dashboard-newest"
       title={t('adminSubscriptions.dashboard.newest')}
-      description={t('adminSubscriptions.dashboard.newestHelp')}
       action={
         <ButtonLink to={paths.admin.subscriptionsActive} variant="ghost" size="sm" icon={Users}>
           {t('adminSubscriptions.dashboard.open')}

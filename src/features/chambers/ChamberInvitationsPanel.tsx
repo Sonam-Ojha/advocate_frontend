@@ -25,7 +25,6 @@ export function ChamberInvitationsPanel({ chamber }: { chamber: Chamber }) {
     <Card data-testid="chamber-invitations">
       <CardHeader
         title={t('chambers.invitations.title')}
-        description={t('chambers.invitations.description')}
       />
       <CardBody className="flex flex-col gap-4">
         <SegmentedControl

@@ -50,7 +50,6 @@
       },
       "failed": {
         "title": "Failed payments",
-        "description": "Payments the provider declined, that were abandoned or that could not be completed.",
         "emptyTitle": "No failed payments",
         "empty": "No payment has failed.",
         "retryNote": "Failed payments are never retried automatically. The advocate can try again from their subscription page, which starts a new payment."
@@ -58,7 +57,6 @@
     },
     "reconciliation": {
       "title": "Reconciliation",
-      "description": "Each payment is compared with the provider's own record. A mismatch changes nothing by itself; review it on the payment.",
       "run": "Check recent payments",
       "done": "Checked {{checked}} payments: {{mismatch}} mismatches, {{recovered}} recovered.",
       "lastChecked": "Last checked",
@@ -81,13 +79,10 @@
       "amounts": "Amounts",
       "details": "Details",
       "refunds": "Refunds",
-      "refundsHelp": "A refund is complete only when the payment provider confirms it.",
       "noRefunds": "No refunds",
       "disputes": "Disputes",
-      "disputesHelp": "Disputes reported by the provider or recorded by an admin. A dispute does not change access by itself.",
       "noDisputes": "No disputes",
       "timeline": "Timeline",
-      "timelineHelp": "Payment events and provider notifications (type and outcome only).",
       "noEvents": "No events yet"
     },
     "amounts": {
@@ -153,7 +148,6 @@
     },
     "refunds": {
       "title": "Refunds",
-      "description": "Refunds and disputes across all payments. Refunds are started from a payment.",
       "tabs": "Refund sections",
       "refunds": "Refunds",
       "disputes": "Disputes",
@@ -165,7 +159,6 @@
     },
     "invoices": {
       "title": "Invoices",
-      "description": "Invoices issued for payments. Invoices are never edited: corrections are credit notes.",
       "searchPlaceholder": "Invoice number, reference, name, email or phone",
       "number": "Invoice",
       "issued": "Issued",
@@ -184,12 +177,10 @@
       "taxWithRate": "{{label}} ({{rate}}%)",
       "receiptNotice": "This is an invoice / receipt, not a tax invoice: tax invoices are issued only after the tax settings are verified.",
       "creditNotes": "Credit notes",
-      "creditNotesHelp": "Issued for refunds the provider confirmed.",
       "noCreditNotes": "No credit notes"
     },
     "providers": {
       "title": "Payment providers",
-      "description": "Which payment gateways are configured, available and selected, and which gateway each platform uses.",
       "keysTitle": "Keys are never shown",
       "keysNotice": "Provider keys are kept only in the server's environment. This page shows whether a provider is configured, never its keys.",
       "tableCaption": "Payment providers",
@@ -205,7 +196,6 @@
       "noneSelected": "No payment provider is selected: paid checkouts are refused. Only coupons that cover the full price work.",
       "sandboxSelected": "The development sandbox is selected. Payments and refunds are simulated; no real money moves.",
       "platformsTitle": "Gateway per platform",
-      "platformsHelp": "The server decides which gateway a purchase may use on each platform.",
       "gatewayFor": "Gateway",
       "webNote": "Purchases on the website use the selected provider.",
       "webNone": "No provider is selected, so purchases on the website are refused.",
@@ -217,10 +207,8 @@
     },
     "settings": {
       "title": "Billing settings",
-      "description": "Business and tax details printed on invoices, and renewal reminders.",
       "readOnly": "You can view these settings. Changing them needs the billing edit permission.",
       "businessTitle": "Business details",
-      "businessHelp": "Printed on new invoices. Earlier invoices keep the details they were issued with.",
       "sellerName": "Seller name",
       "sellerAddress": "Seller address",
       "sellerState": "State",
@@ -229,7 +217,6 @@
       "invoicePrefix": "Invoice number prefix",
       "invoicePrefixHint": "Letters, digits and hyphens, up to 20.",
       "taxTitle": "Tax",
-      "taxHelp": "Nothing about tax is preset: enter the label and rate that apply to your business.",
       "taxLabel": "Tax label",
       "taxLabelHint": "For example GST.",
       "taxPercent": "Tax rate (%)",
@@ -239,7 +226,6 @@
       "taxInvoiceReady": "Issue tax invoices",
       "saveBusiness": "Save business and tax settings",
       "remindersTitle": "Renewal reminders",
-      "remindersHelp": "When advocates are reminded before and after their subscription ends. Each reminder is sent once.",
       "remindersOff": "Subscription enforcement is off, so no renewal reminders are sent at the moment. These settings apply once it is on.",
       "beforeDays": "Before the end",
       "afterDays": "After a paid period ended",
@@ -254,7 +240,6 @@
       "addDayError": "Enter a whole number from {{min}} to {{max}}.",
       "add": "Add",
       "channelsTitle": "Channels",
-      "channelsHelp": "Each channel is still filtered by the advocate's notification preferences.",
       "saveReminders": "Save reminder settings",
       "errors": {
         "gstin": "Enter a 15-character GSTIN in the official format, or leave it empty.",

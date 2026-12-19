@@ -153,7 +153,7 @@ export function PersonDetail({ kind }: { kind: PeopleKind }) {
           </Card>
 
           <Card role="region" aria-labelledby="people-counts">
-            <CardHeader id="people-counts" title={t('adminPeople.detail.counts')} description={t('adminPeople.detail.countsHelp')} />
+            <CardHeader id="people-counts" title={t('adminPeople.detail.counts')} />
             <CardBody className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="people-counts">
               {advocate ? (
                 <>
@@ -218,7 +218,7 @@ function VerificationSummary({ detail }: { detail: AdvocateDetail }) {
   const requests = detail.verification.requests
   return (
     <Card role="region" aria-labelledby="people-verification">
-      <CardHeader id="people-verification" title={t('adminPeople.detail.verification')} description={t('peopleAccount.verification.manualNote')} />
+      <CardHeader id="people-verification" title={t('adminPeople.detail.verification')} />
       <CardBody className="flex flex-col gap-3" data-testid="people-verification">
         <p className="flex flex-wrap items-center gap-2 text-sm">
           <span className="font-medium text-foreground">{t('adminPeople.list.verification')}:</span>

@@ -71,25 +71,19 @@ describe('console: app control', () => {
     await screen.findByTestId('app-maintenance')
     expect(screen.getByText('You can view these settings but not change them.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Save changes' })).toBeNull()
-    // The console's Phase 18 pages appear in the navigation only with their permissions.
+    // App control is a Settings tab now, not a sidebar entry; campaigns still need their permission.
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getAllByRole('link', { name: 'App control' }).length).toBeGreaterThan(0)
+    expect(within(nav).queryByRole('link', { name: 'App control' })).toBeNull()
     expect(within(nav).queryByRole('link', { name: 'Notification campaigns' })).toBeNull()
   })
 
-  it('keeps app versions in Settings, not on the app control page', async () => {
+  it('opens app control, with app versions, as a Settings tab', async () => {
     mockApi(({ method, path }) => (method === 'GET' && path === '/admin/app-settings' ? ok(appSettings()) : undefined))
     renderRoute('/admin/app-control', owner)
-    await screen.findByTestId('app-maintenance')
-    expect(screen.queryByTestId('app-versions')).toBeNull()
-  })
-
-  it('shows app versions as a Settings tab', async () => {
-    mockApi(({ method, path }) => (method === 'GET' && path === '/admin/app-settings' ? ok(appSettings()) : undefined))
-    renderRoute('/admin/settings?tab=versions', owner)
-    expect(await screen.findByRole('tab', { name: 'App versions' })).toHaveAttribute('aria-selected', 'true')
-    expect(await screen.findByLabelText('Android: Minimum version')).toBeInTheDocument()
-    expect(screen.queryByTestId('app-maintenance')).toBeNull()
+    expect(await screen.findByRole('tab', { name: 'App control' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByTestId('app-maintenance')).toBeInTheDocument()
+    expect(screen.getByLabelText('Android: Minimum version')).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Feature control' })).toBeInTheDocument()
   })
 })
 

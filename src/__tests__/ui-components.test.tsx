@@ -64,14 +64,14 @@ describe('UI components', () => {
     expect(screen.getByRole('combobox', { name: 'Court' })).toBeInTheDocument()
   })
 
-  it('Card uses the 16px card radius and a subtle shadow', () => {
+  it('Card uses the 16px card radius and a subtle shadow; its header is a fixed-height bar with the title only', () => {
     const { container } = render(
       <Card>
-        <CardHeader title="Recent" description="Last 7 days" />
+        <CardHeader title="Recent" />
       </Card>,
     )
     expect(container.firstChild).toHaveClass('rounded-card', 'shadow-card', 'bg-surface')
-    expect(screen.getByRole('heading', { level: 2, name: 'Recent' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Recent' }).parentElement).toHaveClass('min-h-14', 'border-b')
   })
 
   it('Badge and Alert apply tones; Alert exposes its role', () => {

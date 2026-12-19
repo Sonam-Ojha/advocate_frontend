@@ -146,7 +146,7 @@ function Profile({ advocate }: { advocate: AdvocateDetail }) {
       </div>
 
       <Card className="self-start" data-testid="advocate-contact">
-        <CardHeader title={t('network.profile.sectionContact')} description={t('network.advocate.contactHint')} />
+        <CardHeader title={t('network.profile.sectionContact')} />
         <CardBody>
           <ul className="flex flex-col gap-4">
             {contactLine(Phone, t('network.profile.phone'), advocate.contact.phone, advocate.contact.phone_visibility)}

@@ -70,7 +70,6 @@ export function SubscriptionDetailPage() {
     <div className="flex flex-col gap-6" data-testid="subscription-detail">
       <PageHeader
         title={user?.name ?? t('adminSubscriptions.accountGone')}
-        description={[user?.email, user?.phone].filter(Boolean).join(' · ')}
         breadcrumbs={[{ label: t('adminSubscriptions.lists.active.title'), to: paths.admin.subscriptionsActive }]}
         meta={<SubscriptionStatusBadge status={subscription.status} />}
         actions={
@@ -127,7 +126,7 @@ export function SubscriptionDetailPage() {
           </CardBody>
         </Card>
         <Card role="region" aria-labelledby="subscription-access-heading">
-          <CardHeader id="subscription-access-heading" title={t('adminSubscriptions.detail.access')} description={t('adminSubscriptions.detail.accessHelp')} />
+          <CardHeader id="subscription-access-heading" title={t('adminSubscriptions.detail.access')} />
           <CardBody className="flex flex-col gap-3">
             {access ? <Facts items={accessFacts} testId="subscription-access" /> : <p className="text-sm text-muted">{t('adminSubscriptions.detail.noAccess')}</p>}
             {access?.complimentary ? <Badge tone="accent">{t('adminSubscriptions.detail.complimentaryFirst')}</Badge> : null}
@@ -136,7 +135,7 @@ export function SubscriptionDetailPage() {
       </div>
 
       <Card role="region" aria-labelledby="subscription-events-heading">
-        <CardHeader id="subscription-events-heading" title={t('adminSubscriptions.detail.events')} description={t('adminSubscriptions.detail.eventsHelp')} />
+        <CardHeader id="subscription-events-heading" title={t('adminSubscriptions.detail.events')} />
         <CardBody>
           <EventsTimeline events={data.events} />
         </CardBody>

@@ -105,26 +105,23 @@ function stubDownloads() {
 }
 
 describe('Super Admin business navigation (Phase 17)', () => {
-  it('shows the analytics items only to admins with the module permission, in their groups', async () => {
+  it('shows one Analytics entry with growth, engagement and revenue tabs to admins with the module permission', async () => {
     businessApi()
     renderRoute('/admin/analytics/growth', admin(['analytics.view']))
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'User growth' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Analytics' })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('link', { name: 'User growth' })).toHaveAttribute('href', '/admin/analytics/growth')
-    expect(within(nav).getByRole('link', { name: 'Engagement analytics' })).toBeInTheDocument()
-    expect(nav.querySelector('[data-nav-group="growth"]')).not.toBeNull()
-    expect(nav.querySelector('[data-nav-group="analytics"]')).not.toBeNull()
-    // Groups without built pages stay hidden.
-    expect(nav.querySelector('[data-nav-group="subscriptions"]')).toBeNull()
+    expect(within(nav).getByRole('link', { name: 'Analytics' })).toHaveAttribute('href', '/admin/analytics')
+    expect(within(nav).queryByRole('link', { name: 'User growth' })).toBeNull()
+    for (const name of ['User growth', 'Engagement analytics', 'Revenue dashboard']) expect(screen.getByRole('tab', { name })).toBeInTheDocument()
+    expect(within(nav).queryByRole('link', { name: 'Subscriptions' })).toBeNull()
   })
 
   it('hides every analytics item from an admin without the analytics module', async () => {
     mockApi(({ path }) => (path === '/admin/support' ? ok(paged([])) : undefined))
     renderRoute('/admin/analytics/growth', admin(['support.view']))
     const nav = await screen.findByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).queryByRole('link', { name: 'User growth' })).toBeNull()
-    expect(nav.querySelector('[data-nav-group="analytics"]')).toBeNull()
+    expect(within(nav).queryByRole('link', { name: 'Analytics' })).toBeNull()
   })
 })
 
@@ -208,7 +205,7 @@ describe('Super Admin business analytics pages (Phase 17, group D1)', () => {
     businessApi()
     await i18n.changeLanguage('hi')
     renderRoute('/admin/analytics/growth', makeUser(['super_admin'], [], { locale: 'hi', admin: admin(['analytics.view']).admin }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'User growth' })).toBeInTheDocument()
-    expect(screen.getAllByText(i18n.t('adminNav.groups.analytics', { lng: 'en' })).length).toBeGreaterThan(0)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Analytics' })).toBeInTheDocument()
+    expect(screen.getAllByText(i18n.t('adminRevenue.nav.revenue', { lng: 'en' })).length).toBeGreaterThan(0)
   })
 })

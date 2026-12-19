@@ -9,17 +9,17 @@ import {
   Card,
   Dialog,
   EmptyState,
+  CardChoices,
   FilterBar,
   Input,
   PageHeader,
   Pagination,
   QueryStates,
   SearchField,
-  TabPanel,
-  Tabs,
   Select,
   Table,
   Textarea,
+  useFilterPanel,
   useToast,
   type TableColumn,
 } from '@/components/ui'
@@ -41,6 +41,7 @@ const isAdvocate = (row: PersonRow): row is AdvocateRow => 'verification_status'
 
 type VerificationCounts = Record<'all' | (typeof VERIFICATION_FILTERS)[number], number>
 const VERIFICATION_ICONS = { unverified: ShieldAlert, pending: Clock, verified: BadgeCheck } as const
+const VERIFICATION_TONES = { unverified: 'danger', pending: 'warning', verified: 'success' } as const
 
 /**
  * Super Admin: the advocate or client list (Phase 16, group A). Search by name, email, phone (and enrollment number
@@ -68,6 +69,7 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
   const [bulk, setBulk] = useState<BulkAction | null>(null)
   const [result, setResult] = useState<{ message: string; data: BulkResult; names: Map<string, string> } | null>(null)
   const [exporting, setExporting] = useState(false)
+  const filterPanel = useFilterPanel(`${kind}-filters`)
   const q = useDebouncedValue(search.trim())
   const advocates = kind === 'advocates'
   const filters = advocates ? { search: q, status, verification, access, from, to, sort } : { search: q, status, from, to, sort }
@@ -205,66 +207,69 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
     <div className="flex flex-col gap-6" data-testid={`admin-${kind}`}>
       <PageHeader
         title={t(`adminPeople.${kind}.title`)}
-        description={t(`adminPeople.${kind}.description`)}
         actions={
-          can(`${kind}.export`) ? (
-            <Button variant="secondary" icon={Download} loading={exporting} onClick={() => void exportCsv()}>
-              {t('adminPeople.list.export')}
-            </Button>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can(`${kind}.export`) ? (
+              <Button variant="secondary" icon={Download} loading={exporting} onClick={() => void exportCsv()}>
+                {t('adminPeople.list.export')}
+              </Button>
+            ) : null}
+          </>
         }
       />
 
       {advocates ? (
-        <Tabs
+        <CardChoices
           label={t('adminPeople.list.verification')}
-          value={verification || 'all'}
-          onChange={(value) => change(setVerification)(value === 'all' ? '' : value)}
+          value={verification}
+          onChange={change(setVerification)}
           items={[
-            { value: 'all', label: t('adminPeople.list.allVerification'), icon: Users, count: counts?.all },
-            ...VERIFICATION_FILTERS.map((value) => ({ value, label: t(`peopleAccount.verificationStates.${value}`), icon: VERIFICATION_ICONS[value], count: counts?.[value] })),
+            { value: '', label: t('adminPeople.list.allVerification'), icon: Users, count: counts?.all },
+            ...VERIFICATION_FILTERS.map((value) => ({ value, label: t(`peopleAccount.verificationStates.${value}`), icon: VERIFICATION_ICONS[value], tone: VERIFICATION_TONES[value], count: counts?.[value] })),
           ]}
         />
       ) : null}
 
-      <TabPanel label={t('adminPeople.list.verification')} value={verification || 'all'} className="flex flex-col gap-6">
-      <FilterBar label={t('adminPeople.list.filters')}>
-        <SearchField
-          label={t('adminPeople.list.search')}
-          showLabel
-          value={search}
-          placeholder={t(`adminPeople.${kind}.searchPlaceholder`)}
-          onChange={change(setSearch)}
-          className="sm:col-span-2 lg:w-80"
-        />
-        <Select label={t('adminPeople.list.status')} value={status} onChange={(e) => change(setStatus)(e.target.value)}>
-          <option value="">{t('adminConsole.anyStatus')}</option>
-          {ACCOUNT_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminPeople.accountStatuses.${value}`)}
-            </option>
-          ))}
-        </Select>
-        {advocates ? (
-          <>
-            <Select label={t('adminPeople.list.access')} value={access} onChange={(e) => change(setAccess)(e.target.value)}>
-              <option value="">{t('adminPeople.list.any')}</option>
-              {ACCESS_FILTERS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`adminPeople.accessStates.${value}`)}
-                </option>
-              ))}
-            </Select>
-          </>
-        ) : null}
-        <Input label={t('adminPeople.list.joinedFrom')} type="date" value={from} max={to || undefined} onChange={(e) => change(setFrom)(e.target.value)} />
-        <Input label={t('adminPeople.list.joinedTo')} type="date" value={to} min={from || undefined} onChange={(e) => change(setTo)(e.target.value)} />
-        <Select label={t('adminPeople.list.sort')} value={sort} onChange={(e) => change(setSort)(e.target.value)}>
-          <option value="">{t('adminPeople.list.sorts.joined')}</option>
-          <option value="name">{t('adminPeople.list.sorts.name')}</option>
-          <option value="last_sign_in">{t('adminPeople.list.sorts.last_sign_in')}</option>
-        </Select>
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminPeople.list.filters')}>
+          <SearchField
+            label={t('adminPeople.list.search')}
+            showLabel
+            value={search}
+            placeholder={t(`adminPeople.${kind}.searchPlaceholder`)}
+            onChange={change(setSearch)}
+            className="sm:col-span-2 lg:w-80"
+          />
+          <Select label={t('adminPeople.list.status')} value={status} onChange={(e) => change(setStatus)(e.target.value)}>
+            <option value="">{t('adminConsole.anyStatus')}</option>
+            {ACCOUNT_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminPeople.accountStatuses.${value}`)}
+              </option>
+            ))}
+          </Select>
+          {advocates ? (
+            <>
+              <Select label={t('adminPeople.list.access')} value={access} onChange={(e) => change(setAccess)(e.target.value)}>
+                <option value="">{t('adminPeople.list.any')}</option>
+                {ACCESS_FILTERS.map((value) => (
+                  <option key={value} value={value}>
+                    {t(`adminPeople.accessStates.${value}`)}
+                  </option>
+                ))}
+              </Select>
+            </>
+          ) : null}
+          <Input label={t('adminPeople.list.joinedFrom')} type="date" value={from} max={to || undefined} onChange={(e) => change(setFrom)(e.target.value)} />
+          <Input label={t('adminPeople.list.joinedTo')} type="date" value={to} min={from || undefined} onChange={(e) => change(setTo)(e.target.value)} />
+          <Select label={t('adminPeople.list.sort')} value={sort} onChange={(e) => change(setSort)(e.target.value)}>
+            <option value="">{t('adminPeople.list.sorts.joined')}</option>
+            <option value="name">{t('adminPeople.list.sorts.name')}</option>
+            <option value="last_sign_in">{t('adminPeople.list.sorts.last_sign_in')}</option>
+          </Select>
+        </FilterBar>
+      )}
 
       {result ? (
         <Alert tone={result.data.skipped > 0 ? 'warning' : 'success'} role="status">
@@ -343,7 +348,6 @@ export function PeopleList({ kind }: { kind: PeopleKind }) {
           }}
         />
       ) : null}
-      </TabPanel>
     </div>
   )
 }

@@ -23,7 +23,7 @@ export function AiLibraryPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-ai-library">
-      <PageHeader title={t('adminAi.library.title')} description={t('adminAi.library.description')} />
+      <PageHeader title={t('adminAi.library.title')} />
       <Alert tone="info" title={t('adminAi.library.sourcesTitle')}>
         <span data-testid="library-sources-note">{t('adminAi.library.sourcesNote')}</span>
       </Alert>

@@ -105,7 +105,7 @@ export function OnboardingCard({ query }: { query: ReturnType<typeof useEngageme
   const data = query.data?.onboarding
   return (
     <Card data-testid="onboarding-card">
-      <CardHeader title={t('adminBusiness.onboarding.title')} description={t('adminBusiness.onboarding.description')} />
+      <CardHeader title={t('adminBusiness.onboarding.title')} />
       <CardBody>
         {data ? (
           data.registered === 0 ? (

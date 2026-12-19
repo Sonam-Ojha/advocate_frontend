@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+import { useContext, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { InTabContext } from './inTab'
 import { cn } from '@/lib/cn'
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
 
@@ -20,6 +22,15 @@ interface PageHeaderProps {
  * right. Titles wrap (never clip) at every text size and in Hindi.
  */
 export function PageHeader({ title, description, actions, breadcrumbs, meta, className, testId }: PageHeaderProps) {
+  const tab = useContext(InTabContext)
+  if (tab) {
+    return (
+      <>
+        {meta ? <div className="flex flex-wrap items-center gap-2 text-sm text-muted-strong">{meta}</div> : null}
+        {actions && tab.actions ? createPortal(<div className="flex min-w-0 flex-wrap items-center gap-2">{actions}</div>, tab.actions) : null}
+      </>
+    )
+  }
   return (
     <div className={cn('flex flex-col gap-4', className)} data-testid={testId}>
       {breadcrumbs && breadcrumbs.length > 0 ? <Breadcrumbs items={breadcrumbs} /> : null}

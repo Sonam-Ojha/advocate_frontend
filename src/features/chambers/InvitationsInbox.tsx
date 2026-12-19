@@ -21,7 +21,7 @@ export function InvitationsInbox() {
 
   return (
     <Card role="region" aria-labelledby="chamber-inbox-heading" data-testid="chamber-invitations-inbox">
-      <CardHeader id="chamber-inbox-heading" title={t('chambers.inbox.title')} description={t('chambers.inbox.description')} />
+      <CardHeader id="chamber-inbox-heading" title={t('chambers.inbox.title')} />
       <CardBody className="flex flex-col gap-4">
         {done ? (
           <Alert tone="success" role="status">

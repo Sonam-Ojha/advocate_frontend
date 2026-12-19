@@ -123,7 +123,7 @@ describe('Super Admin payments (Phase 17 group B)', () => {
     const fetchMock = api(({ path }) => (path === '/admin/payments/export' ? ok({ csv: true }) : undefined))
     renderRoute('/admin/payments', admin(['payments.view', 'payments.export']))
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Transactions' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Payments and billing' })).toBeInTheDocument()
     expect(await screen.findByText('Asha Verma')).toBeInTheDocument()
     expect(screen.getByText('as***@example.com · ******3210')).toBeInTheDocument()
     expect(screen.getByTestId('payments-totals')).toHaveTextContent('1 payments')
@@ -242,7 +242,7 @@ describe('Super Admin payments (Phase 17 group B)', () => {
     api()
     await i18n.changeLanguage('hi')
     renderRoute('/admin/payments', admin(['payments.view'], 'hi'))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Transactions' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Payments and billing' })).toBeInTheDocument()
     expect((await screen.findAllByText('Paid')).length).toBeGreaterThan(0)
     expect(screen.getAllByText('Matched').length).toBeGreaterThan(0)
   })

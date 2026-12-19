@@ -413,7 +413,7 @@ describe('client invitation', () => {
 
   it('sends the old in-portal invitation link home (no client pages on the website)', async () => {
     const { router } = renderRoute('/client/invitations/tok123', clientUser())
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
   })
 
   it('explains a revoked link', async () => {

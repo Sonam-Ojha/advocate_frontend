@@ -155,7 +155,6 @@
     },
     "dashboard": {
       "title": "Subscription dashboard",
-      "description": "Access by status, free launch, trials and subscriptions ending soon. Every figure comes from current records.",
       "byAccess": "Advocates by access",
       "ofAdvocates_one": "of {{count}} advocate",
       "ofAdvocates_other": "of {{count}} advocates",
@@ -172,12 +171,10 @@
       "expiringCount_one": "{{count}} trial or paid period",
       "expiringCount_other": "{{count}} trials and paid periods",
       "ends": "ends {{date}}",
-      "newest": "Newest subscription records",
-      "newestHelp": "The latest subscription rows. Open one to see its full status history."
+      "newest": "Newest subscription records"
     },
     "plans": {
       "title": "Subscription plans",
-      "description": "Plans advocates can buy or be given. Changes to terms make a new version; existing subscribers keep theirs.",
       "new": "New plan",
       "back": "Back to plans",
       "visibility": "Visibility",
@@ -211,7 +208,6 @@
       "fixErrors": "Check the highlighted fields.",
       "saved": "Plan saved.",
       "basics": "Names and description",
-      "basicsHelp": "English and Hindi. The Hindi name is shown in the Hindi interface.",
       "code": "Code",
       "codeHint": "Lowercase letters, digits, hyphens and underscores. Cannot be changed later.",
       "codeFixed": "The code cannot be changed.",
@@ -220,7 +216,6 @@
       "descriptionEn": "Description (English)",
       "descriptionHi": "Description (Hindi)",
       "pricing": "Price and duration",
-      "pricingHelp": "Prices are typed in rupees and stored in paise. Tax is added from the billing settings.",
       "price": "Price ({{currency}})",
       "priceHint": "0 makes a free plan.",
       "discountPercent": "Discount (%)",
@@ -238,7 +233,6 @@
       "daysHint": "1 to 3650 days.",
       "netPrice": "Price after discounts (before tax)",
       "visibilityTitle": "Visibility and promotion",
-      "visibilityHelp": "Who sees the plan, its position, and an optional promotion window.",
       "visibilityHints": {
         "public": "Every advocate sees it while it is active.",
         "invitation": "Only advocates you invite see it.",
@@ -253,7 +247,6 @@
       "availableUntil": "Available until",
       "windowHint": "Optional. Dates are in the billing timezone ({{timezone}}).",
       "trialTitle": "Trial, grace period and renewal",
-      "trialHelp": "Leave days empty to use the platform setting.",
       "trialEligible": "This plan can be tried for free",
       "trialDays": "Trial days",
       "graceDays": "Grace period (days)",
@@ -261,7 +254,6 @@
       "renewal": "Renewal",
       "renewalManual": "Manual: the advocate renews by paying again. Nothing is ever charged automatically.",
       "entitlements": "Features and limits",
-      "entitlementsHelp": "What the plan includes. Enforced by the server.",
       "create": "Create plan",
       "save": "Save plan",
       "errors": {
@@ -310,7 +302,6 @@
         "draft": "Move to draft"
       },
       "terms": "Current terms",
-      "termsHelp": "What new purchases get. Subscribers keep the version they bought.",
       "price": "List price",
       "discounts": "Discounts",
       "discountLine": "{{percent}}% + {{fixed}} = {{total}}",
@@ -339,7 +330,6 @@
     },
     "invitations": {
       "title": "Plan invitations",
-      "help": "An invitation-only plan is offered only to the advocates invited here.",
       "advocate": "Advocate",
       "expires": "Valid until (optional)",
       "send": "Invite",
@@ -365,19 +355,16 @@
       "endsWithin_other": "{{count}} days",
       "active": {
         "title": "Active subscriptions",
-        "description": "Subscription records of advocates, active first. Open one for its history and actions.",
         "emptyTitle": "No active subscriptions",
         "empty": "No advocate has a subscription with this status yet."
       },
       "trials": {
         "title": "Free trials",
-        "description": "Running and ended free trials. A trial that ends never turns into a charge.",
         "emptyTitle": "No free trials",
         "empty": "No advocate has started a free trial yet."
       },
       "expiring": {
         "title": "Expiring subscriptions",
-        "description": "Trials and paid periods that end within the chosen days, soonest first.",
         "emptyTitle": "Nothing ends soon",
         "empty": "No trial or paid period ends within these days."
       }
@@ -392,7 +379,6 @@
       "suspendedAt": "Suspended on",
       "statusChanged": "Status last changed",
       "access": "Access now",
-      "accessHelp": "Computed by the server for this request; complimentary access and free launch come first.",
       "accessStatus": "Access",
       "mode": "Mode",
       "enforced": "Enforced",
@@ -402,7 +388,6 @@
       "noAccess": "The account no longer exists.",
       "complimentaryFirst": "Complimentary access applies before this subscription",
       "events": "Status history",
-      "eventsHelp": "Every status change with its reason and who made it.",
       "noEvents": "No status changes recorded yet.",
       "fromTo": "{{from}} → {{to}}",
       "cancelNotice": "The advocate cancelled on {{requested}}. Access continues until {{date}}; then the subscription ends without a grace period. The advocate can undo this before that date.",
@@ -421,9 +406,7 @@
     },
     "freeLaunch": {
       "title": "Free launch settings",
-      "description": "While free launch is on, advocates use the product without paying. It ends only on a scheduled date after advance notices.",
       "statusTitle": "Free launch",
-      "statusHelp": "Complimentary access and paid periods are never affected by free launch.",
       "state": "State",
       "on": "On",
       "onInactive": "On (not in effect now)",
@@ -461,7 +444,6 @@
       "understood": "I understand that advocates will be notified and nobody is charged automatically",
       "scheduleConfirm": "Schedule paid mode",
       "plansTitle": "Plans and purchases",
-      "plansHelp": "Whether advocates see paid plans and can buy them, and how a plan change is priced.",
       "plansVisible": "Advocates can see paid plans",
       "purchasesEnabled": "Advocates can buy plans",
       "purchasesNeedPlans": "Purchases stay off while plans are hidden.",
@@ -475,7 +457,6 @@
         "credit_unused": "The unused part of a paid period is taken off the upgrade price."
       },
       "entitlementsTitle": "Free launch entitlements",
-      "entitlementsHelp": "Features and limits of advocates relying on free launch.",
       "save": "Save settings"
     },
     "complimentary": {

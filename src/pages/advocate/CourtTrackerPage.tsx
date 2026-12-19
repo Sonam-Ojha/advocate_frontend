@@ -203,7 +203,7 @@ function DirectoryTab() {
       ))}
       {data ? <Pagination page={data.pagination.page} lastPage={data.pagination.last_page} total={data.pagination.total} perPage={data.pagination.per_page} onChange={setPage} /> : null}
       <Card>
-        <CardHeader title={t('courts.picker.addCourt')} description={t('courts.directory.addHint')} as="h2" />
+        <CardHeader title={t('courts.picker.addCourt')} as="h2" />
         <CardBody>
           <AddCourtForm key={q} initialName={q} onAdded={(court) => setSearch(court.name)} />
         </CardBody>

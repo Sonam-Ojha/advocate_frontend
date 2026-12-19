@@ -1,7 +1,7 @@
 import { Download, ScrollText, Search } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge, Button, Card, Dialog, EmptyState, FilterBar, Input, PageHeader, Pagination, QueryStates, SearchField, Select, Table, useToast, type TableColumn, type Tone } from '@/components/ui'
+import { Badge, Button, Card, Dialog, EmptyState, FilterBar, Input, PageHeader, Pagination, QueryStates, SearchField, Select, Table, useToast, type TableColumn, type Tone, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { queryString, useAdminAudit } from '@/features/admin/queries'
 import { AUDIT_RESULTS, type AdminAuditEntry, type AuditResult } from '@/features/admin/types'
@@ -35,6 +35,7 @@ function useActionLabel() {
  * Secrets never reach it (the server strips passwords, keys and codes). The CSV export asks for the password again.
  */
 export function AdminAuditPage() {
+  const filterPanel = useFilterPanel('admin-audit-page-filters')
   const { t, i18n } = useTranslation()
   const { can } = useAdminAccess()
   const toast = useToast()
@@ -102,78 +103,82 @@ export function AdminAuditPage() {
     <div className="flex flex-col gap-6" data-testid="admin-audit">
       <PageHeader
         title={t('adminConsole.audit.title')}
-        description={t('adminConsole.audit.description')}
         actions={
-          can('audit.export') ? (
-            <Button variant="secondary" icon={Download} loading={exporting} onClick={() => void exportCsv()}>
-              {t('adminConsole.audit.export')}
-            </Button>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can('audit.export') ? (
+              <Button variant="secondary" icon={Download} loading={exporting} onClick={() => void exportCsv()}>
+                {t('adminConsole.audit.export')}
+              </Button>
+            ) : null}
+          </>
         }
       />
-      <FilterBar label={t('adminConsole.audit.filters')}>
-        <SearchField
-          label={t('adminConsole.audit.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminConsole.audit.searchPlaceholder')}
-          onChange={(value) => {
-            setSearch(value)
-            reset()
-          }}
-          className="sm:col-span-2 lg:w-72"
-        />
-        <Select
-          label={t('adminConsole.audit.table.module')}
-          value={module}
-          onChange={(e) => {
-            setModule(e.target.value)
-            reset()
-          }}
-        >
-          <option value="">{t('adminConsole.audit.anyModule')}</option>
-          {(query.data?.modules ?? []).map((value) => (
-            <option key={value} value={value}>
-              {moduleLabel(value)}
-            </option>
-          ))}
-        </Select>
-        <Select
-          label={t('adminConsole.audit.table.result')}
-          value={result}
-          onChange={(e) => {
-            setResult(e.target.value)
-            reset()
-          }}
-        >
-          <option value="">{t('adminConsole.anyStatus')}</option>
-          {AUDIT_RESULTS.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminConsole.audit.results.${value}`)}
-            </option>
-          ))}
-        </Select>
-        <Input
-          label={t('adminConsole.from')}
-          type="date"
-          value={from}
-          max={to || undefined}
-          onChange={(e) => {
-            setFrom(e.target.value)
-            reset()
-          }}
-        />
-        <Input
-          label={t('adminConsole.to')}
-          type="date"
-          value={to}
-          min={from || undefined}
-          onChange={(e) => {
-            setTo(e.target.value)
-            reset()
-          }}
-        />
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminConsole.audit.filters')}>
+          <SearchField
+            label={t('adminConsole.audit.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminConsole.audit.searchPlaceholder')}
+            onChange={(value) => {
+              setSearch(value)
+              reset()
+            }}
+            className="sm:col-span-2 lg:w-72"
+          />
+          <Select
+            label={t('adminConsole.audit.table.module')}
+            value={module}
+            onChange={(e) => {
+              setModule(e.target.value)
+              reset()
+            }}
+          >
+            <option value="">{t('adminConsole.audit.anyModule')}</option>
+            {(query.data?.modules ?? []).map((value) => (
+              <option key={value} value={value}>
+                {moduleLabel(value)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            label={t('adminConsole.audit.table.result')}
+            value={result}
+            onChange={(e) => {
+              setResult(e.target.value)
+              reset()
+            }}
+          >
+            <option value="">{t('adminConsole.anyStatus')}</option>
+            {AUDIT_RESULTS.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminConsole.audit.results.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <Input
+            label={t('adminConsole.from')}
+            type="date"
+            value={from}
+            max={to || undefined}
+            onChange={(e) => {
+              setFrom(e.target.value)
+              reset()
+            }}
+          />
+          <Input
+            label={t('adminConsole.to')}
+            type="date"
+            value={to}
+            min={from || undefined}
+            onChange={(e) => {
+              setTo(e.target.value)
+              reset()
+            }}
+          />
+        </FilterBar>
+      )}
 
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />

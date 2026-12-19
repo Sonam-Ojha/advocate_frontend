@@ -29,7 +29,7 @@ export function MembersPanel({ chamber }: { chamber: Chamber }) {
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3" data-testid="chamber-members">
       <div className="flex min-w-0 flex-col gap-6 xl:col-span-2">
         <Card>
-          <CardHeader title={t('chambers.members.title')} description={t('chambers.members.description')} />
+          <CardHeader title={t('chambers.members.title')} />
           <CardBody className="flex flex-col gap-4">
             {notice ? (
               <Alert tone="success" role="status">
@@ -281,7 +281,7 @@ function InviteForm({ chamber }: { chamber: Chamber }) {
 
   return (
     <Card className="self-start" data-testid="chamber-invite-form">
-      <CardHeader title={t('chambers.invite.title')} description={t('chambers.invite.description')} />
+      <CardHeader title={t('chambers.invite.title')} />
       <CardBody>
         <form onSubmit={submit} noValidate aria-label={t('chambers.invite.title')} className="flex flex-col gap-4">
           {sent ? (

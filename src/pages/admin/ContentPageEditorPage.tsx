@@ -223,7 +223,7 @@ function PageEditor({ page }: { page: CmsPageDetail }) {
             <Input label={t('adminContent.pages.titleEn')} value={input.title_en} onChange={(e) => set('title_en', e.target.value)} maxLength={200} error={errors.title_en} required />
             <Textarea label={t('adminContent.pages.bodyEn')} hint={t('adminContent.plainTextHint')} value={input.body_en} onChange={(e) => set('body_en', e.target.value)} rows={14} error={errors.body_en} required />
           </FormSection>
-          <FormSection title={t('adminContent.hindi')} description={t('adminContent.pages.hindiHelp')} columns={1}>
+          <FormSection title={t('adminContent.hindi')} columns={1}>
             <Input label={t('adminContent.pages.titleHi')} value={input.title_hi ?? ''} onChange={(e) => set('title_hi', e.target.value)} maxLength={200} error={errors.title_hi} lang="hi" />
             <Textarea label={t('adminContent.pages.bodyHi')} value={input.body_hi ?? ''} onChange={(e) => set('body_hi', e.target.value)} rows={14} error={errors.body_hi} lang="hi" />
           </FormSection>

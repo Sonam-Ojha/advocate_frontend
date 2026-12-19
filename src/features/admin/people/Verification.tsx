@@ -113,7 +113,7 @@ export function VerificationRequestView() {
             </CardBody>
           </Card>
           <Card role="region" aria-labelledby="verification-documents">
-            <CardHeader id="verification-documents" title={t('adminPeople.verification.documents')} description={t('adminPeople.verification.documentsHelp')} />
+            <CardHeader id="verification-documents" title={t('adminPeople.verification.documents')} />
             <CardBody>
               <VerificationDocumentList documents={request.documents ?? []} pathOf={(document) => `/admin/verification/${request.uuid}/documents/${document.uuid}`} />
             </CardBody>

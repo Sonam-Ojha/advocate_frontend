@@ -119,7 +119,7 @@ function ClientForm({ client }: { client?: Client }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('practice.clients.sectionContact')} description={t('practice.clients.contactHint')} />
+        <CardHeader title={t('practice.clients.sectionContact')} />
         <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input label={t('practice.clients.phone')} type="tel" inputMode="tel" autoComplete="off" {...bind('phone')} />
           <Input label={t('practice.clients.alternatePhone')} type="tel" inputMode="tel" autoComplete="off" {...bind('alternate_phone')} />
@@ -132,7 +132,7 @@ function ClientForm({ client }: { client?: Client }) {
       </Card>
 
       <Card>
-        <CardHeader title={t('practice.clients.internalNotes')} description={t('practice.clients.internalNotesHint')} />
+        <CardHeader title={t('practice.clients.internalNotes')} />
         <CardBody>
           <Textarea label={t('practice.clients.internalNotes')} hideLabel rows={4} {...bind('internal_notes')} />
         </CardBody>

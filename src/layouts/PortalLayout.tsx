@@ -55,8 +55,7 @@ export function PortalLayout({ portal }: PortalLayoutProps) {
   useChatRealtime(user?.uuid ?? null, chat)
 
   const handleSignOut = () => {
-    const signInPath = portal.key === 'admin' ? paths.adminLogin : paths.login
-    void signOut().finally(() => navigate(signInPath, { replace: true }))
+    void signOut().finally(() => navigate(paths.login, { replace: true }))
   }
 
   // Phase 16: advocates with admin access open the console from their menu; in the console they can leave it and keep

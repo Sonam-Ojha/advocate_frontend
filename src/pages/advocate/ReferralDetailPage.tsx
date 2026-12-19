@@ -104,7 +104,6 @@ function Detail({ referral }: { referral: ReferralDetail }) {
         <Card data-testid="referral-files">
           <CardHeader
             title={t('referrals.detail.documents')}
-            description={t('referrals.detail.documentsHint')}
             action={
               referral.can.manage_files ? (
                 <>
@@ -170,7 +169,7 @@ function Detail({ referral }: { referral: ReferralDetail }) {
         </Card>
 
         <Card data-testid="referral-events">
-          <CardHeader title={t('referrals.detail.history')} description={t('referrals.detail.historyHint')} />
+          <CardHeader title={t('referrals.detail.history')} />
           <CardBody>
             <ol className="flex flex-col gap-3">
               {referral.events.map((event, index) => (

@@ -22,7 +22,7 @@ export function FreeLaunchPage() {
   const settings = useSubscriptionSettings()
   return (
     <div className="flex flex-col gap-6" data-testid="free-launch">
-      <PageHeader title={t('adminSubscriptions.freeLaunch.title')} description={t('adminSubscriptions.freeLaunch.description')} />
+      <PageHeader title={t('adminSubscriptions.freeLaunch.title')} />
       {!settings.data ? (
         <QueryStates skeleton="form" isPending={settings.isPending} isError={settings.isError} error={settings.error} onRetry={() => void settings.refetch()} />
       ) : (
@@ -66,7 +66,6 @@ function StatusCard({ settings }: { settings: SubscriptionSettings }) {
       <CardHeader
         id="free-launch-status-heading"
         title={t('adminSubscriptions.freeLaunch.statusTitle')}
-        description={t('adminSubscriptions.freeLaunch.statusHelp')}
         action={
           editable ? (
             <div className="flex flex-wrap gap-2" data-testid="free-launch-actions">
@@ -249,7 +248,7 @@ function SettingsForm({ settings }: { settings: SubscriptionSettings }) {
         </Alert>
       ) : null}
       {!editable ? <Alert tone="info">{t('adminSubscriptions.readOnly')}</Alert> : null}
-      <FormSection id="free-launch-plans" title={t('adminSubscriptions.freeLaunch.plansTitle')} description={t('adminSubscriptions.freeLaunch.plansHelp')}>
+      <FormSection id="free-launch-plans" title={t('adminSubscriptions.freeLaunch.plansTitle')}>
         <Checkbox label={t('adminSubscriptions.freeLaunch.plansVisible')} checked={plansVisible} disabled={!editable} onChange={(e) => setPlansVisible(e.target.checked)} />
         <div className="flex flex-col gap-1">
           <Checkbox
@@ -283,7 +282,7 @@ function SettingsForm({ settings }: { settings: SubscriptionSettings }) {
           error={errors.notice ?? server.paid_mode_notice_days}
         />
       </FormSection>
-      <FormSection id="free-launch-entitlements" title={t('adminSubscriptions.freeLaunch.entitlementsTitle')} description={t('adminSubscriptions.freeLaunch.entitlementsHelp')} columns={1}>
+      <FormSection id="free-launch-entitlements" title={t('adminSubscriptions.freeLaunch.entitlementsTitle')} columns={1}>
         <EntitlementsEditor
           idPrefix="free-launch"
           features={features}

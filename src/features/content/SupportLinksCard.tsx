@@ -1,4 +1,4 @@
-import { FileText, LifeBuoy, Lightbulb } from 'lucide-react'
+import { FileText, LifeBuoy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ButtonLink, Card, CardBody, CardHeader } from '@/components/ui'
@@ -19,14 +19,11 @@ export function SupportLinksCard({ portal }: { portal: ContentPortal }) {
 
   return (
     <Card role="region" aria-labelledby="help-requests" data-testid="support-links">
-      <CardHeader id="help-requests" title={t('supportCenter.helpCardTitle')} description={t('supportCenter.helpCardBody')} />
+      <CardHeader id="help-requests" title={t('supportCenter.helpCardTitle')} />
       <CardBody className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2">
           <ButtonLink to={p.support} icon={LifeBuoy}>
             {t('supportCenter.title')}
-          </ButtonLink>
-          <ButtonLink to={p.feedback} variant="secondary" icon={Lightbulb}>
-            {t('feedbackCenter.title')}
           </ButtonLink>
         </div>
         {published.length > 0 ? (

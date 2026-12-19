@@ -2,7 +2,7 @@ import { FileText, Search } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
-import { Alert, Badge, ButtonLink, Card, CardBody, CardHeader, EmptyState, FilterBar, Input, PageHeader, Pagination, QueryStates, SearchField, Select, Table, type TableColumn } from '@/components/ui'
+import { Alert, Badge, ButtonLink, Card, CardBody, CardHeader, EmptyState, FilterBar, Input, PageHeader, Pagination, QueryStates, SearchField, Select, Table, type TableColumn, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { DownloadButton, PaymentStatusBadge, RefundStatusBadge } from '@/features/admin/payments/components'
 import { useMoney, usePaymentLabel, useWhen } from '@/features/admin/payments/format'
@@ -19,6 +19,7 @@ import { paths } from '@/routes/paths'
  * credit notes. `invoices.view` / `invoices.export`.
  */
 export function AdminInvoicesPage() {
+  const filterPanel = useFilterPanel('admin-invoices-page-filters')
   const { t, i18n } = useTranslation()
   const { can } = useAdminAccess()
   const label = usePaymentLabel()
@@ -96,40 +97,44 @@ export function AdminInvoicesPage() {
     <div className="flex flex-col gap-6" data-testid="admin-invoices">
       <PageHeader
         title={title}
-        description={t('adminPayments.invoices.description')}
         actions={
-          can('invoices.export') ? (
-            <DownloadButton testId="export-invoices" onDownload={() => downloadInvoicesCsv(filters)}>
-              {t('adminPayments.exportCsv')}
-            </DownloadButton>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can('invoices.export') ? (
+              <DownloadButton testId="export-invoices" onDownload={() => downloadInvoicesCsv(filters)}>
+                {t('adminPayments.exportCsv')}
+              </DownloadButton>
+            ) : null}
+          </>
         }
       />
-      <FilterBar label={t('adminPayments.filters')}>
-        <SearchField
-          label={t('adminPayments.search')}
-          showLabel
-          value={search}
-          placeholder={t('adminPayments.invoices.searchPlaceholder')}
-          onChange={reset(setSearch)}
-          className="sm:col-span-2 lg:w-72"
-        />
-        <Select label={t('adminPayments.invoices.paymentStatus')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
-          <option value="">{t('adminPayments.any')}</option>
-          {PAYMENT_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {label('statuses', value)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminPayments.invoices.kind')} value={kind} onChange={(e) => reset(setKind)(e.target.value)}>
-          <option value="">{t('adminPayments.any')}</option>
-          <option value="1">{label('invoiceKinds', 'tax_invoice')}</option>
-          <option value="0">{label('invoiceKinds', 'invoice_receipt')}</option>
-        </Select>
-        <Input label={t('adminPayments.from')} type="date" value={from} max={to || undefined} onChange={(e) => reset(setFrom)(e.target.value)} />
-        <Input label={t('adminPayments.to')} type="date" value={to} min={from || undefined} onChange={(e) => reset(setTo)(e.target.value)} error={badRange ? t('adminPayments.badRange') : undefined} />
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminPayments.filters')}>
+          <SearchField
+            label={t('adminPayments.search')}
+            showLabel
+            value={search}
+            placeholder={t('adminPayments.invoices.searchPlaceholder')}
+            onChange={reset(setSearch)}
+            className="sm:col-span-2 lg:w-72"
+          />
+          <Select label={t('adminPayments.invoices.paymentStatus')} value={status} onChange={(e) => reset(setStatus)(e.target.value)}>
+            <option value="">{t('adminPayments.any')}</option>
+            {PAYMENT_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {label('statuses', value)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('adminPayments.invoices.kind')} value={kind} onChange={(e) => reset(setKind)(e.target.value)}>
+            <option value="">{t('adminPayments.any')}</option>
+            <option value="1">{label('invoiceKinds', 'tax_invoice')}</option>
+            <option value="0">{label('invoiceKinds', 'invoice_receipt')}</option>
+          </Select>
+          <Input label={t('adminPayments.from')} type="date" value={from} max={to || undefined} onChange={(e) => reset(setFrom)(e.target.value)} />
+          <Input label={t('adminPayments.to')} type="date" value={to} min={from || undefined} onChange={(e) => reset(setTo)(e.target.value)} error={badRange ? t('adminPayments.badRange') : undefined} />
+        </FilterBar>
+      )}
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
       ) : query.data.items.length === 0 ? (
@@ -230,7 +235,7 @@ function InvoiceView({ invoice }: { invoice: AdminInvoiceDetail }) {
         </Card>
       </div>
       <Card role="region" aria-labelledby="invoice-credit-heading">
-        <CardHeader id="invoice-credit-heading" title={t('adminPayments.invoices.creditNotes')} description={t('adminPayments.invoices.creditNotesHelp')} />
+        <CardHeader id="invoice-credit-heading" title={t('adminPayments.invoices.creditNotes')} />
         <CardBody>
           {invoice.credit_notes.length === 0 ? (
             <EmptyState icon={FileText} title={t('adminPayments.invoices.noCreditNotes')} as="h3" className="py-6" />

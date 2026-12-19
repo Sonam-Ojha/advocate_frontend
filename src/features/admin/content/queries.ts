@@ -3,15 +3,13 @@ import { authKeys } from '@/features/auth/context'
 import type { Paginated } from '@/features/practice/types'
 import { apiEnvelope, apiRequest } from '@/lib/api/client'
 import { adminConsoleKeys, queryString } from '../queries'
-import type {
-  AdminFeedbackItem,
+import type {
   AdminTicketDetail,
   AdminTicketSummary,
   CmsPageDetail,
   CmsPageOverview,
   CmsPreview,
-  CmsVersion,
-  FeedbackFilters,
+  CmsVersion,
   SupportAdminOptions,
   SupportStatistics,
   TicketFilters,
@@ -24,8 +22,6 @@ export const adminContentKeys = {
   ticket: (uuid: string) => ['admin-console', 'content', 'ticket', uuid] as const,
   supportOptions: () => ['admin-console', 'content', 'support-options'] as const,
   supportStatistics: () => ['admin-console', 'content', 'support-statistics'] as const,
-  feedbackList: (filters: object) => ['admin-console', 'content', 'feedback', filters] as const,
-  feedbackItem: (uuid: string) => ['admin-console', 'content', 'feedback-item', uuid] as const,
   pages: () => ['admin-console', 'content', 'pages'] as const,
   page: (key: string) => ['admin-console', 'content', 'page', key] as const,
   pagePreview: (key: string, version: string | null) => ['admin-console', 'content', 'page', key, 'preview', version] as const,
@@ -50,26 +46,6 @@ export function useSupportAdminOptions() {
 
 export function useSupportStatistics() {
   return useQuery({ queryKey: adminContentKeys.supportStatistics(), queryFn: () => apiRequest<SupportStatistics>('/admin/support/statistics') })
-}
-
-interface FeedbackOptions {
-  types: string[]
-  categories: string[]
-  statuses: string[]
-  priorities: string[]
-}
-
-export function useAdminFeedbackList(filters: FeedbackFilters, enabled = true) {
-  return useQuery({
-    queryKey: adminContentKeys.feedbackList(filters),
-    queryFn: () => apiRequest<Paginated<AdminFeedbackItem> & { options: FeedbackOptions }>(`/admin/feedback${queryString({ ...filters, per_page: 20 })}`),
-    placeholderData: keepPreviousData,
-    enabled,
-  })
-}
-
-export function useAdminFeedbackItem(uuid: string) {
-  return useQuery({ queryKey: adminContentKeys.feedbackItem(uuid), queryFn: () => apiRequest<AdminFeedbackItem>(`/admin/feedback/${uuid}`) })
 }
 
 export function useCmsPages() {

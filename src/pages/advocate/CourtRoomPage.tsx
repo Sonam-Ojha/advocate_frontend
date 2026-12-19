@@ -7,7 +7,6 @@ import { courtLabel, describeItem, formatAgo, formatClock } from '@/features/cou
 import { useCourtStatus, useRoom } from '@/features/courts/queries'
 import { ReportForm } from '@/features/courts/ReportForm'
 import { QueryState } from '@/features/practice/components'
-import { formatDate } from '@/features/practice/format'
 import { paths } from '@/routes/paths'
 
 /** Advocate: one court room today — what it is doing now, my matters there, the report form and today's earlier reports. */
@@ -37,7 +36,6 @@ export function CourtRoomPage() {
       <Card data-testid="room-now">
         <CardHeader
           title={t('courts.room.nowTitle')}
-          description={`${t('courts.board.date', { date: formatDate(data.date, lang) })} · ${t('courts.board.autoRefresh')}`}
         />
         <CardBody className="flex flex-col gap-4">
           <RoomNow update={room.current} />
@@ -48,7 +46,7 @@ export function CourtRoomPage() {
       {status.data ? <ReportForm roomUuid={room.uuid} state={status.data.reporting.state} lastItem={lastItem} /> : null}
 
       <Card>
-        <CardHeader title={t('courts.room.historyTitle')} description={t('courts.room.historyDescription')} />
+        <CardHeader title={t('courts.room.historyTitle')} />
         <CardBody>
           {history.length === 0 ? (
             <EmptyState icon={History} tone="neutral" title={t('courts.board.noUpdate')} as="h3" className="py-8" />

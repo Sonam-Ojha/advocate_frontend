@@ -574,7 +574,7 @@ function CsvImport({ onClose }: { onClose: () => void }) {
 
   return (
     <Card data-testid="master-import">
-      <CardHeader title={t('adminCourtMaster.import.title')} description={t('adminCourtMaster.import.intro', { columns: MASTER_FIELDS.join(', ') })} />
+      <CardHeader title={t('adminCourtMaster.import.title')} />
       <CardBody className="flex flex-col gap-4">
         <form
           className="flex flex-col gap-3"

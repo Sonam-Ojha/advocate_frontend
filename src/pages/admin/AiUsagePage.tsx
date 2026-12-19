@@ -1,7 +1,7 @@
 import { Activity, BarChart3, Coins, Pencil, Repeat, Save, Search, Users } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Alert, BarChart, Button, Card, CardBody, CardHeader, EmptyState, FilterBar, FormActions, Input, PageHeader, Pagination, SearchField, SegmentedControl, StatCard, Table, useToast, type TableColumn } from '@/components/ui'
+import { Alert, BarChart, Button, Card, CardBody, CardHeader, EmptyState, FilterBar, FormActions, Input, PageHeader, Pagination, SearchField, SegmentedControl, StatCard, Table, useToast, type TableColumn, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { UserUsagePanel } from '@/features/admin/platform/AiExtra'
 import { fieldErrors } from '@/features/auth/formErrors'
@@ -39,6 +39,7 @@ function shortDate(date: string, language: string | undefined): string {
  * Phase 16: one advocate's usage per day with extra allowance (add / withdraw); changes need `ai.edit`.
  */
 export function AiUsagePage() {
+  const filterPanel = useFilterPanel('ai-usage-page-filters')
   const { t } = useTranslation()
   const [range, setRange] = useState(() => lastDays(30))
   const [applied, setApplied] = useState(range)
@@ -53,13 +54,15 @@ export function AiUsagePage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-ai-usage">
-      <PageHeader title={t('adminAi.usage.title')} description={t('adminAi.usage.description')} />
+      <PageHeader actions={filterPanel.button} title={t('adminAi.usage.title')} />
 
       <div className="flex flex-col gap-2">
-        <FilterBar>
-          <Input label={t('adminAi.usage.from')} type="date" value={range.from} max={range.to || undefined} onChange={change('from')} />
-          <Input label={t('adminAi.usage.to')} type="date" value={range.to} min={range.from || undefined} onChange={change('to')} error={invalidRange ? t('adminAi.usage.invalidRange') : undefined} />
-        </FilterBar>
+        {filterPanel.wrap(
+          <FilterBar>
+            <Input label={t('adminAi.usage.from')} type="date" value={range.from} max={range.to || undefined} onChange={change('from')} />
+            <Input label={t('adminAi.usage.to')} type="date" value={range.to} min={range.from || undefined} onChange={change('to')} error={invalidRange ? t('adminAi.usage.invalidRange') : undefined} />
+          </FilterBar>
+        )}
         <p className="text-xs text-muted-strong">{t('adminAi.usage.noText')}</p>
       </div>
 
@@ -170,7 +173,7 @@ function PurposeCard({ rows }: { rows: NonNullable<AdminAiUsage['by_purpose']> }
   const n = (value: number) => formatNumber(value, i18n.resolvedLanguage)
   return (
     <Card role="region" aria-labelledby="usage-purpose-heading">
-      <CardHeader id="usage-purpose-heading" title={t('adminAi.usage.byPurpose')} description={t('adminAi.usage.byPurposeDescription')} />
+      <CardHeader id="usage-purpose-heading" title={t('adminAi.usage.byPurpose')} />
       <CardBody>
         {rows.length === 0 ? (
           <p className="text-sm text-muted">{t('adminAi.usage.empty')}</p>
@@ -265,7 +268,7 @@ function UsersCard({ range }: { range: { from: string; to: string } }) {
 
   return (
     <Card role="region" aria-labelledby="usage-users-heading" data-testid="usage-users">
-      <CardHeader id="usage-users-heading" title={t('adminAi.users.title')} description={t('adminAi.users.description')} />
+      <CardHeader id="usage-users-heading" title={t('adminAi.users.title')} />
       <CardBody className="flex flex-col gap-4">
         <SearchField
           label={t('adminAi.users.search')}

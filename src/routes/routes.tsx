@@ -9,7 +9,6 @@ import { AdminLoginPage } from '@/pages/auth/AdminLoginPage'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import { ForgotPasswordPage, ResetPasswordPage } from '@/pages/auth/PasswordPages'
 import { RegisterPage } from '@/pages/auth/RegisterPage'
-import { HomePage } from '@/pages/public/HomePage'
 import { InvitationPage } from '@/pages/public/InvitationPage'
 import { ForbiddenPage, NotFoundPage, RouteErrorPage } from '@/pages/public/StatusPages'
 import { paths } from './paths'
@@ -39,7 +38,7 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
 
 /**
  * Route tree. Each area has its own layout and guard:
- *   /            public website      PublicLayout (also /invite/:token)
+ *   /            opens sign-in (no landing page); /invite/:token, /pages/:key and /403 use PublicLayout
  *   /login, /register, /forgot-password, /reset-password, /admin/login
  *                authentication      AuthLayout (sign-in pages: GuestOnly)
  *   /advocate/*  advocate portal     AdvocateLayout (role: advocate)
@@ -50,10 +49,11 @@ export const routes: RouteObject[] = [
   {
     errorElement: <RouteErrorPage />,
     children: [
+      // The site opens on sign-in (no landing page); a signed-in person goes on to their portal from there.
+      { path: paths.home, element: <Navigate to={paths.login} replace /> },
       {
         element: <PublicLayout />,
         children: [
-          { path: paths.home, element: <HomePage /> },
           { path: paths.forbidden, element: <ForbiddenPage /> },
           // Client invitation link (public): shows who invited the client and points to the mobile app (#190).
           { path: '/invite/:token', element: <InvitationPage /> },
@@ -156,13 +156,10 @@ export const routes: RouteObject[] = [
           { path: 'search', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateSearchPage }) },
           { path: 'notifications', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateNotificationsPage }) },
           { path: 'help', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateHelpPage }) },
-          // Phase 16 (group C): support tickets and feedback.
+          // Phase 16 (group C): support tickets.
           { path: 'support', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateSupportPage }) },
           { path: 'support/new', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateNewTicketPage }) },
           { path: 'support/:uuid', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateTicketPage }) },
-          { path: 'feedback', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateFeedbackPage }) },
-          { path: 'feedback/new', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateNewFeedbackPage }) },
-          { path: 'feedback/:uuid', lazy: async () => ({ Component: (await import('@/pages/portal/FeedbackPages')).AdvocateFeedbackItemPage }) },
         ],
       },
       {
@@ -171,34 +168,33 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, lazy: async () => ({ Component: (await import('@/pages/admin/AdminDashboardPage')).AdminDashboardPage }) },
           // Phase 16: the reserved "Users" page became the advocate and client modules.
-          { path: 'users', element: <Navigate to={paths.admin.advocates} replace /> },
-          // Phase 16 group B: feature control and the complimentary access list.
-          { path: 'features', lazy: async () => ({ Component: (await import('@/pages/admin/FeatureControlPage')).FeatureControlPage }) },
-          { path: 'complimentary', lazy: async () => ({ Component: (await import('@/pages/admin/ComplimentaryPage')).ComplimentaryPage }) },
-          // Phase 18: remote configuration and platform control (docs/PHASE_18_PLAN.md).
-          { path: 'app-control', lazy: async () => ({ Component: (await import('@/pages/admin/AppControlPage')).AppControlPage }) },
-          { path: 'campaigns', lazy: async () => ({ Component: (await import('@/pages/admin/CampaignsPage')).CampaignsPage }) },
+          { path: 'users', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).UsersHubPage }) },
+          // Feature control and app control are Settings tabs now; old links still land there.
+          { path: 'features', element: <Navigate to={paths.admin.features} replace /> },
+          { path: 'complimentary', element: <Navigate to={paths.admin.complimentary} replace /> },
+          { path: 'app-control', element: <Navigate to={paths.admin.appControl} replace /> },
+          { path: 'campaigns', element: <Navigate to={paths.admin.campaigns()} replace /> },
           { path: 'campaigns/new', lazy: async () => ({ Component: (await import('@/pages/admin/CampaignPage')).CampaignPage }) },
           { path: 'campaigns/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/CampaignPage')).CampaignPage }) },
           { path: 'integrations', element: <Navigate to={paths.admin.integrations} replace /> },
           // Phase 19 (W1): Security center (docs/SECURITY_CENTER.md).
-          { path: 'security', element: <Navigate to={paths.admin.securityAlerts} replace /> },
-          { path: 'security/alerts', lazy: async () => ({ Component: (await import('@/pages/admin/SecurityAlertsPage')).SecurityAlertsPage }) },
+          { path: 'security', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).SecurityHubPage }) },
+          { path: 'security/alerts', element: <Navigate to={paths.admin.securityAlerts} replace /> },
           { path: 'security/alerts/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/SecurityAlertPage')).SecurityAlertPage }) },
-          { path: 'security/sessions', lazy: async () => ({ Component: (await import('@/pages/admin/SecuritySessionsPage')).SecuritySessionsPage }) },
-          // Phase 17 group A: Subscription Management (docs/SUBSCRIPTION_MANAGEMENT.md).
-          { path: 'subscriptions', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionDashboardPage')).SubscriptionDashboardPage }) },
-          { path: 'subscriptions/active', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionListPages')).ActiveSubscriptionsPage }) },
-          { path: 'subscriptions/trials', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionListPages')).TrialSubscriptionsPage }) },
-          { path: 'subscriptions/expiring', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionListPages')).ExpiringSubscriptionsPage }) },
+          { path: 'security/sessions', element: <Navigate to={paths.admin.securitySessions} replace /> },
+          // Every subscription page is a tab of /admin/subscriptions (docs/SUBSCRIPTION_MANAGEMENT.md); old links land on their tab.
+          { path: 'subscriptions', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).SubscriptionsHubPage }) },
+          { path: 'subscriptions/active', element: <Navigate to={paths.admin.subscriptionsActive} replace /> },
+          { path: 'subscriptions/trials', element: <Navigate to={paths.admin.subscriptionsTrials} replace /> },
+          { path: 'subscriptions/expiring', element: <Navigate to={paths.admin.subscriptionsExpiring} replace /> },
           { path: 'subscriptions/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/SubscriptionDetailPage')).SubscriptionDetailPage }) },
-          { path: 'plans', lazy: async () => ({ Component: (await import('@/pages/admin/PlansPage')).PlansPage }) },
+          { path: 'plans', element: <Navigate to={paths.admin.plans} replace /> },
           { path: 'plans/new', lazy: async () => ({ Component: (await import('@/pages/admin/PlanEditorPage')).PlanEditorPage }) },
           { path: 'plans/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/PlanDetailPage')).PlanDetailPage }) },
           { path: 'plans/:uuid/edit', lazy: async () => ({ Component: (await import('@/pages/admin/PlanEditorPage')).PlanEditorPage }) },
-          { path: 'free-launch', lazy: async () => ({ Component: (await import('@/pages/admin/FreeLaunchPage')).FreeLaunchPage }) },
+          { path: 'free-launch', element: <Navigate to={paths.admin.freeLaunch} replace /> },
           // Phase 17 group B: Payments and Billing (docs/PAYMENT_ARCHITECTURE.md, docs/BILLING_AND_INVOICES.md).
-          { path: 'payments', lazy: async () => ({ Component: (await import('@/pages/admin/AdminPaymentsHubPage')).AdminPaymentsHubPage }) },
+          { path: 'payments', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).PaymentsHubPage }) },
           { path: 'payments/failed', element: <Navigate to={paths.admin.failedPayments} replace /> },
           { path: 'payments/refunds', element: <Navigate to={paths.admin.refunds()} replace /> },
           { path: 'payments/providers', element: <Navigate to={paths.admin.paymentProviders} replace /> },
@@ -207,39 +203,40 @@ export const routes: RouteObject[] = [
           { path: 'invoices/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/AdminInvoicesPage')).AdminInvoicePage }) },
           { path: 'billing-settings', element: <Navigate to={paths.admin.billingSettings} replace /> },
           // Phase 17 group D1: Growth and Business Analytics (docs/BUSINESS_ANALYTICS.md, docs/AI_COST_MANAGEMENT.md).
-          { path: 'analytics', element: <Navigate to={paths.admin.analyticsGrowth} replace /> },
-          { path: 'analytics/growth', lazy: async () => ({ Component: (await import('@/pages/admin/UserGrowthPage')).UserGrowthPage }) },
-          { path: 'analytics/engagement', lazy: async () => ({ Component: (await import('@/pages/admin/EngagementAnalyticsPage')).EngagementAnalyticsPage }) },
-          { path: 'analytics/revenue', lazy: async () => ({ Component: (await import('@/pages/admin/RevenueDashboardPage')).RevenueDashboardPage }) },
+          // Analytics, users and content are tabbed pages now; old links still land on their tab.
+          { path: 'analytics', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).AnalyticsHubPage }) },
+          { path: 'analytics/growth', element: <Navigate to={paths.admin.analyticsGrowth} replace /> },
+          { path: 'analytics/engagement', element: <Navigate to={paths.admin.analyticsEngagement} replace /> },
+          { path: 'analytics/revenue', element: <Navigate to={paths.admin.analyticsRevenue} replace /> },
+          { path: 'content', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).ContentHubPage }) },
           // Phase 16 group A: advocates, verification, clients.
-          { path: 'advocates', lazy: async () => ({ Component: (await import('@/pages/admin/AdvocatesPage')).AdvocatesPage }) },
+          { path: 'advocates', element: <Navigate to={paths.admin.advocates} replace /> },
           { path: 'advocates/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/AdvocateDetailPage')).AdvocateDetailPage }) },
           { path: 'verification', element: <Navigate to={paths.admin.verification} replace /> },
           { path: 'verification/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/VerificationRequestPage')).VerificationRequestPage }) },
-          { path: 'clients', lazy: async () => ({ Component: (await import('@/pages/admin/ClientsPage')).ClientsPage }) },
+          { path: 'clients', element: <Navigate to={paths.admin.clients} replace /> },
           { path: 'clients/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/ClientDetailPage')).ClientDetailPage }) },
           { path: 'admins', element: <Navigate to={paths.admin.admins} replace /> },
           { path: 'roles', element: <Navigate to={paths.admin.roles} replace /> },
           { path: 'audit', element: <Navigate to={paths.admin.audit} replace /> },
-          // Phase 16 (group C): support tickets, feedback, content pages.
+          // Phase 16 (group C): support tickets, content pages.
           { path: 'support', lazy: async () => ({ Component: (await import('@/pages/admin/SupportTicketsPage')).SupportTicketsPage }) },
           { path: 'support/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/SupportTicketPage')).SupportTicketPage }) },
-          { path: 'feedback', lazy: async () => ({ Component: (await import('@/pages/admin/FeedbackListPage')).FeedbackListPage }) },
-          { path: 'feedback/:uuid', lazy: async () => ({ Component: (await import('@/pages/admin/FeedbackItemPage')).FeedbackItemPage }) },
-          { path: 'pages', lazy: async () => ({ Component: (await import('@/pages/admin/ContentPagesPage')).ContentPagesPage }) },
+          { path: 'pages', element: <Navigate to={paths.admin.pages} replace /> },
           { path: 'pages/:key', lazy: async () => ({ Component: (await import('@/pages/admin/ContentPageEditorPage')).ContentPageEditorPage }) },
-          { path: 'ai', element: <Navigate to={paths.admin.aiProviders} replace /> },
-          { path: 'ai/providers', lazy: async () => ({ Component: (await import('@/pages/admin/AiProvidersPage')).AiProvidersPage }), },
-          { path: 'ai/settings', lazy: async () => ({ Component: (await import('@/pages/admin/AiSettingsPage')).AiSettingsPage }), },
-          { path: 'ai/usage', lazy: async () => ({ Component: (await import('@/pages/admin/AiUsagePage')).AiUsagePage }), },
-          { path: 'ai/library', lazy: async () => ({ Component: (await import('@/pages/admin/AiLibraryPage')).AiLibraryPage }), },
-          { path: 'billing', lazy: async () => ({ Component: (await import('@/pages/admin/BillingPage')).BillingPage }), },
+          { path: 'ai', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).AiHubPage }) },
+          // The AI pages are tabs of /admin/ai now; old links still land on their tab.
+          { path: 'ai/providers', element: <Navigate to={paths.admin.aiProviders} replace /> },
+          { path: 'ai/settings', element: <Navigate to={paths.admin.aiSettings} replace /> },
+          { path: 'ai/usage', element: <Navigate to={paths.admin.aiUsage} replace /> },
+          { path: 'ai/library', element: <Navigate to={paths.admin.aiLibrary} replace /> },
+          { path: 'billing', element: <Navigate to={paths.admin.billing()} replace /> },
           { path: 'courts', lazy: async () => ({ Component: (await import('@/pages/admin/CourtsPage')).CourtsPage }), },
           {
             path: 'billing/subscribers/:uuid',
             lazy: async () => ({ Component: (await import('@/pages/admin/BillingSubscriberPage')).BillingSubscriberPage }),
           },
-          { path: 'settings', lazy: async () => ({ Component: (await import('@/pages/admin/AdminSettingsHubPage')).AdminSettingsHubPage }) },
+          { path: 'settings', lazy: async () => ({ Component: (await import('@/pages/admin/AdminHubPages')).AdminSettingsHubPage }) },
           { path: 'notifications', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdminNotificationsPage }) },
         ],
       },

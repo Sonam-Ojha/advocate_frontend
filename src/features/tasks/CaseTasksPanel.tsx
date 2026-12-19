@@ -48,7 +48,6 @@ export function CaseTasksPanel({ caseUuid, readOnly }: { caseUuid: string; readO
         <Card>
           <CardHeader
             title={t('tasks.quickAdd.title')}
-            description={t('tasks.quickAdd.description')}
             action={
               <ButtonLink to={paths.advocate.newTask(caseUuid)} variant="ghost" size="sm">
                 {t('tasks.quickAdd.fullForm')}

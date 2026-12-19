@@ -123,18 +123,11 @@ function MemberDetail({ chamber, member }: { chamber: Chamber; member: ChamberMe
 }
 
 function WorkloadCard({ workload, pending }: { workload: Workload | null; pending: boolean }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   return (
     <Card data-testid="member-workload">
       <CardHeader
         title={t('chambers.member.workload')}
-        description={
-          workload
-            ? workload.last_activity_at
-              ? t('chambers.workload.lastActivity', { date: formatDateTime(workload.last_activity_at, i18n.resolvedLanguage) })
-              : t('chambers.workload.noActivity')
-            : undefined
-        }
       />
       <CardBody>
         {workload ? (
@@ -164,7 +157,7 @@ function ActivityCard({ chamber, member, allowed }: { chamber: Chamber; member: 
 
   return (
     <Card data-testid="member-activity">
-      <CardHeader title={t('chambers.member.activity')} description={t('chambers.member.activityHint')} />
+      <CardHeader title={t('chambers.member.activity')} />
       <CardBody className="flex flex-col gap-4">
         {!allowed ? (
           <Alert tone="info">{t('chambers.member.activityHidden')}</Alert>

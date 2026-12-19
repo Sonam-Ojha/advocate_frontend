@@ -98,7 +98,7 @@ describe('Super Admin revenue dashboard (Phase 17, group D2)', () => {
     api()
     renderRoute('/admin/analytics/revenue', admin(['analytics.view']))
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Revenue dashboard' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Analytics' })).toBeInTheDocument()
     const collected = await screen.findByTestId('revenue-card-collected')
     expect(within(collected).getByText('₹12,000.00')).toBeInTheDocument()
     expect(within(collected).getByTestId('compare-collected')).toHaveAttribute('data-direction', 'up')
@@ -159,6 +159,6 @@ describe('Hindi', () => {
     api()
     await i18n.changeLanguage('hi')
     renderRoute('/admin/analytics/revenue', admin(['analytics.view'], 'hi'))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Revenue dashboard' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Analytics' })).toBeInTheDocument()
   })
 })

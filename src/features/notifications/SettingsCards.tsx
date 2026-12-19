@@ -33,7 +33,7 @@ export function NotificationPreferencesCard() {
 
   return (
     <Card role="region" aria-labelledby="notification-preferences-heading" data-testid="notification-preferences">
-      <CardHeader id="notification-preferences-heading" title={t('notificationSettings.title')} description={t('notificationSettings.description')} />
+      <CardHeader id="notification-preferences-heading" title={t('notificationSettings.title')} />
       <CardBody className="flex flex-col gap-5">
         {query.isPending ? <Loading /> : null}
         {query.isError ? <Alert tone="danger">{t('notificationSettings.loadError')}</Alert> : null}
@@ -96,7 +96,7 @@ export function DeliveryHistoryCard() {
 
   return (
     <Card role="region" aria-labelledby="delivery-history-heading" data-testid="delivery-history">
-      <CardHeader id="delivery-history-heading" title={t('notificationSettings.historyTitle')} description={t('notificationSettings.historyDescription')} />
+      <CardHeader id="delivery-history-heading" title={t('notificationSettings.historyTitle')} />
       <CardBody className="flex flex-col gap-4">
         <Select
           label={t('notificationSettings.channelFilter')}

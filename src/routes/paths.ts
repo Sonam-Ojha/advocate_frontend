@@ -129,72 +129,69 @@ export const paths = {
     notifications: '/advocate/notifications',
     /** Phase 15: help and support. */
     help: '/advocate/help',
-    /** Phase 16: my support tickets and my feedback (linked from Help). */
+    /** Phase 16: my support tickets (linked from Help). */
     support: '/advocate/support',
     newSupportTicket: '/advocate/support/new',
     supportTicket: (uuid: string) => `/advocate/support/${uuid}`,
-    feedback: '/advocate/feedback',
-    newFeedback: '/advocate/feedback/new',
-    feedbackItem: (uuid: string) => `/advocate/feedback/${uuid}`,
   },
   admin: {
     root: '/admin',
     users: '/admin/users',
-    /** AI providers, platform AI settings and usage (Phase 09). */
+    /** One AI page with tabs: providers, platform AI settings, usage and the legal library (Phase 09, 10). */
     ai: '/admin/ai',
-    aiProviders: '/admin/ai/providers',
-    aiSettings: '/admin/ai/settings',
-    aiUsage: '/admin/ai/usage',
-    /** Legal reference library: acts and judgments imported from official sources (Phase 10). */
-    aiLibrary: '/admin/ai/library',
-    /** Subscriptions and billing (Phase 11); `tab` = subscribers | plans | payments | audit | settings. */
-    billing: (tab?: string) => (tab ? `/admin/billing?tab=${tab}` : '/admin/billing'),
+    aiProviders: '/admin/ai?tab=providers',
+    aiSettings: '/admin/ai?tab=settings',
+    aiUsage: '/admin/ai?tab=usage',
+    aiLibrary: '/admin/ai?tab=library',
+    /** Subscriptions and billing (Phase 11), a tab of Subscriptions; `view` = subscribers | plans | payments | audit | settings. */
+    billing: (view?: string) => (view ? `/admin/subscriptions?tab=billing&view=${view}` : '/admin/subscriptions?tab=billing'),
     billingSubscriber: (uuid: string) => `/admin/billing/subscribers/${uuid}`,
     /** Court tracker console (Phase 12); `tab` = providers | directory | reporters | reports | settings. */
     courts: (tab?: string) => (tab ? `/admin/courts?tab=${tab}` : '/admin/courts'),
     settings: '/admin/settings',
     notifications: '/admin/notifications',
     // Phase 16: Super Admin console modules.
-    advocates: '/admin/advocates',
+    advocates: '/admin/users?tab=advocates',
     advocate: (uuid: string) => `/admin/advocates/${uuid}`,
     /** Verification has no list of its own: advocates under review, in the advocates list. */
-    verification: '/admin/advocates?verification=pending',
+    verification: '/admin/users?tab=advocates&verification=pending',
     verificationRequest: (uuid: string) => `/admin/verification/${uuid}`,
-    clients: '/admin/clients',
+    clients: '/admin/users?tab=clients',
     client: (uuid: string) => `/admin/clients/${uuid}`,
-    features: '/admin/features',
+    features: '/admin/settings?tab=features',
     // Phase 18: remote configuration and platform control.
-    appControl: '/admin/app-control',
-    campaigns: (tab?: string) => (tab ? `/admin/campaigns?tab=${tab}` : '/admin/campaigns'),
+    appControl: '/admin/settings?tab=app',
+    content: '/admin/content',
+    /** Notification campaigns, a tab of Content; `view` = templates. */
+    campaigns: (view?: string) => (view ? `/admin/content?tab=campaigns&view=${view}` : '/admin/content?tab=campaigns'),
     campaignNew: '/admin/campaigns/new',
     campaign: (uuid: string) => `/admin/campaigns/${uuid}`,
     integrations: '/admin/settings?tab=integrations',
-    complimentary: '/admin/complimentary',
-    pages: '/admin/pages',
+    complimentary: '/admin/subscriptions?tab=complimentary',
+    pages: '/admin/content?tab=pages',
     page: (key: string) => `/admin/pages/${key}`,
     support: '/admin/support',
     supportTicket: (uuid: string) => `/admin/support/${uuid}`,
-    feedback: '/admin/feedback',
-    feedbackItem: (uuid: string) => `/admin/feedback/${uuid}`,
     admins: '/admin/settings?tab=admins',
     roles: '/admin/settings?tab=roles',
     audit: '/admin/settings?tab=audit',
     // Phase 17 (docs/BUSINESS_ANALYTICS.md, group D1): Growth and Business Analytics pages.
-    analyticsGrowth: '/admin/analytics/growth',
-    analyticsEngagement: '/admin/analytics/engagement',
+    analytics: '/admin/analytics',
+    analyticsGrowth: '/admin/analytics?tab=growth',
+    analyticsEngagement: '/admin/analytics?tab=engagement',
     // Phase 17 group D2: revenue dashboard.
-    analyticsRevenue: '/admin/analytics/revenue',
+    analyticsRevenue: '/admin/analytics?tab=revenue',
     // Phase 17 (docs/SUBSCRIPTION_MANAGEMENT.md): Subscription Management.
     subscriptionDashboard: '/admin/subscriptions',
-    subscriptionsActive: '/admin/subscriptions/active',
-    subscriptionsTrials: '/admin/subscriptions/trials',
-    subscriptionsExpiring: '/admin/subscriptions/expiring',
+    subscriptionsActive: '/admin/subscriptions?tab=active',
+    subscriptionsTrials: '/admin/subscriptions?tab=trials',
+    subscriptionsExpiring: '/admin/subscriptions?tab=expiring',
     subscription: (uuid: string) => `/admin/subscriptions/${uuid}`,
-    plans: '/admin/plans',
+    plans: '/admin/subscriptions?tab=plans',
     newPlan: '/admin/plans/new',
     plan: (uuid: string) => `/admin/plans/${uuid}`,
     editPlan: (uuid: string) => `/admin/plans/${uuid}/edit`,
-    freeLaunch: '/admin/free-launch',
+    freeLaunch: '/admin/subscriptions?tab=free-launch',
     // Phase 17 group B (docs/PAYMENT_ARCHITECTURE.md, docs/BILLING_AND_INVOICES.md): Payments and Billing.
     transactions: '/admin/payments',
     payments: '/admin/payments',
@@ -206,9 +203,9 @@ export const paths = {
     invoice: (uuid: string) => `/admin/invoices/${uuid}`,
     billingSettings: '/admin/payments?section=billing-settings',
     // Phase 19 (W1): Security center (docs/SECURITY_CENTER.md).
-    securityAlerts: '/admin/security/alerts',
+    securityAlerts: '/admin/security?tab=alerts',
     securityAlert: (uuid: string) => `/admin/security/alerts/${uuid}`,
-    securitySessions: '/admin/security/sessions',
+    securitySessions: '/admin/security?tab=sessions',
     // Phase 19 (W2): System operations (docs/SYSTEM_OPERATIONS.md).
   },
 } as const

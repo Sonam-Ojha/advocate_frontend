@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/cn'
 import { Card } from './Card'
 import { IconTile } from './IconTile'
 import type { Tone } from './tones'
@@ -11,12 +12,13 @@ interface StatCardProps {
   tone?: Tone
   /** Optional footer, e.g. a trend <Badge> and a caption. */
   footer?: ReactNode
+  className?: string
 }
 
 /** Key-figure card (icon tile, label, large value). Only render with real data. */
-export function StatCard({ label, value, icon, tone = 'primary', footer }: StatCardProps) {
+export function StatCard({ label, value, icon, tone = 'primary', footer, className }: StatCardProps) {
   return (
-    <Card className="flex flex-col gap-3 p-5">
+    <Card className={cn('flex flex-col gap-3 p-5', className)}>
       <div className="flex items-center gap-3">
         <IconTile icon={icon} tone={tone} />
         <p className="text-sm font-medium text-muted">{label}</p>

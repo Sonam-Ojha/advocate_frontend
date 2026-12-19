@@ -2,11 +2,11 @@ import { useMutation } from '@tanstack/react-query'
 import { LogIn, Mail, Smartphone } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Alert, Button, Checkbox, Input, SegmentedControl } from '@/components/ui'
 import { authApi } from '@/features/auth/api'
 import { useAuth } from '@/features/auth/context'
-import { fieldErrors, formError } from '@/features/auth/formErrors'
+import { fieldErrors, formError, safeRedirect } from '@/features/auth/formErrors'
 import { OtpCodeField } from '@/features/auth/OtpCodeField'
 import { SessionEndedNotice } from '@/features/auth/SessionEndedNotice'
 import { useOtpRequest } from '@/features/auth/useOtpRequest'
@@ -77,14 +77,12 @@ function SignInError({ error, message }: { error: unknown; message: string | nul
       </div>
     )
   }
+  // Phone OTP for a Super Admin: the console opens with email and password on this same form.
   if (error instanceof ApiError && error.code === 'admin_sign_in_required') {
     return (
       <div data-testid="sign-in-admin">
         <Alert tone="info" role="alert">
-          {message}{' '}
-          <Link to={paths.adminLogin} className="font-medium text-primary underline-offset-4 hover:underline">
-            {t('auth.adminSignInLink')}
-          </Link>
+          {t('auth.adminUseEmail')}
         </Alert>
       </div>
     )
@@ -98,28 +96,48 @@ function SignInError({ error, message }: { error: unknown; message: string | nul
   )
 }
 
+/**
+ * Email and password, for advocates and the Super Admin alike: the server checks the password first and answers
+ * `admin_sign_in_required` for a Super Admin, so the same details then go to the admin sign-in (its own stricter
+ * endpoint, web session only) and the console opens.
+ */
 function EmailSignIn() {
   const { t } = useTranslation()
   const { setUser } = useAuth()
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
 
+  const admin = useMutation({
+    mutationFn: authApi.adminLogin,
+    onSuccess: (result) => {
+      setPassword('')
+      setUser(result.user)
+      navigate(safeRedirect(params.get('redirect'), paths.admin.root) ?? paths.admin.root, { replace: true })
+    },
+  })
   const login = useMutation({
     mutationFn: authApi.login,
     onSuccess: ({ user }) => setUser(user),
+    onError: (error) => {
+      if (error instanceof ApiError && error.code === 'admin_sign_in_required') admin.mutate({ email, password })
+    },
   })
-  const errors = fieldErrors(login.error)
-  const message = formError(login.error, t('auth.genericError'), t('auth.networkError'))
+  const failed = admin.error ?? (login.error instanceof ApiError && login.error.code === 'admin_sign_in_required' ? null : login.error)
+  const errors = fieldErrors(failed)
+  const message = formError(failed, t('auth.genericError'), t('auth.networkError'))
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
+    admin.reset()
     login.mutate({ email, password, remember })
   }
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-      <SignInError error={login.error} message={message} />
+      <SignInError error={failed} message={message} />
       <Input
         label={t('auth.email')}
         type="email"
@@ -144,7 +162,7 @@ function EmailSignIn() {
           {t('auth.forgot')}
         </Link>
       </div>
-      <Button type="submit" icon={LogIn} loading={login.isPending} block>
+      <Button type="submit" icon={LogIn} loading={login.isPending || admin.isPending} block>
         {t('auth.submitSignIn')}
       </Button>
     </form>

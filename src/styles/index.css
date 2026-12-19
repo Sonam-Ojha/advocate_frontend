@@ -11,6 +11,8 @@
  */
 @theme {
   --color-background: #f7f5ff;
+  /* Super Admin console background: plain grey, no purple tint. */
+  --color-console: #f1f2f4;
   --color-surface: #ffffff;
   --color-surface-muted: #faf9ff;
   --color-foreground: #17152e;
@@ -99,6 +101,7 @@
 @layer base {
   html[data-theme='dark'] {
     --color-background: #0f0d1f;
+    --color-console: #121214;
     --color-surface: #18152e;
     --color-surface-muted: #201c3a;
     --color-foreground: #eeebfa;

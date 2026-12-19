@@ -23,7 +23,8 @@ export function CampaignsPage() {
   const { t } = useTranslation()
   const { can } = useAdminAccess()
   const [params, setParams] = useSearchParams()
-  const wanted = params.get('tab') as Tab | null
+  // `view`, not `tab`: this page is itself the Content → campaigns tab.
+  const wanted = params.get('view') as Tab | null
   const tab: Tab = wanted && TABS.includes(wanted) ? wanted : 'campaigns'
   const label = t('adminControl.campaigns.tabs.label')
 
@@ -31,7 +32,6 @@ export function CampaignsPage() {
     <div className="flex flex-col gap-6" data-testid="campaigns">
       <PageHeader
         title={t('adminControl.campaigns.title')}
-        description={t('adminControl.campaigns.description')}
         actions={
           can('notifications.create') ? (
             <ButtonLink to={paths.admin.campaignNew} icon={Plus}>
@@ -44,7 +44,7 @@ export function CampaignsPage() {
         label={label}
         value={tab}
         items={TABS.map((value) => ({ value, label: t(`adminControl.campaigns.tabs.${value}`) }))}
-        onChange={(value) => setParams(value === 'campaigns' ? {} : { tab: value }, { replace: true })}
+        onChange={(value) => setParams(value === 'campaigns' ? { tab: 'campaigns' } : { tab: 'campaigns', view: value }, { replace: true })}
       />
       <TabPanel label={label} value={tab}>
         {tab === 'campaigns' ? <CampaignList /> : <TemplatesPanel />}

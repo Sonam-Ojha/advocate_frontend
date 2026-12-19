@@ -4,17 +4,14 @@ import type { PublicPage } from '@/features/admin/content/types'
 import type { Paginated } from '@/features/practice/types'
 import { usePublicConfig } from '@/features/system/queries'
 import { apiEnvelope, apiRequest } from '@/lib/api/client'
-import type { FeedbackOptions, FeedbackUserItem, SupportOptions, UserTicketDetail, UserTicketSummary } from './types'
+import type { SupportOptions, UserTicketDetail, UserTicketSummary } from './types'
 
-/** Query keys of the user side of support and feedback. */
+/** Query keys of the user side of support. */
 export const contentKeys = {
   support: ['support'] as const,
   supportOptions: ['support', 'options'] as const,
   tickets: (filters: object) => ['support', 'tickets', filters] as const,
   ticket: (uuid: string) => ['support', 'ticket', uuid] as const,
-  feedback: ['feedback'] as const,
-  feedbackList: (page: number) => ['feedback', 'list', page] as const,
-  feedbackItem: (uuid: string) => ['feedback', 'item', uuid] as const,
   publicPages: (locale: string) => ['public-pages', locale] as const,
   publicPage: (key: string, locale: string) => ['public-pages', key, locale] as const,
 }
@@ -65,31 +62,6 @@ export function useSupportWrite<V>(request: (vars: V) => { path: string; body?: 
       queryClient.setQueryData(contentKeys.ticket(ticket.uuid), ticket)
       void queryClient.invalidateQueries({ queryKey: ['support', 'tickets'] })
     },
-  })
-}
-
-// ── Feedback ──
-
-export function useMyFeedback(page: number) {
-  return useQuery({
-    queryKey: contentKeys.feedbackList(page),
-    queryFn: () => apiRequest<Paginated<FeedbackUserItem> & { options: FeedbackOptions }>(`/feedback${queryString({ page })}`),
-    placeholderData: keepPreviousData,
-  })
-}
-
-export function useMyFeedbackItem(uuid: string) {
-  return useQuery({ queryKey: contentKeys.feedbackItem(uuid), queryFn: () => apiRequest<FeedbackUserItem>(`/feedback/${uuid}`) })
-}
-
-export function useSendFeedback() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: async (input: { type: string; category: string; title: string; description: string }) => {
-      const envelope = await apiEnvelope<FeedbackUserItem>('/feedback', { method: 'POST', body: input })
-      return { item: envelope.data, message: envelope.message }
-    },
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: contentKeys.feedback }),
   })
 }
 

@@ -35,8 +35,8 @@ function withBase(handler: ApiHandler): ApiHandler {
 
 describe('library notifications (console)', () => {
   it('maps library notifications to the library page', () => {
-    expect(notificationHref({ type: 'legal_source', source: 'lib-1' }, 'admin')).toBe('/admin/ai/library')
-    expect(notificationHref({ type: 'legal_library' }, 'admin')).toBe('/admin/ai/library')
+    expect(notificationHref({ type: 'legal_source', source: 'lib-1' }, 'admin')).toBe('/admin/ai?tab=library')
+    expect(notificationHref({ type: 'legal_library' }, 'admin')).toBe('/admin/ai?tab=library')
   })
 })
 

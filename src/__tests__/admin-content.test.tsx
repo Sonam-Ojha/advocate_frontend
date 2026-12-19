@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { AdminFeedbackItem, AdminTicketDetail, CmsPageDetail, CmsPageOverview } from '@/features/admin/content/types'
+import type { AdminTicketDetail, CmsPageDetail, CmsPageOverview } from '@/features/admin/content/types'
 import i18n from '@/lib/i18n'
 import { bodyOf, calls, mockApi, ok, paged } from '@/test/api'
 import { makeUser, renderRoute } from '@/test/utils'
@@ -106,62 +106,6 @@ describe('console: support tickets', () => {
     await screen.findByRole('heading', { level: 1, name: 'Invoice is missing' })
     expect(screen.queryByTestId('admin-reply-form')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Save status' })).toBeNull()
-  })
-})
-
-const feedbackItem = (overrides: Partial<AdminFeedbackItem> = {}): AdminFeedbackItem => ({
-  uuid: 'fb-1',
-  type: 'feature_request',
-  category: 'courts',
-  title: 'Show board history',
-  description: 'I would like yesterday’s board.',
-  status: 'new',
-  is_duplicate: false,
-  admin_response: null,
-  responded_at: null,
-  status_changed_at: null,
-  created_at: '2026-12-10T10:00:00+00:00',
-  updated_at: '2026-12-10T10:00:00+00:00',
-  priority: 'normal',
-  internal_note: null,
-  duplicate_of: null,
-  duplicates_count: 0,
-  requester: { uuid: 'u-9', name: 'Meera Iyer', email: 'meera@example.test', role: 'advocate' },
-  events: [{ uuid: 'e-1', type: 'created', actor: { uuid: 'u-9', name: 'Meera Iyer' }, properties: {}, created_at: '2026-12-10T10:00:00+00:00' }],
-  ...overrides,
-})
-
-describe('console: feedback', () => {
-  it('saves only the changed fields and marks a duplicate', async () => {
-    const fetchMock = mockApi(({ method, path, search }) => {
-      if (method === 'GET' && path === '/admin/feedback/fb-1') return ok(feedbackItem())
-      if (method === 'PATCH' && path === '/admin/feedback/fb-1') return ok(feedbackItem({ status: 'planned' }))
-      if (method === 'GET' && path === '/admin/feedback' && search.get('search') === 'board') {
-        return ok({ ...paged([feedbackItem(), feedbackItem({ uuid: 'fb-0', title: 'Board archive' })]), options: {} })
-      }
-      if (method === 'POST' && path === '/admin/feedback/fb-1/duplicate') return ok(feedbackItem({ duplicate_of: { uuid: 'fb-0', title: 'Board archive' } }))
-      return undefined
-    })
-    renderRoute('/admin/feedback/fb-1', owner)
-    await screen.findByRole('heading', { level: 1, name: 'Show board history' })
-    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
-
-    const form = screen.getByTestId('feedback-admin-form')
-    await userEvent.selectOptions(within(form).getByLabelText('Status'), 'planned')
-    await userEvent.type(within(form).getByLabelText('Response to the sender'), 'Planned for next month.')
-    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }))
-    await waitFor(() => expect(calls(fetchMock, 'PATCH', '/admin/feedback/fb-1')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'PATCH', '/admin/feedback/fb-1')[0])).toEqual({ status: 'planned', admin_response: 'Planned for next month.' })
-
-    await userEvent.click(screen.getByRole('button', { name: 'Mark as duplicate' }))
-    const picker = await screen.findByTestId('duplicate-picker')
-    await userEvent.type(within(picker).getByRole('searchbox'), 'board')
-    const option = await within(picker).findByText('Board archive')
-    // The item itself is never offered.
-    expect(within(picker).queryByText('Show board history')).toBeNull()
-    await userEvent.click(within(option.closest('li')!).getByRole('button', { name: 'Choose' }))
-    await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/feedback/fb-1/duplicate')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'POST', '/admin/feedback/fb-1/duplicate')[0])).toEqual({ duplicate_of: 'fb-0' })
   })
 })
 

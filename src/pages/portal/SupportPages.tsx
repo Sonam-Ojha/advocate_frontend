@@ -197,7 +197,7 @@ function NewTicketPage({ portal }: { portal: ContentPortal }) {
           />
         </FormSection>
         {options.data ? (
-          <FormSection title={t('supportCenter.attachments')} description={t('supportCenter.attachmentsHelp', { count: options.data.max_files })} columns={1}>
+          <FormSection title={t('supportCenter.attachments')} columns={1}>
             <FileUpload
               label={t('supportCenter.attach')}
               files={files}
@@ -366,13 +366,13 @@ function FinishedTicket({ ticket, portal }: { ticket: UserTicketDetail; portal: 
       <CardHeader
         id="ticket-finished"
         title={t('supportCenter.finishedTitle')}
-        description={
-          ticket.can_reopen && ticket.reopen_until
-            ? t('supportCenter.reopenUntil', { date: formatDateTime(ticket.reopen_until, i18n.resolvedLanguage) })
-            : t('supportCenter.reopenClosed')
-        }
       />
       <CardBody className="flex flex-col gap-4">
+        <p className="text-sm text-muted">
+          {ticket.can_reopen && ticket.reopen_until
+            ? t('supportCenter.reopenUntil', { date: formatDateTime(ticket.reopen_until, i18n.resolvedLanguage) })
+            : t('supportCenter.reopenClosed')}
+        </p>
         {failure ? (
           <Alert tone="danger" role="alert">
             {failure}
@@ -417,7 +417,7 @@ function RatingForm({ ticket }: { ticket: UserTicketDetail }) {
 
   return (
     <Card role="region" aria-labelledby="ticket-rate">
-      <CardHeader id="ticket-rate" title={t('supportCenter.rating.title')} description={t('supportCenter.rating.description')} />
+      <CardHeader id="ticket-rate" title={t('supportCenter.rating.title')} />
       <CardBody>
         <form
           onSubmit={(event) => {

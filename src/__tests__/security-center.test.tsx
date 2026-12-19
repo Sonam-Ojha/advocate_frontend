@@ -30,10 +30,13 @@ async function signInWithPassword() {
 
 describe('admin sign-in', () => {
   it('opens the console right after the password', async () => {
-    const fetchMock = mockApi(({ method, path }) => (method === 'POST' && path === '/auth/admin/login' ? ok({ user: admin() }) : undefined))
-    const { router } = renderRoute('/admin/login?redirect=%2Fadmin%2Fsecurity%2Falerts')
+    const fetchMock = mockApi(({ method, path }) => {
+      if (method === 'POST' && path === '/auth/login') return failure(403, 'admin_sign_in_required')
+      if (method === 'POST' && path === '/auth/admin/login') return ok({ user: admin() })
+    })
+    const { router } = renderRoute('/login?redirect=%2Fadmin%2Fsecurity')
     await signInWithPassword()
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/security/alerts'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/security'))
     expect(calls(fetchMock, 'POST', '/auth/admin/login')).toHaveLength(1)
   })
 })
@@ -277,7 +280,7 @@ describe('account devices and website sessions', () => {
 describe('security notification links', () => {
   it('opens the alert in the console and the account settings for advocates', () => {
     expect(notificationHref({ type: 'security_alert', alert: 'al-1' }, 'admin')).toBe('/admin/security/alerts/al-1')
-    expect(notificationHref({ type: 'security_alert' }, 'admin')).toBe('/admin/security/alerts')
+    expect(notificationHref({ type: 'security_alert' }, 'admin')).toBe('/admin/security?tab=alerts')
     expect(notificationHref({ type: 'account_security' }, 'admin')).toBeNull()
     expect(notificationHref({ type: 'account_security' }, 'advocate')).toBe('/advocate/settings#devices')
     expect(notificationHref({ type: 'security_alert', alert: 'al-1' }, 'advocate')).toBeNull()

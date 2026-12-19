@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronsLeft, ChevronsRight, Ellipsis } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, Ellipsis } from 'lucide-react'
 import { useEffect, useId, useState, type FocusEvent, type MouseEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { matchPath, NavLink, useLocation } from 'react-router'
@@ -8,7 +8,8 @@ import { Avatar } from '@/components/ui'
 import type { AuthUser } from '@/features/auth/types'
 import { cn } from '@/lib/cn'
 import { useMediaQuery } from '@/lib/useMediaQuery'
-import { ADMIN_NAV_GROUPS, type AdminNavGroup, type NavItem, type NavSection, type PortalDefinition } from '@/routes/navigation'
+import { ADMIN_NAV_GROUPS, type NavItem, type NavSection, type PortalDefinition } from '@/routes/navigation'
+import { ThemeToggle } from './ThemeToggle'
 import { UserMenu, type UserMenuExtra } from './UserMenu'
 
 /** Bottom navigation shows at most this many slots; extra items move into "More". */
@@ -103,7 +104,7 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
   const hideTip = () => setTip(null)
 
   return (
-    <div className="min-h-dvh bg-background" data-layout={`portal-${portal.key}`}>
+    <div className={cn('min-h-dvh', portal.key === 'admin' ? 'bg-console' : 'bg-background')} data-layout={`portal-${portal.key}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-surface focus:p-2"
@@ -212,6 +213,7 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
           {/* Phase 18 (D1): the Super Admin console is English-only. */}
           {portal.key === 'admin' ? null : <LanguageSwitcher className="hidden xl:flex" />}
           {actionsSlot}
+          {user ? <ThemeToggle /> : null}
           {user ? <UserMenu user={user} settingsTo={settingsTo} helpTo={helpTo} onSignOut={onSignOut} extras={menuExtras} hideLanguage={portal.key === 'admin'} /> : null}
         </header>
         <main id="main" className="mx-auto w-full max-w-[1920px] flex-1 px-4 pt-6 pb-28 md:px-6 md:pb-10 lg:px-8 lg:pt-8">
@@ -224,21 +226,8 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
   )
 }
 
-/** Phase 16: open / closed groups of the Super Admin sidebar, remembered on this device. */
-export const ADMIN_GROUPS_STORAGE_KEY = 'lw.adminNavClosed'
-
-function readClosedGroups(): AdminNavGroup[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(ADMIN_GROUPS_STORAGE_KEY) ?? '[]')
-    return Array.isArray(value) ? value.filter((g): g is AdminNavGroup => (ADMIN_NAV_GROUPS as readonly string[]).includes(g)) : []
-  } catch {
-    return []
-  }
-}
-
 /**
- * Phase 16: the Super Admin console sidebar — modules in collapsible groups (Overview, User management, …). The group of
- * the current page is always open. In the icon rail (tablet, collapsed sidebar) groups are separated by a line.
+ * The Super Admin console sidebar: one flat list of modules (no group headings), in the order of `ADMIN_NAV_GROUPS`.
  */
 function GroupedNav({
   items,
@@ -254,66 +243,22 @@ function GroupedNav({
   hideTip: () => void
 }) {
   const { t } = useTranslation()
-  const { pathname } = useLocation()
-  const [closed, setClosed] = useState<AdminNavGroup[]>(readClosedGroups)
-  const desktop = useMediaQuery('(min-width: 1024px)')
-  const expanded = wide && desktop
-
-  const toggle = (group: AdminNavGroup) => {
-    setClosed((current) => {
-      const next = current.includes(group) ? current.filter((g) => g !== group) : [...current, group]
-      try {
-        localStorage.setItem(ADMIN_GROUPS_STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // Private mode: the choice lasts for this page only.
-      }
-      return next
-    })
-  }
-
+  const ordered = ADMIN_NAV_GROUPS.flatMap((group) => items.filter((item) => (item.group ?? 'overview') === group))
   return (
-    <>
-      {ADMIN_NAV_GROUPS.map((group, index) => {
-        const groupItems = items.filter((item) => (item.group ?? 'overview') === group)
-        if (groupItems.length === 0) return null
-        const active = groupItems.some((item) => matchPath({ path: item.to.split('?')[0], end: Boolean(item.end) }, pathname))
-        const open = !expanded || active || !closed.includes(group)
-        const listId = `admin-nav-${group}`
-        return (
-          <div key={group} className={cn('mt-3 first:mt-2', wide && 'lg:mt-4')} data-nav-group={group}>
-            {index > 0 ? <hr className={cn('mx-2 mb-3 border-sidebar-border', wide && 'lg:hidden')} /> : null}
-            <button
-              type="button"
-              onClick={() => toggle(group)}
-              aria-expanded={open}
-              aria-controls={listId}
-              disabled={active}
-              className={cn(
-                'mb-1 hidden w-full items-center justify-between rounded-control px-3 py-1.5 text-[11px] font-semibold tracking-wider text-sidebar-muted uppercase transition-colors hover:text-sidebar-foreground disabled:cursor-default disabled:hover:text-sidebar-muted',
-                wide && 'lg:flex',
-              )}
-            >
-              <span>{t(`adminNav.groups.${group}`)}</span>
-              {active ? null : <ChevronDown size={14} aria-hidden className={cn('transition-transform', !open && '-rotate-90')} />}
-            </button>
-            <ul id={listId} className={cn('flex flex-col gap-1', !open && 'lg:hidden')}>
-              {groupItems.map((item) => (
-                <li key={item.to}>
-                  <SidebarLink
-                    item={item}
-                    label={t(item.labelKey)}
-                    count={item.badge ? badges?.[item.badge] : undefined}
-                    wide={wide}
-                    onShowTip={showTip(t(item.labelKey))}
-                    onHideTip={hideTip}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      })}
-    </>
+    <ul className={cn('mt-2 flex flex-col gap-1', wide && 'lg:mt-4')}>
+      {ordered.map((item) => (
+        <li key={item.to}>
+          <SidebarLink
+            item={item}
+            label={t(item.labelKey)}
+            count={item.badge ? badges?.[item.badge] : undefined}
+            wide={wide}
+            onShowTip={showTip(t(item.labelKey))}
+            onHideTip={hideTip}
+          />
+        </li>
+      ))}
+    </ul>
   )
 }
 

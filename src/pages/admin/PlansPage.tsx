@@ -2,7 +2,7 @@ import { Plus, Search, Star, Tag } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Badge, ButtonLink, Card, EmptyState, FilterBar, PageHeader, QueryStates, Select, Table, type TableColumn } from '@/components/ui'
+import { Badge, ButtonLink, Card, EmptyState, FilterBar, PageHeader, QueryStates, Select, Table, type TableColumn, useFilterPanel } from '@/components/ui'
 import { useAdminAccess } from '@/features/admin/access'
 import { PlanStatusBadge, VisibilityBadge } from '@/features/admin/subscriptions/components'
 import { durationText, useSubscriptionLabel } from '@/features/admin/subscriptions/format'
@@ -17,6 +17,7 @@ import { paths } from '@/routes/paths'
  * Nothing is pre-filled: plans are made in the builder. `plans.view`; the builder needs `plans.edit`.
  */
 export function PlansPage() {
+  const filterPanel = useFilterPanel('plans-page-filters')
   const { t, i18n } = useTranslation()
   const { can } = useAdminAccess()
   const label = useSubscriptionLabel()
@@ -95,33 +96,37 @@ export function PlansPage() {
     <div className="flex flex-col gap-6" data-testid="admin-plans">
       <PageHeader
         title={t('adminSubscriptions.plans.title')}
-        description={t('adminSubscriptions.plans.description')}
         actions={
-          can('plans.edit') ? (
-            <ButtonLink to={paths.admin.newPlan} icon={Plus}>
-              {t('adminSubscriptions.plans.new')}
-            </ButtonLink>
-          ) : null
+          <>
+            {filterPanel.button}
+            {can('plans.edit') ? (
+              <ButtonLink to={paths.admin.newPlan} icon={Plus}>
+                {t('adminSubscriptions.plans.new')}
+              </ButtonLink>
+            ) : null}
+          </>
         }
       />
-      <FilterBar label={t('adminSubscriptions.filters')}>
-        <Select label={t('adminSubscriptions.plans.table.status')} value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">{t('adminSubscriptions.anyStatus')}</option>
-          {PLAN_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {label('planStatuses', value)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('adminSubscriptions.plans.visibility')} value={visibility} onChange={(e) => setVisibility(e.target.value)}>
-          <option value="">{t('adminSubscriptions.plans.anyVisibility')}</option>
-          {PLAN_VISIBILITIES.map((value) => (
-            <option key={value} value={value}>
-              {label('visibilities', value)}
-            </option>
-          ))}
-        </Select>
-      </FilterBar>
+      {filterPanel.wrap(
+        <FilterBar label={t('adminSubscriptions.filters')}>
+          <Select label={t('adminSubscriptions.plans.table.status')} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">{t('adminSubscriptions.anyStatus')}</option>
+            {PLAN_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {label('planStatuses', value)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('adminSubscriptions.plans.visibility')} value={visibility} onChange={(e) => setVisibility(e.target.value)}>
+            <option value="">{t('adminSubscriptions.plans.anyVisibility')}</option>
+            {PLAN_VISIBILITIES.map((value) => (
+              <option key={value} value={value}>
+                {label('visibilities', value)}
+              </option>
+            ))}
+          </Select>
+        </FilterBar>
+      )}
       {!query.data ? (
         <QueryStates skeleton="table" isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
       ) : query.data.plans.length === 0 ? (

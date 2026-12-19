@@ -80,7 +80,6 @@ export function EmailVerificationCard({ user }: { user: AuthUser }) {
       <CardHeader
         id="email-verification-heading"
         title={t('account.emailVerification.title')}
-        description={t('account.emailVerification.description')}
         action={
           <Badge tone={user.email_verified_at ? 'success' : 'warning'} icon={user.email_verified_at ? BadgeCheck : undefined} data-testid="email-verification-status">
             {user.email_verified_at ? t('account.verified') : t('account.notVerified')}

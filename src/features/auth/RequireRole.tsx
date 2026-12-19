@@ -37,8 +37,7 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
 
   if (status !== 'authenticated') {
     const redirect = encodeURIComponent(location.pathname + location.search)
-    const signIn = roles.length === 1 && roles[0] === 'super_admin' ? paths.adminLogin : paths.login
-    return <Navigate to={`${signIn}?redirect=${redirect}`} replace />
+    return <Navigate to={`${paths.login}?redirect=${redirect}`} replace />
   }
 
   if (!hasRole(roles)) {
@@ -51,14 +50,15 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
 /**
  * Sign-in and registration pages. Once a user is signed in (already, or by
  * the form on this page) they continue to the page they originally asked for
- * — only if it belongs to their own portal — or to their portal home.
+ * — only if it belongs to their own portal — or to their portal home. An account with no portal on the website
+ * (home `/`, which opens sign-in) stays here, so `/` and sign-in never send each other round in a loop.
  */
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { status, user } = useAuth()
   const [params] = useSearchParams()
   if (status === 'loading') return <Loading fullScreen={false} />
-  if (user) {
-    const home = homeFor(user)
+  const home = user ? homeFor(user) : paths.home
+  if (user && home !== paths.home) {
     return <Navigate to={safeRedirect(params.get('redirect'), home) ?? home} replace />
   }
   return <>{children}</>

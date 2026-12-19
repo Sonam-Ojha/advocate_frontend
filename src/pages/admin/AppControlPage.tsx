@@ -48,24 +48,15 @@ function wireValue(kind: Kind, value: string | boolean): unknown {
 
 /**
  * Super Admin: app control (Phase 18, D3–D6, docs/REMOTE_CONFIGURATION.md). Maintenance mode, registration switches and support
- * contacts; app versions live in Settings (`AppVersionsPage`). Each group saves on its own with a reason; turning maintenance on, raising
+ * contacts and app versions, shown as the Settings → App control tab. Each group saves on its own with a reason; turning maintenance on, raising
  * a minimum version and closing registration ask for the password again (handled by the API client). `app_control.view` / `.edit`.
  */
 export function AppControlPage() {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-6" data-testid="app-control">
-      <PageHeader title={t('adminControl.app.title')} description={t('adminControl.app.description')} />
-      <AppSettingsGroups only={['maintenance', 'registration', 'support']} />
-    </div>
-  )
-}
-
-/** Settings → App versions: minimum and latest app version per platform. */
-export function AppVersionsPage() {
-  return (
-    <div className="flex max-w-4xl flex-col gap-6" data-testid="app-versions">
-      <AppSettingsGroups only={['versions']} />
+      <PageHeader title={t('adminControl.app.title')} />
+      <AppSettingsGroups only={['maintenance', 'registration', 'support', 'versions']} />
     </div>
   )
 }
@@ -92,11 +83,10 @@ function AppControlForms({ data, only }: { data: AppSettingsPayload; only: AppSe
   const a = 'adminControl.app'
   const maintenanceOn = data.public.maintenance.enabled
 
-  const groups: { group: AppSettingGroup; title: string; help: string; specs: FieldSpec[]; badge?: { tone: 'warning' | 'success'; label: string } }[] = [
+  const groups: { group: AppSettingGroup; title: string; specs: FieldSpec[]; badge?: { tone: 'warning' | 'success'; label: string } }[] = [
     {
       group: 'maintenance',
       title: t(`${a}.maintenance.title`),
-      help: t(`${a}.maintenance.help`),
       badge: maintenanceOn ? { tone: 'warning', label: t(`${a}.maintenance.statusOn`) } : { tone: 'success', label: t(`${a}.maintenance.statusOff`) },
       specs: [
         { key: 'enabled', label: t(`${a}.maintenance.enabled`), kind: 'bool' },
@@ -108,7 +98,6 @@ function AppControlForms({ data, only }: { data: AppSettingsPayload; only: AppSe
     {
       group: 'versions',
       title: t(`${a}.versions.title`),
-      help: t(`${a}.versions.help`),
       specs: [
         ...(['android', 'ios'] as const).flatMap<FieldSpec>((platform) => [
           { key: `${platform}_minimum`, label: `${t(`${a}.versions.${platform}`)}: ${t(`${a}.versions.minimum`)}`, kind: 'version', hint: t(`${a}.versions.versionHint`), half: true },
@@ -122,7 +111,6 @@ function AppControlForms({ data, only }: { data: AppSettingsPayload; only: AppSe
     {
       group: 'registration',
       title: t(`${a}.registration.title`),
-      help: t(`${a}.registration.help`),
       specs: [
         { key: 'advocates', label: t(`${a}.registration.advocates`), kind: 'bool' },
         { key: 'clients', label: t(`${a}.registration.clients`), kind: 'bool', hint: t(`${a}.registration.clientsHint`) },
@@ -131,7 +119,6 @@ function AppControlForms({ data, only }: { data: AppSettingsPayload; only: AppSe
     {
       group: 'support',
       title: t(`${a}.support.title`),
-      help: t(`${a}.support.help`),
       specs: [
         { key: 'email', label: t(`${a}.support.email`), kind: 'email', maxLength: 190 },
         { key: 'phone', label: t(`${a}.support.phone`), kind: 'phone', hint: t(`${a}.support.phoneHint`), half: true },
@@ -157,14 +144,13 @@ function AppControlForms({ data, only }: { data: AppSettingsPayload; only: AppSe
 interface GroupCardProps {
   group: AppSettingGroup
   title: string
-  help: string
   specs: FieldSpec[]
   fields: Record<string, AppSettingField>
   editable: boolean
   badge?: { tone: 'warning' | 'success'; label: string }
 }
 
-function GroupCard({ group, title, help, specs, fields, editable, badge }: GroupCardProps) {
+function GroupCard({ group, title, specs, fields, editable, badge }: GroupCardProps) {
   const { t, i18n } = useTranslation()
   const toast = useToast()
   const initial = initialValues(fields, specs)
@@ -200,7 +186,7 @@ function GroupCard({ group, title, help, specs, fields, editable, badge }: Group
 
   return (
     <Card role="region" aria-labelledby={headingId} data-testid={`app-${group}`}>
-      <CardHeader id={headingId} title={title} description={help} action={badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : undefined} />
+      <CardHeader id={headingId} title={title} action={badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : undefined} />
       <CardBody>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           <fieldset disabled={!editable} className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -22,7 +22,7 @@ export function FontSizeCard() {
   const changeLanguage = useChangeLanguage()
   return (
     <Card role="region" aria-labelledby="font-size-heading" id="appearance">
-      <CardHeader id="font-size-heading" title={t('appearance.title')} description={t('appearance.description')} />
+      <CardHeader id="font-size-heading" title={t('appearance.title')} />
       <CardBody className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium text-foreground">{t('appearance.theme')}</p>
@@ -69,7 +69,7 @@ export function ChatPrivacyCard() {
   const data = settings.data
   return (
     <Card role="region" aria-labelledby="chat-privacy-heading">
-      <CardHeader id="chat-privacy-heading" title={t('chat.privacy.title')} description={t('chat.privacy.description')} />
+      <CardHeader id="chat-privacy-heading" title={t('chat.privacy.title')} />
       <CardBody className="flex flex-col gap-4">
         {!data ? (
           <SkeletonRows rows={2} label={t('chat.loading')} avatar={false} />

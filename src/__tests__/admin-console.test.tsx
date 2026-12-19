@@ -27,7 +27,8 @@ const dashboard = {
   sections: {
     people: {
       advocate: { total: 12, active: 10, suspended: 2, deactivated: 0, new_in_range: 3, signed_in_in_range: 8, verified: 4 },
-      registrations: { advocate: [{ date: '2026-12-11', count: 1 }, { date: '2026-12-12', count: 2 }] },
+      registrations: { advocate: [{ date: '2026-12-11', value: 1 }, { date: '2026-12-12', value: 2 }] },
+      sign_ins: [{ date: '2026-12-11', value: 1 }, { date: '2026-12-12', value: 1 }],
     },
     support: { open: 5, waiting_for_user: 1, created_in_range: 7 },
   },
@@ -62,13 +63,13 @@ const account = (overrides: Partial<AdminAccount> = {}): AdminAccount => ({
 })
 
 describe('Super Admin console (Phase 16)', () => {
-  it('groups the sidebar and shows only the modules the role may open', async () => {
+  it('lists the sidebar modules without group headings, only those the role may open', async () => {
     mockApi(({ path }) => (path === '/admin/dashboard' ? ok(dashboard) : undefined))
     renderRoute('/admin', makeUser(['super_admin'], [], { admin: summary(['dashboard.view', 'support.view']) }))
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Platform dashboard' })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('button', { name: 'Overview' })).toBeInTheDocument()
+    expect(within(nav).queryByRole('button', { name: 'Overview' })).toBeNull()
     expect(within(nav).getByRole('link', { name: 'Support tickets' })).toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'Advocates' })).toBeNull()
     expect(within(nav).queryByRole('link', { name: 'Audit log' })).toBeNull()
@@ -200,7 +201,7 @@ describe('Super Admin console (Phase 16)', () => {
     await i18n.changeLanguage('hi')
     renderRoute('/admin', makeUser(['super_admin'], [], { locale: 'hi' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Platform dashboard' })).toBeInTheDocument()
-    expect(screen.getAllByText(i18n.t('adminNav.groups.users', { lng: 'en' })).length).toBeGreaterThan(0)
+    expect(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Support tickets' })).toBeInTheDocument()
     expect(screen.queryByLabelText('Language')).toBeNull()
     expect(document.documentElement.lang).toBe('en')
     // The person's own language is untouched.

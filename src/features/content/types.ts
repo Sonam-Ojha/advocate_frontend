@@ -1,18 +1,13 @@
 /**
- * Phase 16, group C — the user side (advocates and clients): my support tickets, my feedback
- * (mirrors the user shapes of `App\Services\{SupportTickets,Feedback}\*Payloads`).
+ * Phase 16, group C — the user side (advocates and clients): my support tickets
+ * (mirrors the user shapes of `App\Services\SupportTickets\*Payloads`).
  */
 import type {
-  FeedbackCategory,
-  FeedbackStatus,
-  FeedbackType,
   SupportCategory,
   SupportStatus,
   TicketAttachment,
   TicketRating,
 } from '@/features/admin/content/types'
-
-export type { FeedbackUserItem } from '@/features/admin/content/types'
 
 /** The website has no client portal (#190): clients use the mobile app, which keeps its own client screens. */
 export type ContentPortal = 'advocate'
@@ -53,10 +48,4 @@ export interface SupportOptions {
   max_upload_mb: number
   file_types: string[]
   reopen_days: number
-}
-
-export interface FeedbackOptions {
-  types: FeedbackType[]
-  categories: FeedbackCategory[]
-  statuses: FeedbackStatus[]
 }

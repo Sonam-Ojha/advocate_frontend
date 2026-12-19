@@ -1,6 +1,6 @@
 /**
- * Phase 16, group C: content and support in the Super Admin console — support tickets, feedback and CMS
- * pages (mirrors `App\Services\{SupportTickets,Feedback,Cms}\*Payloads` admin shapes).
+ * Phase 16, group C: content and support in the Super Admin console — support tickets and CMS
+ * pages (mirrors `App\Services\{SupportTickets,Cms}\*Payloads` admin shapes).
  */
 
 export interface PersonRef {
@@ -108,57 +108,6 @@ export interface TicketFilters {
   category?: string
   assignee?: string
   unassigned?: number
-  page?: number
-}
-
-// ── Feedback ──
-
-export const FEEDBACK_TYPES = ['bug', 'feature_request', 'improvement', 'other'] as const
-export type FeedbackType = (typeof FEEDBACK_TYPES)[number]
-export const FEEDBACK_CATEGORIES = ['general', 'cases', 'documents', 'hearings', 'ai', 'courts', 'billing', 'messaging', 'community', 'network', 'mobile_app', 'other'] as const
-export type FeedbackCategory = (typeof FEEDBACK_CATEGORIES)[number]
-export const FEEDBACK_STATUSES = ['new', 'under_review', 'planned', 'in_development', 'completed', 'rejected'] as const
-export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number]
-
-export interface FeedbackUserItem {
-  uuid: string
-  type: FeedbackType
-  category: FeedbackCategory
-  title: string
-  description: string
-  status: FeedbackStatus
-  is_duplicate: boolean
-  admin_response: string | null
-  responded_at: string | null
-  status_changed_at: string | null
-  created_at: string | null
-  updated_at: string | null
-}
-
-export interface AdminFeedbackEvent {
-  uuid: string
-  type: string
-  actor: PersonRef | null
-  properties: Record<string, unknown>
-  created_at: string | null
-}
-
-export interface AdminFeedbackItem extends FeedbackUserItem {
-  priority: SupportPriority
-  internal_note: string | null
-  duplicate_of: { uuid: string; title: string } | null
-  duplicates_count: number
-  requester: { uuid: string; name: string; email: string | null; role: string | null } | null
-  events?: AdminFeedbackEvent[]
-}
-
-export interface FeedbackFilters {
-  search?: string
-  status?: string
-  type?: string
-  category?: string
-  priority?: string
-  duplicates?: string
   page?: number
 }
 
