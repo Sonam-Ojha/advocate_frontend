@@ -6,7 +6,7 @@ import { Alert, Button, Card, CardBody, CardHeader, IconButton, PageHeader, Text
 import { fieldErrors } from '@/features/auth/formErrors'
 import { formatDateTime } from '@/features/dashboard/format'
 import { useDocumentsConfig } from '@/features/documents/queries'
-import { formatBytes } from '@/features/finance/format'
+import { formatBytes } from '@/features/documents/format'
 import { AdvocateSummary, ReferralStatusBadge } from '@/features/network/components'
 import { useReferral, useReferralActions } from '@/features/network/queries'
 import type { ReferralDetail } from '@/features/network/types'
@@ -149,7 +149,7 @@ function Detail({ referral }: { referral: ReferralDetail }) {
                         {file.title}.{file.extension}
                       </span>
                       <span className="block text-xs text-muted">
-                        {[formatBytes(file.size_bytes), file.from_case ? t('referrals.detail.fromCase') : t('referrals.detail.uploaded')].join(' · ')}
+                        {[formatBytes(file.size_bytes, i18n.language), file.from_case ? t('referrals.detail.fromCase') : t('referrals.detail.uploaded')].join(' · ')}
                       </span>
                     </span>
                     {referral.can.open_files ? (

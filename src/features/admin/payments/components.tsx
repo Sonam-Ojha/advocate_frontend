@@ -6,7 +6,7 @@ import { Alert, Badge, Button, ButtonLink, Checkbox, Dialog, Input, SegmentedCon
 import { useAdminAccess } from '@/features/admin/access'
 import { fieldErrors, formError } from '@/features/auth/formErrors'
 import { formatDateTime } from '@/features/dashboard/format'
-import { parseMoney } from '@/features/finance/calc'
+import { parseMoney } from '@/lib/money'
 import { paths } from '@/routes/paths'
 import { DISPUTE_STATUS_TONE, PAYMENT_STATUS_TONE, RECONCILIATION_TONE, REFUND_STATE_TONE, REFUND_STATUS_TONE, useMoney, usePaymentLabel, useWhen } from './format'
 import { downloadCreditNote, usePaymentWrite } from './queries'

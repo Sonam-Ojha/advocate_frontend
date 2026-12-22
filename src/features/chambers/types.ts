@@ -18,8 +18,6 @@ export const CHAMBER_PERMISSIONS = [
   'chamber.statistics',
   'audit.view',
   'reminders.settings',
-  'finances.view',
-  'finances.manage',
 ] as const
 export type ChamberPermission = (typeof CHAMBER_PERMISSIONS)[number]
 

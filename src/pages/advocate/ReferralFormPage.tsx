@@ -6,8 +6,8 @@ import { Alert, Button, ButtonLink, Card, CardBody, CardHeader, Checkbox, FormAc
 import { fieldErrors } from '@/features/auth/formErrors'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { useDocuments, useDocumentsConfig } from '@/features/documents/queries'
-import { formatBytes } from '@/features/finance/format'
-import { CasePicker } from '@/features/finance/pickers'
+import { formatBytes } from '@/features/documents/format'
+import { CasePicker } from '@/features/network/CasePicker'
 import { AdvocateSummary } from '@/features/network/components'
 import { useAdvocate, useAdvocateSearch, useConnections, useSendReferral } from '@/features/network/queries'
 import type { AdvocateCard } from '@/features/network/types'
@@ -24,7 +24,7 @@ const MAX_FILES = 10
  * client has agreed to share it; documents are copied for the referral, never linked.
  */
 export function ReferralFormPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const toast = useToast()
   const [params] = useSearchParams()
@@ -225,7 +225,7 @@ export function ReferralFormPage() {
                   <li key={`${file.name}-${index}`} className="flex items-center gap-3 py-2">
                     <Paperclip size={16} className="shrink-0 text-muted" aria-hidden />
                     <span className="min-w-0 flex-1 truncate text-sm text-foreground">{file.name}</span>
-                    <span className="text-xs text-muted">{formatBytes(file.size)}</span>
+                    <span className="text-xs text-muted">{formatBytes(file.size, i18n.language)}</span>
                     <IconButton icon={Trash2} label={t('referrals.form.removeFile', { name: file.name })} onClick={() => setFiles((current) => current.filter((_, position) => position !== index))} />
                   </li>
                 ))}

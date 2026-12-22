@@ -6,7 +6,7 @@ import { SupportLinksCard } from '@/features/content/SupportLinksCard'
 import { ReplayOnboardingButton } from '@/features/onboarding/ReplayOnboarding'
 import { paths } from '@/routes/paths'
 
-const ADVOCATE_TOPICS = ['gettingStarted', 'casesClients', 'hearings', 'documents', 'legalAi', 'chat', 'finance', 'subscription', 'privacy', 'accessibility'] as const
+const ADVOCATE_TOPICS = ['gettingStarted', 'casesClients', 'hearings', 'documents', 'legalAi', 'chat', 'subscription', 'privacy', 'accessibility'] as const
 const CLIENT_TOPICS = ['clientStart', 'clientCases', 'clientDocuments', 'clientChat', 'clientFees', 'privacy', 'accessibility'] as const
 
 /**

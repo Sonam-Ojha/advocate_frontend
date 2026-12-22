@@ -1,10 +1,7 @@
 import {
-  ArrowDownLeft,
-  ArrowUpRight,
   BellPlus,
   CalendarPlus,
   FolderPlus,
-  IndianRupee,
   ListPlus,
   MessageSquarePlus,
   NotebookPen,
@@ -26,8 +23,5 @@ export const quickActionIcons: Record<QuickActionKey, LucideIcon> = {
   ask_legal_ai: Sparkles,
   new_message: MessageSquarePlus,
   add_case_note: NotebookPen,
-  record_income: ArrowDownLeft,
-  record_expense: ArrowUpRight,
-  record_payment: IndianRupee,
   create_reminder: BellPlus,
 }

@@ -1,4 +1,4 @@
-import { moneyInput, parseMoney } from '@/features/finance/calc'
+import { moneyInput, parseMoney } from '@/lib/money'
 import { SUBSCRIPTION_LIMITS, type AdminSubscriptionPlan, type LimitValues, type PlanCycle, type PlanPayload, type PlanVisibility } from './types'
 
 /**

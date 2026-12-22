@@ -4,7 +4,6 @@ import { Link, useParams } from 'react-router'
 import { Alert, Avatar, ButtonLink, Card, CardBody, CardHeader, EmptyState, PageHeader, useToast } from '@/components/ui'
 import { ClientAdvocateCard } from '@/features/chambers/Assignment'
 import { useCurrentPractice } from '@/features/chambers/practice'
-import { ClientMoneyCard } from '@/features/finance/PracticeLinks'
 import { ArchivedBadge, CaseStatusBadge, ConfirmAction, DetailList, PortalBadge, QueryState } from '@/features/practice/components'
 import { formatDate } from '@/features/practice/format'
 import { InvitationPanel } from '@/features/practice/InvitationPanel'
@@ -132,7 +131,6 @@ export function ClientDetailPage() {
         <div className="flex flex-col gap-6">
           <ClientAdvocateCard clientUuid={client.uuid} advocate={client.advocate} archived={client.archived} />
           <InvitationPanel client={client} invitations={invitations} />
-          <ClientMoneyCard clientUuid={client.uuid} archived={client.archived} />
           <Card>
             <CardHeader title={t('practice.clients.internalNotes')} />
             <CardBody>

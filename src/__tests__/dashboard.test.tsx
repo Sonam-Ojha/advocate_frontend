@@ -94,7 +94,6 @@ function advocateDashboard(overrides: Partial<AdvocateDashboardData['widgets']> 
         ],
       }),
       chambers: ready({ invitations: [], memberships: [], current: null }),
-      fees: unavailable('billing'),
       court_tracker: unavailable('court_tracker'),
       legal_ai: unavailable('legal_ai'),
       notifications: { status: 'ready', module: null, data: { unread_count: 1, items: [welcome] } },
@@ -153,7 +152,7 @@ describe('advocate dashboard', () => {
     renderRoute('/advocate', advocate())
     await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })
 
-    for (const title of ['Client fees', 'Live court tracker', 'Legal AI']) {
+    for (const title of ['Live court tracker', 'Legal AI']) {
       const region = screen.getByRole('region', { name: title })
       expect(within(region).getByText('Coming in a later phase')).toBeInTheDocument()
       expect(region.textContent, title).not.toMatch(/\d/)

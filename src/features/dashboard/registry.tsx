@@ -1,6 +1,4 @@
 import {
-  ArrowDownLeft,
-  ArrowUpRight,
   Bell,
   Briefcase,
   Building2,
@@ -9,14 +7,12 @@ import {
   ClipboardCheck,
   FileText,
   Gauge,
-  IndianRupee,
   Landmark,
   ListChecks,
   MessagesSquare,
   Scale,
   Sparkles,
   Users,
-  Wallet,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -24,13 +20,11 @@ import type { ReactNode } from 'react'
 import { ChambersWidgetBody } from '@/features/chambers/ChambersWidget'
 import { CourtTrackerWidget } from '@/features/courts/DashboardWidget'
 import type { CourtTrackerWidgetData } from '@/features/courts/types'
-import { FeesWidget } from '@/features/finance/DashboardWidgets'
-import type { FeesWidgetData } from '@/features/finance/types'
 import type { WidgetKey } from '@/features/preferences/types'
 import { paths } from '@/routes/paths'
 import { AccountSetupWidget } from './AccountSetupWidget'
 import { ModuleWidgetCard } from './DashboardWidget'
-import { ExpenseSummary, IncomeSummary, MessagesWidgetBody, TodayHearings } from './ExtraWidgets'
+import { MessagesWidgetBody, TodayHearings } from './ExtraWidgets'
 import { LegalAiWidgetBody } from './LegalAiWidget'
 import { NotificationsWidget } from './NotificationsWidget'
 import {
@@ -52,9 +46,6 @@ export const widgetIcons: Record<WidgetKey, LucideIcon> = {
   pending_tasks: ListChecks,
   recent_clients: Users,
   court_tracker: Landmark,
-  income_summary: ArrowDownLeft,
-  expense_summary: ArrowUpRight,
-  pending_fees: IndianRupee,
   recent_documents: FileText,
   unread_messages: MessagesSquare,
   notifications: Bell,
@@ -67,7 +58,6 @@ export const widgetIcons: Record<WidgetKey, LucideIcon> = {
   case_status: Gauge,
   my_advocate: Scale,
   shared_documents: FileText,
-  my_fees: Wallet,
 }
 
 /** Column span of each widget in the 1 / 2 / 3 column grid. */
@@ -77,7 +67,6 @@ export const widgetSpan: Partial<Record<WidgetKey, string>> = {
   notifications: 'md:col-span-2 xl:col-span-1',
   account_setup: 'md:col-span-2 xl:col-span-1',
   chambers: 'md:col-span-2 xl:col-span-1',
-  pending_fees: 'md:col-span-2 xl:col-span-1',
   court_tracker: 'md:col-span-2',
   ai_shortcuts: 'md:col-span-2 xl:col-span-1',
   my_cases: 'md:col-span-2',
@@ -133,40 +122,6 @@ export function renderAdvocateWidget(key: WidgetKey, data: AdvocateDashboardData
           renderData={(chambers) => <ChambersWidgetBody data={chambers} />}
         />
       ) : null
-    case 'pending_fees':
-      return (
-        <ModuleWidgetCard<FeesWidgetData>
-          widget={w.fees as Widget<FeesWidgetData>}
-          copyKey="fees"
-          icon={IndianRupee}
-          tone="success"
-          className={span}
-          action={<ViewAll to={paths.advocate.finance} />}
-          renderData={(fees) => <FeesWidget data={fees} />}
-        />
-      )
-    case 'income_summary':
-      return (
-        <ModuleWidgetCard<FeesWidgetData>
-          widget={w.fees as Widget<FeesWidgetData>}
-          copyKey="income_summary"
-          icon={ArrowDownLeft}
-          tone="success"
-          action={<ViewAll to={paths.advocate.entries('income')} />}
-          renderData={(fees) => <IncomeSummary data={fees} />}
-        />
-      )
-    case 'expense_summary':
-      return (
-        <ModuleWidgetCard<FeesWidgetData>
-          widget={w.fees as Widget<FeesWidgetData>}
-          copyKey="expense_summary"
-          icon={ArrowUpRight}
-          tone="warning"
-          action={<ViewAll to={paths.advocate.entries('expense')} />}
-          renderData={(fees) => <ExpenseSummary data={fees} />}
-        />
-      )
     case 'court_tracker':
       return (
         <ModuleWidgetCard<CourtTrackerWidgetData>

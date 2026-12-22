@@ -21,7 +21,6 @@ function dashboard(quickActions: QuickAction[] = []): AdvocateDashboardData {
       tasks: unavailable('tasks'),
       clients: unavailable('clients'),
       documents: unavailable('documents'),
-      fees: unavailable('billing'),
       court_tracker: unavailable('court_tracker'),
       legal_ai: unavailable('legal_ai'),
       notifications: { status: 'ready', module: null, data: { unread_count: 0, items: [] } },
@@ -46,7 +45,7 @@ function preferences(overrides: Partial<Preferences> = {}): Preferences {
         widget('active_cases'),
         widget('unread_messages'),
         widget('notifications'),
-        widget('pending_fees', { available: false, module: 'billing', reason: 'subscription' }),
+        widget('chambers', { available: false, module: 'chambers', reason: 'subscription' }),
       ],
     },
     quick_actions: {
@@ -54,7 +53,7 @@ function preferences(overrides: Partial<Preferences> = {}): Preferences {
       catalogue: [
         { key: 'new_case', available: true, module: null, reason: null },
         { key: 'add_case_note', available: true, module: null, reason: null },
-        { key: 'record_income', available: false, module: 'billing', reason: 'permission' },
+        { key: 'ask_legal_ai', available: false, module: 'legal_ai', reason: 'permission' },
       ],
     },
     onboarding: {
@@ -99,12 +98,12 @@ describe('fixed dashboard (no customizing)', () => {
     renderRoute('/advocate', advocate())
     await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })
     const grid = screen.getByTestId('dashboard-grid')
-    await waitFor(() => expect(within(grid).getByRole('region', { name: 'Pending fees' })).toBeInTheDocument())
+    await waitFor(() => expect(within(grid).getByRole('region', { name: 'Chambers' })).toBeInTheDocument())
     const names = within(grid)
       .getAllByRole('region')
       .map((region) => region.getAttribute('aria-labelledby') && document.getElementById(region.getAttribute('aria-labelledby')!)?.textContent)
-    expect(names).toEqual(['Quick actions', 'Hearings', 'Cases', 'Unread messages', 'Notifications', 'Pending fees'])
-    const locked = within(grid).getByRole('region', { name: 'Pending fees' })
+    expect(names).toEqual(['Quick actions', 'Hearings', 'Cases', 'Unread messages', 'Notifications', 'Chambers'])
+    const locked = within(grid).getByRole('region', { name: 'Chambers' })
     expect(locked).toHaveTextContent('Not included in your current subscription access.')
     expect(locked.textContent).not.toMatch(/\d/)
     const messages = within(grid).getByRole('region', { name: 'Unread messages' })
@@ -132,7 +131,7 @@ describe('quick actions (D4)', () => {
   it('shows each action with its availability and the reason when locked', async () => {
     mockDashboard(preferences(), [
       { key: 'new_case', available: true, module: null, reason: null },
-      { key: 'record_payment', available: false, module: 'billing', reason: 'subscription' },
+      { key: 'ask_legal_ai', available: false, module: 'legal_ai', reason: 'subscription' },
       { key: 'create_reminder', available: true, module: null, reason: null },
       { key: 'add_case_note', available: true, module: null, reason: null },
     ])
@@ -140,8 +139,8 @@ describe('quick actions (D4)', () => {
     const region = await screen.findByRole('region', { name: 'Quick actions' })
     expect(within(region).getByRole('link', { name: /New case/ })).toHaveAttribute('href', '/advocate/cases/new')
     expect(within(region).getByRole('link', { name: /Create reminder/ })).toHaveAttribute('href', '/advocate/tasks/new?reminder=1')
-    expect(within(region).queryByRole('link', { name: /Record payment/ })).toBeNull()
-    expect(within(region).getByText('Record payment').closest('li')).toHaveTextContent('Not included in your current subscription access.')
+    expect(within(region).queryByRole('link', { name: /Ask Legal AI/ })).toBeNull()
+    expect(within(region).getByText('Ask Legal AI').closest('li')).toHaveTextContent('Not included in your current subscription access.')
 
     await userEvent.click(within(region).getByRole('button', { name: /Add case note/ }))
     expect(await screen.findByRole('dialog', { name: 'Add a case note' })).toBeInTheDocument()

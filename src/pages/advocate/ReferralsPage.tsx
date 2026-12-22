@@ -2,14 +2,14 @@ import { ChevronRight, Handshake, Paperclip, Send } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ButtonLink, Card, CardBody, EmptyState, FilterBar, PageHeader, Pagination, Select, TabPanel, Tabs } from '@/components/ui'
-import { Figure } from '@/features/finance/components'
-import { isFeatureDisabled } from '@/features/finance/format'
+import { isFeatureDisabled } from '@/features/network/format'
 import { ReferralStatusBadge } from '@/features/network/components'
 import { useReferrals } from '@/features/network/queries'
 import { REFERRAL_STATUSES, type ReferralBox, type ReferralStatus } from '@/features/network/types'
 import { QueryState } from '@/features/practice/components'
 import { formatDate } from '@/features/practice/format'
 import { useListParams } from '@/features/practice/hooks'
+import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 
 const KEYS = ['box', 'status'] as const
@@ -144,6 +144,15 @@ export function ReferralsPage() {
           <Pagination page={data.pagination.page} lastPage={data.pagination.last_page} total={data.pagination.total} perPage={data.pagination.per_page} onChange={setPage} />
         ) : null}
       </TabPanel>
+    </div>
+  )
+}
+
+function Figure({ label, value, tone }: { label: string; value: string; tone?: 'danger' | 'success' }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-xs font-medium text-muted">{label}</p>
+      <p className={cn('mt-0.5 text-lg font-semibold tabular-nums', tone === 'danger' ? 'text-danger-strong' : tone === 'success' ? 'text-success-strong' : 'text-foreground')}>{value}</p>
     </div>
   )
 }

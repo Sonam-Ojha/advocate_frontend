@@ -11,8 +11,8 @@ export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number]
 export const DELIVERY_STATUSES = ['pending', 'sent', 'logged', 'delivered', 'failed', 'skipped'] as const
 export type DeliveryStatus = (typeof DELIVERY_STATUSES)[number]
 
-/** Advocates: hearing_reminders, chamber_updates (Phase 08), subscription (Phase 11), court_updates (Phase 12), network_updates and fee_updates (Phase 13), account_updates (Phase 16, both roles); clients: hearing_reminders, hearing_updates and fee_updates. */
-export type NotificationCategory = 'hearing_reminders' | 'hearing_updates' | 'chamber_updates' | 'subscription' | 'court_updates' | 'network_updates' | 'fee_updates' | 'account_updates'
+/** Advocates: hearing_reminders, chamber_updates (Phase 08), subscription (Phase 11), court_updates (Phase 12), network_updates (Phase 13), account_updates (Phase 16, both roles); clients: hearing_reminders and hearing_updates. */
+export type NotificationCategory = 'hearing_reminders' | 'hearing_updates' | 'chamber_updates' | 'subscription' | 'court_updates' | 'network_updates' | 'account_updates'
 
 export interface ChannelPreference {
   channel: NotificationChannel

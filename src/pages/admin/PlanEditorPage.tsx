@@ -23,7 +23,7 @@ import { PLAN_VISIBILITIES, SUBSCRIPTION_FEATURES, SUBSCRIPTION_LIMITS, type Adm
 import { fieldErrors, formError } from '@/features/auth/formErrors'
 import { planName } from '@/features/billing/admin/names'
 import { formatMoney } from '@/features/billing/format'
-import { parseMoney } from '@/features/finance/calc'
+import { parseMoney } from '@/lib/money'
 import { paths } from '@/routes/paths'
 
 /** Super Admin plan builder (Phase 17 D2): `/admin/plans/new` and `/admin/plans/:uuid/edit`. `plans.edit`. */

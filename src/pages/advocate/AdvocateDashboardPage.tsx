@@ -25,9 +25,6 @@ const actionPermission: Partial<Record<QuickActionKey, ChamberPermission>> = {
   add_case_note: 'cases.manage',
   schedule_hearing: 'hearings.manage',
   upload_document: 'documents.upload',
-  record_income: 'finances.manage',
-  record_expense: 'finances.manage',
-  record_payment: 'finances.manage',
 }
 
 /** Where each quick action leads (D4); `add_case_note` first asks for the case. */
@@ -40,9 +37,6 @@ const quickRoutes: Partial<Record<QuickActionKey, string>> = {
   add_task: paths.advocate.newTask(),
   upload_document: paths.advocate.newDocument(),
   ask_legal_ai: paths.advocate.newAiConversation,
-  record_income: paths.advocate.newEntry('income'),
-  record_expense: paths.advocate.newEntry('expense'),
-  record_payment: paths.advocate.newPayment(),
   create_reminder: paths.advocate.newReminder,
 }
 

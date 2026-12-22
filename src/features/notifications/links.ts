@@ -62,10 +62,6 @@ export function notificationHref(link: NotificationLink | null | undefined, port
       return id('chamber') ? paths.advocate.chamber(id('chamber')!) : null
     case 'referral':
       return id('referral') ? paths.advocate.referral(id('referral')!) : null
-    case 'fee':
-      return id('fee') ? paths.advocate.fee(id('fee')!) : null
-    case 'payment':
-      return paths.advocate.payments
     // Phase 16: extra AI allowance (`ai_usage.extra_day|extra_month`) opens the assistant, which shows what is left.
     case 'ai_usage':
       return paths.advocate.ai

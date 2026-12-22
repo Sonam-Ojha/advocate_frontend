@@ -1,5 +1,4 @@
 import {
-  Wallet,
   ShieldAlert,
   TrendingUp,
   Bot,
@@ -93,7 +92,6 @@ export const portals: Record<PortalKey, PortalDefinition> = {
       { to: paths.advocate.courts(), labelKey: 'nav.courtTracker', icon: Gavel, section: 'main' },
       { to: paths.advocate.documents, labelKey: 'nav.documents', icon: FileText, section: 'main' },
       { to: paths.advocate.ai, labelKey: 'nav.legalAi', icon: Sparkles, section: 'main', permission: 'ai.assistant.use' },
-      { to: paths.advocate.finance, labelKey: 'nav.finance', icon: Wallet, section: 'main' },
       { to: paths.advocate.network(), labelKey: 'nav.network', icon: Handshake, section: 'main' },
       { to: paths.advocate.community(), labelKey: 'nav.community', icon: Newspaper, section: 'main' },
       { to: paths.advocate.chambers, labelKey: 'nav.chambers', icon: Landmark, section: 'manage' },

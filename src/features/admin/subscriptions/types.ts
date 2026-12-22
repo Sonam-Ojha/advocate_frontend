@@ -11,12 +11,10 @@ export const SUBSCRIPTION_FEATURES = [
   'legal_ai',
   'chambers',
   'networking',
-  'finance',
   'community',
   'court_tracker',
   'groups',
   'case_referrals',
-  'finance_reports',
   'advanced_analytics',
   'legal_knowledge',
 ] as const

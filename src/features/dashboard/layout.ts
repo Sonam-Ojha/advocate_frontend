@@ -17,11 +17,10 @@ export const FALLBACK_LAYOUT: Record<'advocate' | 'client', WidgetKey[]> = {
     'recent_clients',
     'recent_documents',
     'chambers',
-    'pending_fees',
     'court_tracker',
     'ai_shortcuts',
   ],
-  client: ['my_cases', 'next_hearing', 'case_status', 'my_advocate', 'notifications', 'shared_documents', 'my_fees', 'account_setup'],
+  client: ['my_cases', 'next_hearing', 'case_status', 'my_advocate', 'notifications', 'shared_documents', 'account_setup'],
 }
 
 export function fallbackWidgets(role: 'advocate' | 'client'): WidgetPreference[] {

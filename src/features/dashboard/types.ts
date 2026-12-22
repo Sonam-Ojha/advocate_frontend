@@ -11,7 +11,6 @@ export type DashboardModule =
   | 'clients'
   | 'documents'
   | 'tasks'
-  | 'billing'
   | 'court_tracker'
   | 'legal_ai'
   | 'messaging'
@@ -61,9 +60,6 @@ export type QuickActionKey =
   | 'new_message'
   // Phase 15 (D4)
   | 'add_case_note'
-  | 'record_income'
-  | 'record_expense'
-  | 'record_payment'
   | 'create_reminder'
 
 export interface QuickAction {
@@ -232,8 +228,6 @@ export interface AdvocateDashboardData {
     clients: Widget<ClientsWidgetData>
     documents: Widget<DocumentsWidgetData>
     chambers: Widget<ChambersWidgetData>
-    /** Phase 13: `FeesWidgetData` (features/finance/types). */
-    fees: ModuleWidget
     court_tracker: ModuleWidget
     legal_ai: Widget<LegalAiWidgetData>
     notifications: Widget<NotificationsData>

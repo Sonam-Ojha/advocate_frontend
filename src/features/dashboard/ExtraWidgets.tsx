@@ -1,9 +1,7 @@
 import { Lock, MessagesSquare, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Badge, BarChart } from '@/components/ui'
-import type { FeesWidgetData } from '@/features/finance/types'
-import { formatMoney } from '@/features/finance/format'
+import { Badge } from '@/components/ui'
 import { formatTime, todayIso } from '@/features/practice/format'
 import { paths } from '@/routes/paths'
 import { DashboardWidget } from './DashboardWidget'
@@ -40,63 +38,6 @@ export function TodayHearings({ data }: { data: HearingsWidgetData }) {
           ))}
         </ul>
       )}
-    </div>
-  )
-}
-
-function MoneyFigure({ label, minor, currency, tone }: { label: string; minor: number | undefined; currency: string; tone?: 'danger' }) {
-  const { i18n } = useTranslation()
-  return (
-    <div className="min-w-0 rounded-control bg-surface-muted p-3">
-      <dt className="text-xs text-muted-strong">{label}</dt>
-      <dd className={tone === 'danger' ? 'mt-1 text-xl font-bold break-words text-danger-strong tabular-nums' : 'mt-1 text-xl font-bold break-words text-foreground tabular-nums'}>
-        {formatMoney(minor ?? 0, currency, i18n.resolvedLanguage)}
-      </dd>
-    </div>
-  )
-}
-
-/** Advocate "Income": money received this month and what clients still owe. */
-export function IncomeSummary({ data }: { data: FeesWidgetData }) {
-  const { t } = useTranslation()
-  if (!data.can_view) return <Line>{t('finance.widget.noAccess')}</Line>
-  const currency = data.currency ?? 'INR'
-  return (
-    <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="income-summary">
-      <MoneyFigure label={t('finance.widget.receivedThisMonth')} minor={data.received_this_month_minor} currency={currency} />
-      <MoneyFigure label={t('finance.widget.outstanding')} minor={data.outstanding_minor} currency={currency} />
-    </dl>
-  )
-}
-
-/**
- * Advocate "Expenses": money spent this month. Phase 15: when the payload carries both figures of this
- * month (received and spent), a small bar chart compares them — the same numbers, never estimated.
- */
-export function ExpenseSummary({ data }: { data: FeesWidgetData }) {
-  const { t, i18n } = useTranslation()
-  if (!data.can_view) return <Line>{t('finance.widget.noAccess')}</Line>
-  const currency = data.currency ?? 'INR'
-  const received = data.received_this_month_minor
-  const spent = data.expense_this_month_minor
-  const comparable = typeof received === 'number' && typeof spent === 'number' && (received > 0 || spent > 0)
-  return (
-    <div className="flex flex-col gap-4">
-      <dl className="grid grid-cols-1 gap-3" data-testid="expense-summary">
-        <MoneyFigure label={t('finance.widget.spentThisMonth')} minor={spent} currency={currency} />
-      </dl>
-      {comparable ? (
-        <BarChart
-          title={t('dashboard.widgets.expense_summary.chartTitle')}
-          description={t('dashboard.widgets.expense_summary.chartDescription')}
-          height={152}
-          data={[
-            { label: t('finance.widget.receivedThisMonth'), value: received, tone: 'success' },
-            { label: t('finance.widget.spentThisMonth'), value: spent, tone: 'danger' },
-          ]}
-          format={(minor) => formatMoney(Math.round(minor), currency, i18n.resolvedLanguage)}
-        />
-      ) : null}
     </div>
   )
 }

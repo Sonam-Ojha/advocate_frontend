@@ -7,7 +7,7 @@ import { CaseTeamCard } from '@/features/chambers/Assignment'
 import { CaseChatButton } from '@/features/chat/CaseChatButton'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { CaseDocumentsPanel } from '@/features/documents/CaseDocumentsPanel'
-import { CaseMoneyCard } from '@/features/finance/PracticeLinks'
+import { ReferCaseCard } from '@/features/network/ReferCaseCard'
 import { CaseCourtPanel } from '@/features/courts/CaseCourtPanel'
 import { CaseHearingsPanel } from '@/features/hearings/CaseHearingsPanel'
 import { ArchivedBadge, CaseStatusBadge, ConfirmAction, DetailList, PriorityBadge, QueryState } from '@/features/practice/components'
@@ -184,7 +184,7 @@ export function CaseDetailPage() {
             </div>
             <div className="flex flex-col gap-6">
               <CaseTeamCard record={record} />
-              <CaseMoneyCard caseUuid={record.uuid} archived={record.archived} />
+              <ReferCaseCard caseUuid={record.uuid} archived={record.archived} />
               <Card data-testid="case-clients">
                 <CardHeader title={t('practice.cases.sectionClients')} />
                 <CardBody>

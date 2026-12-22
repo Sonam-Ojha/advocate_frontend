@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next'
+import { ApiError } from '@/lib/api/client'
 import type { AdvocateCard } from './types'
 
 /** "Lucknow, Uttar Pradesh · 14 years" from what the advocate has filled in. */
@@ -9,4 +10,9 @@ export function advocateFacts(advocate: Pick<AdvocateCard, 'city' | 'state' | 'e
   ]
     .filter(Boolean)
     .join(' · ')
+}
+
+/** The feature is switched off (the server answers `feature_disabled`). */
+export function isFeatureDisabled(error: unknown): boolean {
+  return error instanceof ApiError && error.code === 'feature_disabled'
 }

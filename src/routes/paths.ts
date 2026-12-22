@@ -78,36 +78,6 @@ export const paths = {
     },
     referral: (uuid: string) => `/advocate/referrals/${uuid}`,
     /** Client fees, income and expenses (Phase 13). */
-    finance: '/advocate/finance',
-    fees: '/advocate/finance/fees',
-    /** Fees of one client or one case (list filters). */
-    feesOf: (filter: { client?: string; caseUuid?: string }) =>
-      filter.caseUuid ? `/advocate/finance/fees?case=${filter.caseUuid}` : `/advocate/finance/fees?client=${filter.client ?? ''}`,
-    newFee: (options: { client?: string; caseUuid?: string } = {}) => {
-      const query = new URLSearchParams()
-      if (options.client) query.set('client', options.client)
-      if (options.caseUuid) query.set('case', options.caseUuid)
-      const text = query.toString()
-      return text ? `/advocate/finance/fees/new?${text}` : '/advocate/finance/fees/new'
-    },
-    fee: (uuid: string) => `/advocate/finance/fees/${uuid}`,
-    editFee: (uuid: string) => `/advocate/finance/fees/${uuid}/edit`,
-    payments: '/advocate/finance/payments',
-    /** Record a payment for an invoice (`fee`) or an advance for a client. */
-    newPayment: (options: { fee?: string; client?: string } = {}) =>
-      options.fee
-        ? `/advocate/finance/payments/new?fee=${options.fee}`
-        : options.client
-          ? `/advocate/finance/payments/new?client=${options.client}`
-          : '/advocate/finance/payments/new',
-    payment: (uuid: string) => `/advocate/finance/payments/${uuid}`,
-    /** Income and expense entries; `direction` = income | expense. */
-    entries: (direction?: string) => (direction ? `/advocate/finance/entries?direction=${direction}` : '/advocate/finance/entries'),
-    newEntry: (direction: 'income' | 'expense' = 'expense') => `/advocate/finance/entries/new?direction=${direction}`,
-    editEntry: (uuid: string) => `/advocate/finance/entries/${uuid}/edit`,
-    /** Reports; `tab` = outstanding | audit (summary when omitted). */
-    financeReports: (tab?: string) => (tab ? `/advocate/finance/reports?tab=${tab}` : '/advocate/finance/reports'),
-    financeSettings: '/advocate/finance/settings',
     /** Messages (Phase 14): inbox (`tab` = groups | community), one conversation, groups. */
     chat: '/advocate/chat',
     /** The chat page with the new-chat contact picker open (dashboard "New message"). */
