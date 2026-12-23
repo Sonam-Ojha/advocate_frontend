@@ -96,7 +96,6 @@ export function PortalLayout({ portal }: PortalLayoutProps) {
         badges={chat ? { chat: unread.data?.messages ?? 0 } : undefined}
         // Phase 15: universal search and help for advocates and clients; Phase 16: the console's own module search.
         searchSlot={user ? (portal.key === 'admin' ? <AdminSearch items={items} /> : <HeaderSearch portal={portal.key} />) : undefined}
-        helpTo={portal.key === 'admin' ? undefined : paths[portal.key].help}
         menuExtras={menuExtras}
       >
         {portal.key === 'advocate' ? <PracticeSync /> : null}

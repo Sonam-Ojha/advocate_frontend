@@ -83,7 +83,7 @@ export function DocumentAddPage() {
         <ArrowLeft size={16} aria-hidden />
         {caseUuid ? t('documents.addPage.backToCase') : t('documents.title')}
       </Link>
-      <PageHeader title={t('documents.addPage.title')} description={t('documents.addPage.description')} />
+      <PageHeader title={t('documents.addPage.title')} />
 
       <Card>
         <CardHeader title={t('documents.addPage.case')} />

@@ -26,7 +26,6 @@ export function AccountSetupWidget({
       icon={UserCheck}
       tone="success"
       title={t('dashboard.setup.title')}
-      description={t('dashboard.setup.description')}
       className={className}
       testId="widget-account-setup"
     >

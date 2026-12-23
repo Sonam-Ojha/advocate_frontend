@@ -54,7 +54,7 @@ export function CommunityPostFormPage() {
     )
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader breadcrumbs={crumbs} title={editing ? t('community.form.editTitle') : t('community.form.newTitle')} description={t('community.form.description')} />
+      <PageHeader breadcrumbs={crumbs} title={editing ? t('community.form.editTitle') : t('community.form.newTitle')} />
       <PostForm overview={overview.data} post={existing.data ?? null} />
     </div>
   )

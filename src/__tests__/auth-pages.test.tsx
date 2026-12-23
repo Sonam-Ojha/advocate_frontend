@@ -288,9 +288,8 @@ describe('account and sign-out', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Account menu' }))
     expect(screen.getByRole('link', { name: 'Account settings' })).toHaveAttribute('href', '/advocate/settings')
-    // Phones have no room for the header's language switcher: the menu carries it (shown below 640 px only).
-    const menu = document.getElementById(screen.getByRole('button', { name: 'Account menu' }).getAttribute('aria-controls') ?? '')!
-    expect(within(menu).getByRole('combobox', { name: 'Language' })).toHaveValue('en')
+    // The language is chosen in account settings, as in the app: not in the header or its menu.
+    expect(screen.queryByRole('combobox', { name: 'Language' })).toBeNull()
     await userEvent.click(screen.getByRole('button', { name: 'Sign out' }))
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
@@ -347,14 +346,5 @@ describe('account and sign-out', () => {
     const card = await screen.findByRole('region', { name: 'Password' })
     expect(card).toHaveTextContent('Add an email address to your profile before setting a password.')
     expect(within(card).queryByLabelText('New password')).toBeNull()
-  })
-
-  it('saves the language chosen in the header to the profile', async () => {
-    const user = makeUser(['advocate'])
-    const fetchMock = mockFetchRoutes({ 'PATCH /account/profile': ok({ ...user, locale: 'hi' }) })
-    renderRoute('/advocate', user)
-    const header = (await screen.findByRole('button', { name: 'Account menu' })).closest('header')!
-    await userEvent.selectOptions(within(header).getByLabelText('Language'), 'hi')
-    await waitFor(() => expect(bodyOf(fetchMock, '/account/profile')).toEqual({ locale: 'hi' }))
   })
 })

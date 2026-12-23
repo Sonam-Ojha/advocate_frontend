@@ -1,121 +1,22 @@
-import { CheckCircle2, ChevronRight, Circle, Compass, PartyPopper, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import { Button, Card, IconButton, IconTile, ProgressBar } from '@/components/ui'
+import { Button } from '@/components/ui'
 import { useOnboardingAction } from '@/features/preferences/queries'
 import type { OnboardingState } from '@/features/preferences/types'
 import { cn } from '@/lib/cn'
-import { STEP_TARGETS, TOUR_KEY, TOUR_TIPS, type TourTip } from './steps'
+import { TOUR_KEY, TOUR_TIPS, type TourTip } from './steps'
 
 type Portal = 'advocate' // no client portal on the website (#190)
 
 /**
- * Dashboard onboarding (Phase 15, D6): the setup checklist card and the coach-mark tour. Everything
- * comes from `GET /account/preferences` → `onboarding`; steps are completed by real actions (no
- * demonstration records), `seen` steps when opened. Skipping hides the card (resume from Settings / Help).
+ * Dashboard onboarding (Phase 15, D6): the coach-mark tour, shown until it is finished or skipped (as the app's
+ * coach marks). The setup checklist card was removed (2026-12-23): the app has none. State comes from
+ * `GET /account/preferences` → `onboarding`.
  */
 export function DashboardOnboarding({ portal, onboarding }: { portal: Portal; onboarding: OnboardingState }) {
   const tourSeen = onboarding.seen_tips.includes(TOUR_KEY) || onboarding.steps.some((step) => step.key === 'dashboard_tour' && step.done)
-  const active = !onboarding.dismissed_at && !onboarding.completed_at
-  const [tour, setTour] = useState<'auto' | 'open' | 'closed'>('auto')
-  const tourOpen = tour === 'open' || (tour === 'auto' && active && !tourSeen)
-
-  return (
-    <>
-      {active ? <OnboardingCard portal={portal} onboarding={onboarding} onStartTour={() => setTour('open')} /> : null}
-      {tourOpen ? <CoachMarks portal={portal} onClose={() => setTour('closed')} /> : null}
-    </>
-  )
-}
-
-function OnboardingCard({ portal, onboarding, onStartTour }: { portal: Portal; onboarding: OnboardingState; onStartTour: () => void }) {
-  const { t } = useTranslation()
-  const headingId = useId()
-  const action = useOnboardingAction()
-  const { done, total } = onboarding.progress
-  const finished = total > 0 && done >= total
-  const targets = STEP_TARGETS[portal]
-
-  const openStep = (step: OnboardingState['steps'][number]) => {
-    // Only `seen` steps may be marked by opening them (the server refuses `action` steps).
-    if (step.kind === 'seen' && !step.done && !targets[step.key]?.tour) action.mutate({ action: 'seen', tip: step.key })
-    if (targets[step.key]?.tour) onStartTour()
-  }
-
-  return (
-    <Card role="region" aria-labelledby={headingId} className="overflow-hidden" data-testid="onboarding-card">
-      <div className="flex items-start gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
-        <IconTile icon={finished ? PartyPopper : Compass} tone={finished ? 'success' : 'primary'} size="sm" />
-        <div className="min-w-0 flex-1">
-          <h2 id={headingId} className="text-base font-semibold text-foreground">
-            {finished ? t('onboarding.doneTitle') : t(`onboarding.title.${portal}`)}
-          </h2>
-          <p className="mt-0.5 text-sm text-muted">{finished ? t('onboarding.doneBody') : t('onboarding.description')}</p>
-        </div>
-        <IconButton icon={X} label={t('onboarding.skip')} onClick={() => action.mutate({ action: 'dismiss' })} className="-mt-2 -mr-2" />
-      </div>
-      <div className="flex flex-col gap-4 p-5 sm:p-6">
-        <div className="flex items-center gap-3">
-          <ProgressBar value={done} max={total} label={t('onboarding.progressLabel')} tone={finished ? 'success' : 'primary'} />
-          <span className="shrink-0 text-xs font-medium text-muted-strong tabular-nums">{t('onboarding.progress', { done, total })}</span>
-        </div>
-        {finished ? (
-          <div>
-            <Button onClick={() => action.mutate({ action: 'complete' })} loading={action.isPending}>
-              {t('onboarding.finish')}
-            </Button>
-          </div>
-        ) : (
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-            {onboarding.steps.map((step) => {
-              const target = targets[step.key]
-              const label = t(`onboarding.steps.${step.key}.title`)
-              const content = (
-                <>
-                  {step.done ? (
-                    <CheckCircle2 size={18} aria-hidden className="shrink-0 text-success-strong" />
-                  ) : (
-                    <Circle size={18} aria-hidden className="shrink-0 text-muted" />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className={cn('block text-sm font-medium', step.done ? 'text-muted line-through' : 'text-foreground')}>{label}</span>
-                    {!step.done ? <span className="block text-xs text-muted">{t(`onboarding.steps.${step.key}.hint`)}</span> : null}
-                  </span>
-                  <span className="sr-only">{step.done ? t('onboarding.stepDone') : t('onboarding.stepTodo')}</span>
-                  {!step.done && (target?.to || target?.tour) ? <ChevronRight size={16} aria-hidden className="shrink-0 text-muted" /> : null}
-                </>
-              )
-              const className = 'flex min-h-14 w-full items-center gap-3 rounded-control border border-border bg-surface px-3 py-2 text-left transition-colors'
-              return (
-                <li key={step.key} data-testid={`onboarding-step-${step.key}`}>
-                  {step.done || (!target?.to && !target?.tour) ? (
-                    <div className={cn(className, 'bg-surface-muted')}>{content}</div>
-                  ) : target.to ? (
-                    <Link to={target.to} onClick={() => openStep(step)} className={cn(className, 'hover:border-primary hover:bg-primary-soft')}>
-                      {content}
-                    </Link>
-                  ) : (
-                    <button type="button" onClick={() => openStep(step)} className={cn(className, 'hover:border-primary hover:bg-primary-soft')}>
-                      {content}
-                    </button>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        )}
-        {!finished ? (
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-muted">{t('onboarding.realActions')}</p>
-            <Button variant="ghost" size="sm" onClick={() => action.mutate({ action: 'dismiss' })}>
-              {t('onboarding.skip')}
-            </Button>
-          </div>
-        ) : null}
-      </div>
-    </Card>
-  )
+  const [closed, setClosed] = useState(false)
+  return !tourSeen && !closed ? <CoachMarks portal={portal} onClose={() => setClosed(true)} /> : null
 }
 
 /** First visible element for a tour anchor (`data-tour`). */

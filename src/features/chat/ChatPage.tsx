@@ -2,7 +2,7 @@ import { Compass, MessageCirclePlus, MessagesSquare, Newspaper, Search, SquarePe
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
-import { Button, ButtonLink, Card, EmptyState, ErrorState, SearchField, SkeletonRows, TabPanel, Tabs } from '@/components/ui'
+import { Button, ButtonLink, Card, EmptyState, ErrorState, IconTile, SearchField, SkeletonRows, TabPanel, Tabs } from '@/components/ui'
 import { useAuth } from '@/features/auth/context'
 import { useDebouncedValue } from '@/features/practice/hooks'
 import { useMediaQuery } from '@/lib/useMediaQuery'
@@ -50,7 +50,7 @@ export function ChatPage({ portal }: { portal: Portal }) {
       groupInfoPath={portal === 'advocate' ? paths.advocate.groupInfo : undefined}
     />
   ) : (
-    <div className="hidden h-full flex-col items-center justify-center bg-background p-6 lg:flex">
+    <div className="hidden h-full flex-col items-center justify-center bg-console p-6 lg:flex" data-testid="chat-select">
       <EmptyState icon={MessagesSquare} title={t('chat.selectTitle')} description={t('chat.selectHint')} />
     </div>
   )
@@ -107,7 +107,7 @@ function ChatSidebar({ portal, activeUuid, className }: { portal: Portal; active
   return (
     <div className={cn('relative flex min-h-0 flex-col bg-surface', className)} data-testid="chat-sidebar">
       <div className="flex items-center gap-2 px-4 pt-4">
-        <h2 className="min-w-0 flex-1 truncate text-xl font-bold text-foreground">{t('chat.title')}</h2>
+        <h2 className="min-w-0 flex-1 truncate text-lg font-semibold text-foreground">{t('chat.title')}</h2>
         <Button size="sm" variant="secondary" icon={SquarePen} onClick={() => setPicking(true)} className="hidden lg:inline-flex">
           {t('chat.newChat.button')}
         </Button>
@@ -117,7 +117,8 @@ function ChatSidebar({ portal, activeUuid, className }: { portal: Portal; active
           label={tabsLabel}
           value={tab}
           onChange={(value) => setParam('tab', value === 'chats' ? null : value)}
-          className="mt-2 px-2"
+          fill
+          className="mx-4 mt-3"
           items={[
             { value: 'chats', label: t('chat.tabs.chats') },
             { value: 'groups', label: t('chat.tabs.groups') },
@@ -128,18 +129,20 @@ function ChatSidebar({ portal, activeUuid, className }: { portal: Portal; active
       <TabPanel label={tabsLabel} value={tab} className="flex min-h-0 flex-1 flex-col">
         {tab === 'community' ? (
           <div className="p-4">
-            <Card className="flex flex-col items-start gap-3 p-4">
-              <Newspaper size={24} aria-hidden className="text-primary" />
-              <p className="text-sm font-semibold text-foreground">{t('chat.community.title')}</p>
+            <Card className="flex flex-col items-start gap-3 p-4 shadow-none">
+              <div className="flex items-center gap-3">
+                <IconTile icon={Newspaper} />
+                <p className="text-sm font-semibold text-foreground">{t('chat.community.title')}</p>
+              </div>
               <p className="text-sm text-muted">{t('chat.community.description')}</p>
-              <ButtonLink to={paths.advocate.community()} size="sm">
+              <ButtonLink to={paths.advocate.community()} size="sm" block>
                 {t('chat.community.open')}
               </ButtonLink>
             </Card>
           </div>
         ) : (
           <>
-            <div className="flex flex-col gap-3 px-4 pt-3 pb-2">
+            <div className="flex flex-col gap-3 border-b border-border px-4 pt-3 pb-3">
               <SearchField
                 label={tab === 'groups' ? t('chat.search.groups') : t('chat.search.conversations')}
                 placeholder={tab === 'groups' ? t('chat.search.groups') : t('chat.search.conversations')}
@@ -148,6 +151,7 @@ function ChatSidebar({ portal, activeUuid, className }: { portal: Portal; active
               />
               {tab === 'chats' ? (
                 <FilterChips
+                  scroll
                   label={t('chat.filters.label')}
                   value={filter}
                   onChange={(value) => setParam('filter', value === 'all' ? null : value)}
@@ -165,13 +169,13 @@ function ChatSidebar({ portal, activeUuid, className }: { portal: Portal; active
                 </div>
               )}
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-24 lg:pb-4">
+            <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-2 pt-2 pb-24 lg:pb-4">
               {inbox.isPending ? (
                 <SkeletonRows rows={6} label={t('chat.loading')} />
               ) : inbox.isError ? (
                 <ErrorState className="mx-2 shadow-none" description={t('chat.errors.load')} onRetry={() => void inbox.refetch()} retrying={inbox.isFetching} />
               ) : conversations.length === 0 ? (
-                term || filter !== 'all' ? (
+                term || (tab === 'chats' && filter !== 'all') ? (
                   <p className="px-4 py-8 text-center text-sm text-muted">{t('chat.inbox.noMatch')}</p>
                 ) : (
                   <EmptyState

@@ -61,7 +61,6 @@ export function GroupFormPage() {
           { label: t('chat.tabs.groups'), to: paths.advocate.chatTab('groups') },
         ]}
         title={t('chat.groups.createTitle')}
-        description={t('chat.groups.createDescription')}
       />
       <form onSubmit={submit} className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2" noValidate>
         <Card>

@@ -5,9 +5,10 @@
  * (app/src/features/ai/types.ts).
  */
 
-export type AiLanguage = 'en' | 'hi'
+/** `auto` answers in the language of each question; `en` and `hi` fix the language. */
+export type AiLanguage = 'auto' | 'en' | 'hi'
 
-export const AI_LANGUAGES: AiLanguage[] = ['en', 'hi']
+export const AI_LANGUAGES: AiLanguage[] = ['auto', 'en', 'hi']
 
 /** Why the assistant cannot be used right now (null = available). */
 export type AiUnavailableReason = 'disabled' | 'not_configured' | 'consent_required'

@@ -100,10 +100,10 @@ export function renderAdvocateWidget(key: WidgetKey, data: AdvocateDashboardData
     case 'account_setup':
       return <AccountSetupWidget widget={w.account_setup} settingsTo={paths.advocate.settings} className={span} />
     case 'recent_clients':
-      return <ModuleWidgetCard widget={w.clients} copyKey="clients" icon={Users} action={<ViewAll to={paths.advocate.clients} />} renderData={(clients) => <AdvocateClients data={clients} />} />
+      return <ModuleWidgetCard widget={w.clients} copyKey="clients" icon={Users} tone="accent" action={<ViewAll to={paths.advocate.clients} />} renderData={(clients) => <AdvocateClients data={clients} />} />
     case 'recent_documents':
       return (
-        <ModuleWidgetCard widget={w.documents} copyKey="documents" icon={FileText} action={<ViewAll to={paths.advocate.documents} />} renderData={(documents) => <AdvocateDocuments data={documents} />} />
+        <ModuleWidgetCard widget={w.documents} copyKey="documents" icon={FileText} tone="success" action={<ViewAll to={paths.advocate.documents} />} renderData={(documents) => <AdvocateDocuments data={documents} />} />
       )
     case 'chambers':
       return w.chambers ? (
@@ -119,7 +119,7 @@ export function renderAdvocateWidget(key: WidgetKey, data: AdvocateDashboardData
       ) : null
     case 'ai_shortcuts':
       return (
-        <ModuleWidgetCard widget={w.legal_ai} copyKey="legal_ai" icon={Sparkles} tone="accent" className={span} action={<ViewAll to={paths.advocate.ai} />} renderData={(ai) => <LegalAiWidgetBody data={ai} />} />
+        <ModuleWidgetCard widget={w.legal_ai} copyKey="legal_ai" icon={Sparkles} tone="accent" className={span} action={<ViewAll to={paths.advocate.aiHistory} />} renderData={(ai) => <LegalAiWidgetBody data={ai} />} />
       )
     case 'unread_messages':
       return w.messages ? (

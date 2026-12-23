@@ -55,9 +55,9 @@ export function notificationHref(link: NotificationLink | null | undefined, port
       return id('source') ? paths.advocate.aiLibraryEntry(id('source')!, id('section')) : null
     case 'chamber':
       return id('chamber') ? paths.advocate.chamber(id('chamber')!) : null
-    // Phase 16: extra AI allowance (`ai_usage.extra_day|extra_month`) opens the assistant, which shows what is left.
+    // Phase 16: extra AI allowance (`ai_usage.extra_day|extra_month`) opens the history, whose footer shows what is left.
     case 'ai_usage':
-      return paths.advocate.ai
+      return paths.advocate.aiHistory
     default:
       return null
   }

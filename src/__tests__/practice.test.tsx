@@ -241,6 +241,22 @@ describe('advocate: cases', () => {
     await waitFor(() => expect(calls(fetchMock, 'GET', '/cases').at(-1)!.url.searchParams.get('status')).toBe('pending'))
   })
 
+  it('keeps the filters behind a Filters button, closed at first (as on the Super Admin pages)', async () => {
+    mockApi(({ method, path }) => (method === 'GET' && path === '/cases' ? ok(page([makeCase()])) : undefined))
+    renderRoute('/advocate/cases', advocate())
+    await screen.findByRole('link', { name: /Sharma v. State of UP/ })
+
+    const toggle = screen.getByRole('button', { name: 'Filters' })
+    const panel = document.getElementById(toggle.getAttribute('aria-controls')!)!
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(panel).toHaveAttribute('inert')
+    expect(within(panel).getByLabelText('Status')).toBeInTheDocument()
+
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(panel).not.toHaveAttribute('inert')
+  })
+
   it('creates a case with several clients and Acts', async () => {
     const fetchMock = mockApi(({ method, path }) => {
       if (method === 'GET' && path === '/clients') {

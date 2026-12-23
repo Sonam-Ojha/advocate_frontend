@@ -79,7 +79,6 @@ function ChamberForm({ chamber }: { chamber?: Chamber }) {
           ...(chamber ? [{ label: chamber.name, to: paths.advocate.chamber(chamber.uuid) }] : []),
         ]}
         title={chamber ? t('chambers.form.editTitle') : t('chambers.form.newTitle')}
-        description={t('chambers.form.description')}
         actions={
           <ButtonLink to={back} variant="ghost" icon={ArrowLeft}>
             {t('practice.back')}

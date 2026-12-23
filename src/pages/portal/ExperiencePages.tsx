@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { PageHeader } from '@/components/ui'
 import { LibraryEntryPanel } from '@/features/ai/Grounding'
-import { HelpPage } from '@/features/help/HelpPage'
 import { NotificationCentre } from '@/features/notifications/NotificationCentre'
 import { SearchResultsPage } from '@/features/search/SearchPage'
 import { paths } from '@/routes/paths'
@@ -11,7 +10,6 @@ import { paths } from '@/routes/paths'
 export const AdvocateSearchPage = () => <SearchResultsPage portal="advocate" />
 export const AdvocateNotificationsPage = () => <NotificationCentre portal="advocate" />
 export const AdminNotificationsPage = () => <NotificationCentre portal="admin" />
-export const AdvocateHelpPage = () => <HelpPage portal="advocate" />
 
 /** A legal library entry opened from search (advocates; read-only, Phase 15). */
 export function AdvocateLibraryEntryPage() {

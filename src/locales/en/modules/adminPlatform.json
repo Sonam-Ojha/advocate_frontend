@@ -265,11 +265,5 @@
       "confirmCancel": "Withdraw allowance",
       "cancelledLine": "Withdrawn {{time}} by {{name}}: {{reason}}"
     }
-  },
-  "aiUsageExtra": {
-    "left": "Left: {{items}}",
-    "remainingRequests": "{{value}} questions",
-    "remainingTokens": "{{value}} tokens",
-    "extra": "Includes extra allowance: +{{requests}} questions · +{{tokens}} tokens"
   }
 }

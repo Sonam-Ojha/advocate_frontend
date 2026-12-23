@@ -45,7 +45,7 @@ describe('theme (D1)', () => {
       if (path === '/dashboard/advocate') return { status: 500, body: { success: false, message: 'x' } }
       return undefined
     })
-    renderRoute('/advocate/help', makeUser(['advocate'], ['portal.advocate.access']))
+    renderRoute('/advocate/support', makeUser(['advocate'], ['portal.advocate.access']))
     await userEvent.click(await screen.findByRole('button', { name: 'Switch to dark mode' }))
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument()
@@ -141,7 +141,7 @@ describe('offline banner', () => {
 
 describe('sidebar (D8)', () => {
   it('collapses to the icon rail, remembers it and names icons in a tooltip', async () => {
-    renderRoute('/advocate/help', makeUser(['advocate']))
+    renderRoute('/advocate/support', makeUser(['advocate']))
     const toggle = await screen.findByTestId('sidebar-toggle')
     expect(screen.getByTestId('sidebar')).toHaveAttribute('data-collapsed', 'false')
     expect(toggle).toHaveAccessibleName('Collapse sidebar')
@@ -161,7 +161,7 @@ describe('sidebar (D8)', () => {
 
   it('starts collapsed when remembered', async () => {
     localStorage.setItem('lw.sidebarCollapsed', '1')
-    renderRoute('/advocate/help', makeUser(['advocate']))
+    renderRoute('/advocate/support', makeUser(['advocate']))
     expect(await screen.findByTestId('sidebar')).toHaveAttribute('data-collapsed', 'true')
   })
 })
@@ -181,7 +181,6 @@ describe('notification centre (D8)', () => {
     renderRoute('/advocate/notifications', makeUser(['advocate']))
     expect(await screen.findByRole('heading', { level: 1, name: 'Notifications' })).toBeInTheDocument()
     await waitFor(() => expect(screen.getAllByTestId('centre-item')).toHaveLength(2))
-    expect(screen.getByText('1 unread notification')).toBeInTheDocument()
 
     const filter = screen.getByRole('radiogroup', { name: 'Show' })
     await userEvent.click(within(filter).getByRole('radio', { name: 'Unread' }))

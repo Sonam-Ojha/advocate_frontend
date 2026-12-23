@@ -17,12 +17,12 @@ interface DashboardWidgetProps {
   testId?: string
 }
 
-/** Dashboard card: icon, title, description and a body. Announced as a named region. */
+/** Dashboard card: icon, title (plus a short live figure such as the unread count) and a body. Announced as a named region. */
 export function DashboardWidget({ icon, tone = 'primary', title, description, action, className, children, testId }: DashboardWidgetProps) {
   const headingId = useId()
   return (
-    <Card role="region" aria-labelledby={headingId} className={cn('flex flex-col', className)} data-testid={testId}>
-      <div className="flex items-start gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
+    <Card role="region" aria-labelledby={headingId} className={cn('flex min-w-0 flex-col transition-shadow duration-200 hover:shadow-raised', className)} data-testid={testId}>
+      <div className="flex items-center gap-3 px-5 pt-5">
         <IconTile icon={icon} tone={tone} size="sm" />
         <div className="min-w-0 flex-1">
           <h2 id={headingId} className="text-base font-semibold text-foreground">
@@ -32,7 +32,7 @@ export function DashboardWidget({ icon, tone = 'primary', title, description, ac
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">{children}</div>
+      <div className="flex flex-1 flex-col p-5">{children}</div>
     </Card>
   )
 }
@@ -69,7 +69,6 @@ export function ModuleWidgetCard<T = Record<string, unknown>>({ widget, copyKey,
       icon={icon}
       tone={tone}
       title={t(`dashboard.widgets.${copyKey}.title`)}
-      description={t(`dashboard.widgets.${copyKey}.description`)}
       className={className}
       action={widget.status === 'ready' ? action : undefined}
       testId={`widget-${copyKey}`}

@@ -83,7 +83,7 @@ export function SearchResultsPage({ portal }: { portal: SearchPortal }) {
 
   return (
     <div className="flex flex-col gap-6" data-testid="search-page">
-      <PageHeader title={t('search.pageTitle')} description={t(`search.pageDescription.${portal}`)} />
+      <PageHeader title={t('search.pageTitle')} />
       <Card>
         <CardBody className="flex flex-col gap-4">
           <form role="search" onSubmit={submit}>

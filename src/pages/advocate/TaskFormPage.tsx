@@ -91,7 +91,6 @@ function TaskForm({ task, initialCase = null, reminder = false }: { task?: Task;
     <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="task-form">
       <PageHeader
         title={task ? t('tasks.form.editTitle') : t('tasks.form.newTitle')}
-        description={t('tasks.form.description')}
         actions={
           <ButtonLink to={back} variant="ghost" icon={ArrowLeft}>
             {t('practice.back')}

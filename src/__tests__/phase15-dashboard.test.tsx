@@ -101,7 +101,9 @@ describe('fixed dashboard (no customizing)', () => {
     const names = within(grid)
       .getAllByRole('region')
       .map((region) => region.getAttribute('aria-labelledby') && document.getElementById(region.getAttribute('aria-labelledby')!)?.textContent)
-    expect(names).toEqual(['Quick actions', 'Hearings', 'Cases', 'Unread messages', 'Notifications', 'Chambers'])
+    // Quick actions sit above the grid, right under the figure cards (2026-12-23).
+    expect(screen.getByRole('region', { name: 'Quick actions' }).compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(names).toEqual(['Hearings', 'Cases', 'Unread messages', 'Notifications', 'Chambers'])
     const locked = within(grid).getByRole('region', { name: 'Chambers' })
     expect(locked).toHaveTextContent('Not included in your current subscription access.')
     expect(locked.textContent).not.toMatch(/\d/)
@@ -148,35 +150,12 @@ describe('quick actions (D4)', () => {
 })
 
 describe('onboarding (D6)', () => {
-  it('shows the checklist with progress, marks seen steps when opened and can be skipped', async () => {
-    const fetchMock = mockDashboard(preferences())
+  it('shows no setup checklist on the dashboard (as in the app)', async () => {
+    mockDashboard(preferences())
     renderRoute('/advocate', advocate())
-    const card = await screen.findByTestId('onboarding-card')
-    expect(card).toHaveTextContent('1 of 3 done')
-    expect(within(card).getByRole('progressbar', { name: 'Setup progress' })).toHaveAttribute('aria-valuenow', '1')
-    expect(within(screen.getByTestId('onboarding-step-first_client')).getByRole('link')).toHaveAttribute('href', '/advocate/clients/new')
-    expect(within(screen.getByTestId('onboarding-step-profile')).queryByRole('link')).toBeNull()
-
-    await userEvent.click(within(card).getAllByRole('button', { name: 'Skip for now' })[0])
-    await waitFor(() => expect(calls(fetchMock, 'PATCH', '/account/onboarding')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'PATCH', '/account/onboarding')[0])).toEqual({ action: 'dismiss' })
-    await waitFor(() => expect(screen.queryByTestId('onboarding-card')).toBeNull())
-  })
-
-  it('sends "seen" only for seen-kind steps', async () => {
-    const fetchMock = mockDashboard(preferences())
-    renderRoute('/advocate', advocate())
-    await userEvent.click(within(await screen.findByTestId('onboarding-step-welcome')).getByRole('link'))
-    await waitFor(() => expect(calls(fetchMock, 'PATCH', '/account/onboarding')).toHaveLength(1))
-    expect(bodyOf(calls(fetchMock, 'PATCH', '/account/onboarding')[0])).toEqual({ action: 'seen', tip: 'welcome' })
-  })
-
-  it('does not send "seen" for action steps', async () => {
-    const fetchMock = mockDashboard(preferences())
-    const { router } = renderRoute('/advocate', advocate())
-    await userEvent.click(within(await screen.findByTestId('onboarding-step-first_client')).getByRole('link'))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/clients/new'))
-    expect(calls(fetchMock, 'PATCH', '/account/onboarding')).toHaveLength(0)
+    await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })
+    expect(screen.queryByTestId('onboarding-card')).toBeNull()
+    expect(screen.queryByText('Skip for now')).toBeNull()
   })
 
   it('opens the coach marks when the tour has not been seen and marks it seen on finish', async () => {

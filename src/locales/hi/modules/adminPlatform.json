@@ -265,11 +265,5 @@
       "confirmCancel": "भत्ता वापस लें",
       "cancelledLine": "{{time}} को {{name}} द्वारा वापस लिया गया: {{reason}}"
     }
-  },
-  "aiUsageExtra": {
-    "left": "शेष: {{items}}",
-    "remainingRequests": "{{value}} प्रश्न",
-    "remainingTokens": "{{value}} टोकन",
-    "extra": "अतिरिक्त भत्ता शामिल: +{{requests}} प्रश्न · +{{tokens}} टोकन"
   }
 }

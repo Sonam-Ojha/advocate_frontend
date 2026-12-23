@@ -213,6 +213,12 @@
   }
 }
 
+/* A slim scrollbar on the page tint, without the arrow buttons of the Windows default (chat lists). */
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
 /* Scrolls by wheel, touch and keyboard without showing a scrollbar (the portal sidebar). */
 @utility no-scrollbar {
   scrollbar-width: none;

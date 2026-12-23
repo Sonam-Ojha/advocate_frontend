@@ -1,8 +1,7 @@
-import { ChevronDown, LifeBuoy, LogOut, Settings, type LucideIcon } from 'lucide-react'
+import { ChevronDown, LogOut, Settings, type LucideIcon } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { Avatar } from '@/components/ui'
 import type { AuthUser } from '@/features/auth/types'
 import { cn } from '@/lib/cn'
@@ -10,13 +9,9 @@ import { cn } from '@/lib/cn'
 interface UserMenuProps {
   user: AuthUser
   settingsTo?: string
-  /** Phase 15: help and support page (advocates and clients). */
-  helpTo?: string
   onSignOut?: () => void
   /** Phase 16: extra entries (the admin console for advocates with admin access; leaving the console). */
   extras?: UserMenuExtra[]
-  /** Phase 18 (D1): the Super Admin console is English-only (no language choice there). */
-  hideLanguage?: boolean
 }
 
 export interface UserMenuExtra {
@@ -28,10 +23,10 @@ export interface UserMenuExtra {
 }
 
 /**
- * Header account menu: who is signed in, the language (saved to the account), account settings, help and sign out.
- * The theme is the header's own button; the text size is in account settings.
+ * Header account menu: who is signed in, account settings and sign out. The theme is the header's own button; the
+ * language and text size are in account settings, as in the app (2026-12-23: no language or help here).
  */
-export function UserMenu({ user, settingsTo, helpTo, onSignOut, extras = [], hideLanguage = false }: UserMenuProps) {
+export function UserMenu({ user, settingsTo, onSignOut, extras = [] }: UserMenuProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const menuId = useId()
@@ -76,25 +71,12 @@ export function UserMenu({ user, settingsTo, helpTo, onSignOut, extras = [], hid
             <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
             <p className="truncate text-xs text-muted">{user.email ?? user.phone}</p>
           </div>
-          {hideLanguage ? null : (
-            <div className="border-b border-border px-2 py-3">
-              <LanguageSwitcher className="w-full [&_select]:w-full" />
-            </div>
-          )}
           <ul className="flex flex-col gap-1 pt-2">
             {settingsTo ? (
               <li>
                 <Link to={settingsTo} onClick={() => setOpen(false)} className={itemClass}>
                   <Settings size={18} aria-hidden className="text-muted" />
                   {t('nav.accountSettings')}
-                </Link>
-              </li>
-            ) : null}
-            {helpTo ? (
-              <li>
-                <Link to={helpTo} onClick={() => setOpen(false)} className={itemClass}>
-                  <LifeBuoy size={18} aria-hidden className="text-muted" />
-                  {t('help.title')}
                 </Link>
               </li>
             ) : null}

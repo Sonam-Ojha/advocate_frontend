@@ -113,22 +113,25 @@ export function ConversationListItem({ conversation, to, active }: { conversatio
   )
 }
 
-/** Toggle chips for list filters (wrapping; the selected chip is pressed). */
+/** Toggle chips for list filters (wrapping, or one row that scrolls sideways; the selected chip is pressed). */
 export function FilterChips<T extends string>({
   label,
   value,
   options,
   onChange,
   className,
+  scroll = false,
 }: {
   label: string
   value: T
   options: { value: T; label: string }[]
   onChange: (value: T) => void
   className?: string
+  /** One row that scrolls sideways (no visible scrollbar; a cut-off chip shows there is more). */
+  scroll?: boolean
 }) {
   return (
-    <div role="group" aria-label={label} className={cn('flex flex-wrap gap-2', className)}>
+    <div role="group" aria-label={label} className={cn('flex gap-2', scroll ? 'no-scrollbar -mx-4 overflow-x-auto px-4' : 'flex-wrap', className)}>
       {options.map((option) => {
         const selected = option.value === value
         return (
@@ -138,7 +141,7 @@ export function FilterChips<T extends string>({
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              'h-8 rounded-pill border px-3 text-xs font-medium transition-colors',
+              'h-8 shrink-0 rounded-pill border px-3 text-xs font-medium whitespace-nowrap transition-colors',
               selected ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-surface text-muted hover:text-foreground',
             )}
           >

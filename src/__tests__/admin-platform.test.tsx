@@ -441,7 +441,7 @@ describe('AI assistant: usage left and ai_busy (Phase 16)', () => {
   })
 
   it('opens the assistant from an extra allowance notification', () => {
-    expect(notificationHref({ type: 'ai_usage' }, 'advocate')).toBe('/advocate/ai')
+    expect(notificationHref({ type: 'ai_usage' }, 'advocate')).toBe('/advocate/ai/history')
     expect(notificationHref({ type: 'ai_usage' }, 'admin')).toBeNull()
   })
 
@@ -465,8 +465,8 @@ describe('AI assistant: usage left and ai_busy (Phase 16)', () => {
       </QueryClientProvider>,
     )
     const left = screen.getAllByTestId('ai-remaining')
-    expect(left[0]).toHaveTextContent('Left: 13 questions')
-    expect(left[0]).toHaveTextContent('Includes extra allowance: +5 questions')
+    expect(left[0]).toHaveTextContent('13 questions left')
+    expect(left[0]).toHaveTextContent('Includes 5 extra questions from the platform team')
     // No limit, nothing extra this month: no line.
     expect(left).toHaveLength(1)
   })

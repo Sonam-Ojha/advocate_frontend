@@ -2,7 +2,7 @@ import { Briefcase, CalendarClock, ChevronRight, FolderPlus, Search } from 'luci
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { ButtonLink, Card, EmptyState, PageHeader, Pagination, Select, SearchField } from '@/components/ui'
+import { ButtonLink, Card, EmptyState, PageHeader, Pagination, Select, SearchField, useFilterPanel } from '@/components/ui'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { ArchivedBadge, CaseStatusBadge, ListToolbar, PriorityBadge, QueryState } from '@/features/practice/components'
 import { daysUntil, formatDate, relativeDay } from '@/features/practice/format'
@@ -17,6 +17,7 @@ const KEYS = ['q', 'status', 'priority', 'category', 'hearing', 'state', 'sort']
 /** Advocate: case list with search, filters, sorting and pagination. */
 export function CasesPage() {
   const { t, i18n } = useTranslation()
+  const filterPanel = useFilterPanel('cases-filters')
   const { can } = useCurrentPractice()
   const { values, page, set, setPage } = useListParams(KEYS, { state: 'active', sort: 'hearing' })
   const [search, setSearch] = useState(values.q)
@@ -34,69 +35,73 @@ export function CasesPage() {
     <div className="flex flex-col gap-6" data-testid="cases-page">
       <PageHeader
         title={t('practice.cases.title')}
-        description={t('practice.cases.description')}
         actions={
-          can('cases.manage') ? (
-            <ButtonLink to={paths.advocate.newCase} icon={FolderPlus}>
-              {t('practice.cases.add')}
-            </ButtonLink>
-          ) : undefined
+          <>
+            {filterPanel.button}
+            {can('cases.manage') ? (
+              <ButtonLink to={paths.advocate.newCase} icon={FolderPlus}>
+                {t('practice.cases.add')}
+              </ButtonLink>
+            ) : null}
+          </>
         }
       />
 
-      <ListToolbar>
-        <SearchField
-          showLabel
-          label={t('practice.cases.search')}
-          placeholder={t('practice.cases.searchPlaceholder')}
-          value={search}
-          onChange={setSearch}
-          className="sm:col-span-2 lg:min-w-72 lg:flex-1"
-        />
-        <Select label={t('practice.cases.status')} value={values.status} onChange={(e) => set('status', e.target.value)}>
-          <option value="">{t('practice.filters.any')}</option>
-          {CASE_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {t(`practice.status.${s}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('practice.cases.priority')} value={values.priority} onChange={(e) => set('priority', e.target.value)}>
-          <option value="">{t('practice.filters.any')}</option>
-          {CASE_PRIORITIES.map((p) => (
-            <option key={p} value={p}>
-              {t(`practice.priority.${p}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('practice.cases.category')} value={values.category} onChange={(e) => set('category', e.target.value)}>
-          <option value="">{t('practice.filters.any')}</option>
-          {CASE_CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {t(`practice.category.${c}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('practice.filters.hearing')} value={values.hearing} onChange={(e) => set('hearing', e.target.value)}>
-          <option value="">{t('practice.filters.any')}</option>
-          {(['today', 'week', 'upcoming', 'overdue', 'none'] as const).map((h) => (
-            <option key={h} value={h}>
-              {t(`practice.filters.hearing_${h}`)}
-            </option>
-          ))}
-        </Select>
-        <Select label={t('practice.filters.state')} value={values.state} onChange={(e) => set('state', e.target.value)}>
-          <option value="active">{t('practice.filters.stateActive')}</option>
-          <option value="archived">{t('practice.filters.stateArchived')}</option>
-          <option value="all">{t('practice.filters.stateAll')}</option>
-        </Select>
-        <Select label={t('practice.filters.sort')} value={values.sort} onChange={(e) => set('sort', e.target.value)}>
-          <option value="hearing">{t('practice.filters.sortHearing')}</option>
-          <option value="recent">{t('practice.filters.sortRecent')}</option>
-          <option value="title">{t('practice.filters.sortTitle')}</option>
-          <option value="created">{t('practice.filters.sortCreated')}</option>
-        </Select>
-      </ListToolbar>
+      {filterPanel.wrap(
+        <ListToolbar>
+          <SearchField
+            showLabel
+            label={t('practice.cases.search')}
+            placeholder={t('practice.cases.searchPlaceholder')}
+            value={search}
+            onChange={setSearch}
+            className="sm:col-span-2 lg:min-w-72 lg:flex-1"
+          />
+          <Select label={t('practice.cases.status')} value={values.status} onChange={(e) => set('status', e.target.value)}>
+            <option value="">{t('practice.filters.any')}</option>
+            {CASE_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`practice.status.${s}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('practice.cases.priority')} value={values.priority} onChange={(e) => set('priority', e.target.value)}>
+            <option value="">{t('practice.filters.any')}</option>
+            {CASE_PRIORITIES.map((p) => (
+              <option key={p} value={p}>
+                {t(`practice.priority.${p}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('practice.cases.category')} value={values.category} onChange={(e) => set('category', e.target.value)}>
+            <option value="">{t('practice.filters.any')}</option>
+            {CASE_CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {t(`practice.category.${c}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('practice.filters.hearing')} value={values.hearing} onChange={(e) => set('hearing', e.target.value)}>
+            <option value="">{t('practice.filters.any')}</option>
+            {(['today', 'week', 'upcoming', 'overdue', 'none'] as const).map((h) => (
+              <option key={h} value={h}>
+                {t(`practice.filters.hearing_${h}`)}
+              </option>
+            ))}
+          </Select>
+          <Select label={t('practice.filters.state')} value={values.state} onChange={(e) => set('state', e.target.value)}>
+            <option value="active">{t('practice.filters.stateActive')}</option>
+            <option value="archived">{t('practice.filters.stateArchived')}</option>
+            <option value="all">{t('practice.filters.stateAll')}</option>
+          </Select>
+          <Select label={t('practice.filters.sort')} value={values.sort} onChange={(e) => set('sort', e.target.value)}>
+            <option value="hearing">{t('practice.filters.sortHearing')}</option>
+            <option value="recent">{t('practice.filters.sortRecent')}</option>
+            <option value="title">{t('practice.filters.sortTitle')}</option>
+            <option value="created">{t('practice.filters.sortCreated')}</option>
+          </Select>
+        </ListToolbar>
+      )}
 
       <QueryState isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
 

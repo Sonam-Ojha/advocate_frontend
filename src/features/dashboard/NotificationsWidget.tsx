@@ -18,7 +18,7 @@ export function NotificationsWidget({ widget, className }: { widget: Widget<Noti
     <DashboardWidget
       icon={Bell}
       title={t('dashboard.notifications.title')}
-      description={unread > 0 ? t('dashboard.notifications.unread', { count: unread }) : t('dashboard.notifications.description')}
+      description={unread > 0 ? t('dashboard.notifications.unread', { count: unread }) : undefined}
       action={
         unread > 0 ? (
           <Button variant="ghost" size="sm" icon={CheckCheck} loading={markAll.isPending} onClick={() => markAll.mutate()}>

@@ -111,6 +111,7 @@ export const routes: RouteObject[] = [
           { path: 'ai', lazy: async () => ({ Component: (await import('@/pages/advocate/AiAssistantPage')).AiAssistantPage }), },
           { path: 'ai/new', lazy: async () => ({ Component: (await import('@/pages/advocate/AiAssistantPage')).AiAssistantPage }), },
           { path: 'ai/library/:uuid', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateLibraryEntryPage }) },
+          { path: 'ai/history', lazy: async () => ({ Component: (await import('@/pages/advocate/AiAssistantPage')).AiAssistantPage }), },
           { path: 'ai/:uuid', lazy: async () => ({ Component: (await import('@/pages/advocate/AiAssistantPage')).AiAssistantPage }), },
           { path: 'subscription', lazy: async () => ({ Component: (await import('@/pages/advocate/SubscriptionPage')).SubscriptionPage }), },
           {
@@ -134,7 +135,6 @@ export const routes: RouteObject[] = [
           // Phase 15: universal search, notification centre, help and support.
           { path: 'search', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateSearchPage }) },
           { path: 'notifications', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateNotificationsPage }) },
-          { path: 'help', lazy: async () => ({ Component: (await import('@/pages/portal/ExperiencePages')).AdvocateHelpPage }) },
           // Phase 16 (group C): support tickets.
           { path: 'support', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateSupportPage }) },
           { path: 'support/new', lazy: async () => ({ Component: (await import('@/pages/portal/SupportPages')).AdvocateNewTicketPage }) },

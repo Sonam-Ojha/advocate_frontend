@@ -119,7 +119,6 @@ function CaseForm({ record, initialClients = [] }: { record?: LegalCase; initial
     <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="case-form">
       <PageHeader
         title={record ? t('practice.cases.editTitle') : t('practice.cases.newTitle')}
-        description={t('practice.cases.formDescription')}
         actions={
           <ButtonLink to={back} variant="ghost" icon={ArrowLeft}>
             {t('practice.back')}

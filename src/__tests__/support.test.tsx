@@ -13,21 +13,6 @@ afterEach(async () => {
 
 const advocate = makeUser(['advocate'], ['portal.advocate.access'])
 
-describe('help page', () => {
-  it('links to support and the published pages', async () => {
-    mockApi(({ method, path }) => {
-      if (method === 'GET' && path === '/pages') return ok({ items: [{ key: 'terms', title: 'Terms of use', content_locale: 'en', requested_locale: 'en', version: 2, published_at: null }] })
-      return undefined
-    })
-    renderRoute('/advocate/help', advocate)
-    const card = await screen.findByTestId('support-links')
-    expect(within(card).getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/advocate/support')
-    expect(within(card).queryByRole('link', { name: 'Feedback' })).toBeNull()
-    expect(within(card).queryByRole('link', { name: 'Announcements' })).toBeNull()
-    expect(await within(card).findByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/pages/terms')
-  })
-})
-
 const myTicket = (overrides: Partial<UserTicketDetail> = {}): UserTicketDetail => ({
   uuid: 't-1',
   number: 'T-000123',

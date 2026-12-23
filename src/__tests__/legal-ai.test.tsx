@@ -204,8 +204,10 @@ describe('Legal AI: streaming answers', () => {
     await waitFor(() => expect(live).toHaveTextContent('Bail depends'))
     stream.send('delta', { text: 'on the **gravity** of the offence.' })
     await waitFor(() => expect(within(live).getByText('gravity').tagName).toBe('STRONG'))
-    expect(within(live).getByTestId('ai-sources')).toHaveTextContent('1 source used')
-    expect(within(live).getByRole('button', { name: 'Stop' })).toBeInTheDocument()
+    expect(within(live).getByTestId('ai-sources')).toHaveTextContent('Sources used (1)')
+    // Stopping is the box's button, not part of the answer.
+    expect(within(live).queryByRole('button', { name: 'Stop the answer' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Stop the answer' })).toBeInTheDocument()
 
     const stored = answer({ uuid: 'm-4', content: 'Bail depends on the gravity of the offence.', citations: [], verification: { verified: 0, not_verified: 0 } })
     detail = { conversation: conversation({ message_count: 4 }), messages: [...detail.messages, message({ uuid: 'm-3', action: null, content: 'Is bail likely?' }), stored] }
@@ -234,7 +236,7 @@ describe('Legal AI: streaming answers', () => {
     await waitFor(() => expect(screen.getByTestId('ai-message-live')).toHaveTextContent('The case concerns'))
 
     const before = calls(fetchMock, 'GET', '/ai/conversations/conv-1').length
-    await userEvent.click(screen.getByRole('button', { name: 'Stop' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Stop the answer' }))
     expect(await screen.findByTestId('ai-stopped')).toHaveTextContent('The assistant still finishes and saves it')
     expect(screen.queryByTestId('ai-message-live')).toBeNull()
     expect(screen.queryByTestId('ai-request-error')).toBeNull()
@@ -338,14 +340,15 @@ describe('Legal AI: answers with sources and citations', () => {
 
     expect(within(reply).getByTestId('ai-partial')).toHaveTextContent('Only the first part of this long document was read')
     const sources = within(reply).getByTestId('ai-sources')
-    expect(sources).toHaveTextContent('2 sources used')
+    expect(sources).toHaveTextContent('Sources used (2)')
     expect(within(sources).getAllByTestId('ai-source')[0]).toHaveTextContent('Passage 2 · FIR copy')
     expect(within(sources).getAllByTestId('ai-source')[0]).toHaveTextContent('FIR registered under Section 103 BNS.')
 
     // The limitations notice for case conversations.
     expect(screen.getByTestId('ai-disclaimer')).toHaveTextContent('processed only by the local AI model')
     expect(screen.getByTestId('ai-disclaimer')).toHaveTextContent('not legal advice')
-    expect(screen.getByTestId('ai-search-mode')).toHaveTextContent('found by meaning')
+    // How passages are found is said once, when the case is picked, not under every conversation.
+    expect(screen.queryByTestId('ai-search-mode')).toBeNull()
   })
 
   it('lists conversations with kind badges and filters by kind', async () => {
@@ -367,7 +370,9 @@ describe('Legal AI: answers with sources and citations', () => {
     expect(within(caseLink).getByTestId('ai-kind')).toHaveTextContent('Case')
     expect(within(within(list).getByRole('link', { name: /Limitation/ })).queryByTestId('ai-kind')).toBeNull()
 
-    await userEvent.selectOptions(within(list).getByTestId('ai-kind-filter'), 'document')
+    const documentChip = within(within(list).getByTestId('ai-kind-filter')).getByRole('button', { name: 'Document' })
+    await userEvent.click(documentChip)
+    expect(documentChip).toHaveAttribute('aria-pressed', 'true')
     const docLink = await within(list).findByRole('link', { name: /FIR summary/ })
     expect(docLink).toHaveTextContent('Document')
     expect(docLink).toHaveTextContent('FIR copy')
@@ -411,18 +416,20 @@ describe('Legal AI: new conversations', () => {
     const { router } = renderRoute('/advocate/ai/new', advocate())
 
     await userEvent.click(await screen.findByRole('radio', { name: /About a case/ }))
-    expect(await screen.findByTestId('ai-search-mode')).toHaveTextContent('found by meaning')
     expect(screen.getByTestId('ai-disclaimer')).toHaveTextContent('processed only by the local AI model')
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveAttribute('placeholder', 'Choose a case above to ask about it')
     const results = await screen.findByRole('list', { name: 'Matching cases' })
     await userEvent.click(await within(results).findByRole('button', { name: /Sharma v. State of UP/ }))
     expect(screen.getByTestId('picked-case')).toHaveTextContent('Sharma v. State of UP')
+    expect(await screen.findByTestId('ai-search-mode')).toHaveTextContent('found by meaning')
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveAttribute('placeholder', 'Ask about this case…')
 
     const tasks = screen.getByRole('group', { name: 'Prepared tasks' })
-    expect(within(tasks).getAllByRole('button').map((b) => b.textContent)).toEqual(['Summarise the case', 'Questions the court may ask', 'Prepare for the hearing'])
+    expect(within(tasks).getAllByRole('button').map((b) => b.textContent)).toEqual(['Summarise the case', 'Questions the court may ask', 'Hearing preparation checklist'])
     await userEvent.click(within(tasks).getByRole('button', { name: 'Questions the court may ask' }))
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/ai/conv-1'))
-    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ language: 'en', kind: 'case', case: 'case-1', action: 'court_questions' })
+    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ language: 'auto', kind: 'case', case: 'case-1', action: 'court_questions' })
   })
 
   it('opens a deep link for a case and asks a question about it', async () => {
@@ -438,7 +445,7 @@ describe('Legal AI: new conversations', () => {
     await userEvent.type(screen.getByRole('textbox', { name: 'Your question' }), 'What are the weak points?{Enter}')
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/ai/conv-1'))
-    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ content: 'What are the weak points?', language: 'en', kind: 'case', case: 'case-1' })
+    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ content: 'What are the weak points?', language: 'auto', kind: 'case', case: 'case-1' })
   })
 
   it('opens a deep link for a document and runs a document task', async () => {
@@ -458,7 +465,7 @@ describe('Legal AI: new conversations', () => {
     await userEvent.click(within(screen.getByRole('group', { name: 'Prepared tasks' })).getByRole('button', { name: 'Analyse the document' }))
 
     expect(await screen.findByTestId('ai-request-error')).toHaveTextContent('This document has no extracted text yet')
-    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ language: 'en', kind: 'document', document: 'doc-1', action: 'document_analysis' })
+    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ language: 'auto', kind: 'document', document: 'doc-1', action: 'document_analysis' })
   })
 
   it('explains a law section', async () => {
@@ -482,20 +489,142 @@ describe('Legal AI: new conversations', () => {
     await userEvent.click(explain)
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/ai/conv-1'))
-    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ language: 'en', action: 'explain_law', params: { act: 'BNS', section: '103' } })
+    expect(bodyOf(calls(fetchMock, 'POST', '/ai/conversations')[0])).toEqual({ language: 'auto', action: 'explain_law', params: { act: 'BNS', section: '103' } })
     expect(await screen.findByTestId('ai-message-user')).toHaveTextContent('Explain Section 103 of BNS')
+  })
+
+  it('keeps the act and section when an explain-law question is refused', async () => {
+    aiApi(({ method, path }) => {
+      if (method === 'POST' && path === '/ai/conversations') {
+        return { status: 422, body: { success: false, code: 'validation_failed', message: 'Invalid.', errors: { 'params.section': ['The section is not valid.'] } } }
+      }
+    })
+    renderRoute('/advocate/ai/new', advocate())
+
+    await userEvent.click(await screen.findByRole('radio', { name: /Explain a law section/ }))
+    const form = screen.getByTestId('ai-explain-law')
+    await userEvent.type(within(form).getByRole('textbox', { name: 'Act' }), 'BNS')
+    await userEvent.type(within(form).getByRole('textbox', { name: 'Section' }), '9999')
+    await userEvent.click(within(form).getByRole('button', { name: 'Explain' }))
+
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Section' })).toHaveAccessibleDescription('The section is not valid.'))
+    expect(screen.getByRole('textbox', { name: 'Section' })).toHaveValue('9999')
+    expect(screen.getByRole('textbox', { name: 'Act' })).toHaveValue('BNS')
+  })
+
+  it('says why the box is off in a saved chat when the status cannot be loaded, and retries', async () => {
+    let failing = true
+    const fetchMock = aiApi(({ method, path }) => {
+      if (method === 'GET' && path === '/ai/status' && failing) return { status: 500, body: { success: false, message: 'Down.' } }
+      if (method === 'GET' && path === '/ai/conversations/conv-1') return ok({ conversation: conversation(), messages: [message(), answer()] })
+    })
+    renderRoute('/advocate/ai/conv-1', advocate())
+
+    expect(await screen.findByTestId('ai-status-error')).toHaveTextContent("The assistant's status could not be loaded.")
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveAttribute('placeholder', 'Legal AI cannot answer right now')
+    failing = false
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    await waitFor(() => expect(screen.queryByTestId('ai-status-error')).toBeNull())
+    expect(calls(fetchMock, 'GET', '/ai/status').length).toBeGreaterThan(1)
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveAttribute('placeholder', 'Ask about this case…')
   })
 
   it('explains honestly when case and document questions are not available', async () => {
     aiApi(undefined, () => status({ local_available: false, case_ai_available: false, document_search: 'unavailable' }))
     renderRoute('/advocate/ai/new?case=case-1', advocate())
 
-    expect(await screen.findByTestId('ai-case-unavailable')).toHaveTextContent('only ever processed by the local AI model')
+    expect(await screen.findByTestId('ai-case-unavailable')).toHaveTextContent('the local AI model is not running')
     await waitFor(() => expect(screen.getByRole('radio', { name: /About a case/ })).toBeDisabled())
     expect(screen.getByRole('radio', { name: /About a document/ })).toBeDisabled()
     expect(screen.getByRole('radio', { name: /General question/ })).toBeEnabled()
     expect(screen.queryByTestId('picked-case')).toBeNull()
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled()
+  })
+
+  it('does not offer tasks or questions about a document without readable text', async () => {
+    aiApi(({ method, path }) => {
+      if (method === 'GET' && path === '/documents/doc-1') {
+        return ok({ document: makeDocument({ text: { status: 'pending', engine: null, languages: null, confidence: null, excerpt: null } as DocumentItem['text'] }), versions: [], case_clients: [] })
+      }
+    })
+    renderRoute('/advocate/ai/new?document=doc-1', advocate())
+
+    const picked = await screen.findByTestId('picked-document')
+    expect(picked.parentElement).toHaveTextContent('This document has no readable text yet, so the assistant cannot read it.')
+    const tasks = screen.getByRole('group', { name: 'Prepared tasks' })
+    for (const task of within(tasks).getAllByRole('button')) expect(task).toBeDisabled()
+    const box = screen.getByRole('textbox', { name: 'Your question' })
+    expect(box).toHaveAttribute('placeholder', 'This document has no readable text yet')
+    expect(box).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled()
+  })
+
+  it('stops a first answer and opens its conversation with a way to reload it', async () => {
+    const stream = controlledStream()
+    aiApi(({ method, path }) => {
+      if (method === 'POST' && path === '/ai/conversations') return stream.response()
+      if (method === 'GET' && path === '/ai/conversations/conv-1') {
+        return ok({ conversation: conversation({ kind: 'general', context: { case: null, document: null } }), messages: [message({ action: null, content: 'Is bail likely?' })] })
+      }
+    })
+    const { router } = renderRoute('/advocate/ai/new', advocate())
+
+    const box = await screen.findByRole('textbox', { name: 'Your question' })
+    await waitFor(() => expect(box).toBeEnabled())
+    await userEvent.type(box, 'Is bail likely?{Enter}')
+    stream.send('start', { conversation: conversation({ kind: 'general', context: { case: null, document: null } }), user_message: message({ uuid: 'm-3', action: null, content: 'Is bail likely?' }) })
+    stream.send('delta', { text: 'Bail depends' })
+    await waitFor(() => expect(screen.getByTestId('ai-message-live')).toHaveTextContent('Bail depends'))
+    await userEvent.click(screen.getByRole('button', { name: 'Stop the answer' }))
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/ai/conv-1'))
+    expect(router.state.location.search).toBe('?notice=stopped')
+    expect(await screen.findByTestId('ai-stopped')).toHaveTextContent('The assistant still finishes and saves it')
+    await userEvent.click(screen.getByRole('button', { name: 'Reload conversation' }))
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+    expect(screen.queryByTestId('ai-stopped')).toBeNull()
+  })
+
+  it('drops the stopped notice once the chat goes on', async () => {
+    const stream = controlledStream()
+    aiApi(({ method, path }) => {
+      if (method === 'POST' && path === '/ai/conversations/conv-1/messages') return stream.response()
+      if (method === 'GET' && path === '/ai/conversations/conv-1') {
+        return ok({ conversation: conversation({ kind: 'general', context: { case: null, document: null } }), messages: [message({ action: null, content: 'Is bail likely?' }), answer()] })
+      }
+    })
+    const { router } = renderRoute('/advocate/ai/conv-1?notice=stopped', advocate())
+
+    expect(await screen.findByTestId('ai-stopped')).toBeInTheDocument()
+    const box = screen.getByRole('textbox', { name: 'Your question' })
+    await waitFor(() => expect(box).toBeEnabled())
+    await userEvent.type(box, 'And anticipatory bail?{Enter}')
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+    expect(screen.queryByTestId('ai-stopped')).toBeNull()
+  })
+
+  it('opens the conversation of a failed first answer with the error and the question back in the box', async () => {
+    const stream = controlledStream()
+    aiApi(({ method, path }) => {
+      if (method === 'POST' && path === '/ai/conversations') return stream.response()
+      if (method === 'GET' && path === '/ai/conversations/conv-1') {
+        return ok({ conversation: conversation({ kind: 'general', context: { case: null, document: null } }), messages: [message({ action: null, content: 'Is bail likely?' })] })
+      }
+    })
+    const { router } = renderRoute('/advocate/ai/new', advocate())
+
+    const box = await screen.findByRole('textbox', { name: 'Your question' })
+    await waitFor(() => expect(box).toBeEnabled())
+    await userEvent.type(box, 'Is bail likely?{Enter}')
+    stream.send('start', { conversation: conversation({ kind: 'general', context: { case: null, document: null } }), user_message: message({ uuid: 'm-3', action: null, content: 'Is bail likely?' }) })
+    stream.send('error', { error_code: 'timeout' })
+    stream.close()
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/ai/conv-1'))
+    // The saved chat opens with the stored question; the box gets it back once that chat is on screen.
+    expect(await screen.findByRole('heading', { name: 'Sharma v. State of UP' })).toBeInTheDocument()
+    expect(screen.getByTestId('ai-request-error')).toHaveTextContent('The AI provider took too long to answer.')
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveValue('Is bail likely?')
   })
 })
 
