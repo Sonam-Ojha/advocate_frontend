@@ -29,6 +29,8 @@ else
   git clone --depth 1 --branch "$BRANCH" "$REPO" "$SRC_DIR"
 fi
 cd "$SRC_DIR"
+# Shared hosting allows few threads per account; the native build tools start one per CPU core otherwise.
+export RAYON_NUM_THREADS=2 TOKIO_WORKER_THREADS=2 UV_THREADPOOL_SIZE=2
 npm ci --no-audit --no-fund
 VITE_API_BASE_URL="$API_URL" npx vite build
 [[ -s dist/index.html ]] || { echo "ERROR: the build has no index.html; the site was not changed" >&2; exit 1; }
