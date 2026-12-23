@@ -153,10 +153,17 @@ describe('sign in', () => {
 })
 
 describe('Super Admin sign in', () => {
-  it('sends signed-out visitors of the admin panel to the one sign-in screen', async () => {
+  it('sends signed-out visitors of the admin panel to the admin email sign-in', async () => {
     const { router } = renderRoute('/admin/users')
-    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/login'))
     expect(router.state.location.search).toBe('?redirect=%2Fadmin%2Fusers')
+    expect(await screen.findByText('Super Admin sign in')).toBeInTheDocument()
+  })
+
+  it('shows the admin email sign-in to a signed-out visitor of /admin/login', async () => {
+    const { router } = renderRoute('/admin/login')
+    expect(await screen.findByText('Super Admin sign in')).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/admin/login')
   })
 
   it('signs a Super Admin in from the same form, through the admin endpoint', async () => {
