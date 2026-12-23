@@ -21,7 +21,6 @@ function dashboard(quickActions: QuickAction[] = []): AdvocateDashboardData {
       tasks: unavailable('tasks'),
       clients: unavailable('clients'),
       documents: unavailable('documents'),
-      court_tracker: unavailable('court_tracker'),
       legal_ai: unavailable('legal_ai'),
       notifications: { status: 'ready', module: null, data: { unread_count: 0, items: [] } },
       account_setup: unavailable('account_setup' as DashboardModule),

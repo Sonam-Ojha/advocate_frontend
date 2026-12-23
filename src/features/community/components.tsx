@@ -25,7 +25,7 @@ export function VerifiedMark() {
   )
 }
 
-/** Author line: initials, name (opens their posts), verified badge, headline. */
+/** Author line: initials, name (opens their posts), verified badge, time. */
 export function AuthorLine({ author, time, size = 'sm' }: { author: CommunityAuthor | null; time?: string | null; size?: 'sm' | 'md' }) {
   const { t, i18n } = useTranslation()
   if (!author) return <p className="text-sm text-muted">{t('community.unknownAuthor')}</p>
@@ -40,7 +40,7 @@ export function AuthorLine({ author, time, size = 'sm' }: { author: CommunityAut
           {author.verified ? <VerifiedMark /> : null}
         </p>
         <p className="truncate text-xs text-muted">
-          {[author.headline, author.city, time ? formatListTime(time, t, i18n.resolvedLanguage) : null].filter(Boolean).join(' · ')}
+          {[time ? formatListTime(time, t, i18n.resolvedLanguage) : null].filter(Boolean).join(' · ')}
         </p>
       </div>
     </div>

@@ -49,7 +49,7 @@ export default defineConfig(({ mode }) => {
       globals: true,
       setupFiles: ['./src/test/setup.ts'],
       css: false,
-      // Long form tests (typing whole cases / referrals) need more than 5 s when every file runs in parallel.
+      // Long form tests (typing whole cases) need more than 5 s when every file runs in parallel.
       testTimeout: 15_000,
       coverage: {
         provider: 'v8',

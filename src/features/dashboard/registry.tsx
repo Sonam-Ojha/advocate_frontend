@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   FileText,
   Gauge,
-  Landmark,
   ListChecks,
   MessagesSquare,
   Scale,
@@ -18,8 +17,6 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ChambersWidgetBody } from '@/features/chambers/ChambersWidget'
-import { CourtTrackerWidget } from '@/features/courts/DashboardWidget'
-import type { CourtTrackerWidgetData } from '@/features/courts/types'
 import type { WidgetKey } from '@/features/preferences/types'
 import { paths } from '@/routes/paths'
 import { AccountSetupWidget } from './AccountSetupWidget'
@@ -36,7 +33,7 @@ import {
   ViewAll,
 } from './PracticeWidgets'
 import { QuickActions } from './QuickActions'
-import type { AdvocateDashboardData, QuickAction, QuickActionKey, Widget } from './types'
+import type { AdvocateDashboardData, QuickAction, QuickActionKey } from './types'
 
 /** Icon of each widget (also used in the customize list and for locked widgets). */
 export const widgetIcons: Record<WidgetKey, LucideIcon> = {
@@ -45,7 +42,6 @@ export const widgetIcons: Record<WidgetKey, LucideIcon> = {
   active_cases: Briefcase,
   pending_tasks: ListChecks,
   recent_clients: Users,
-  court_tracker: Landmark,
   recent_documents: FileText,
   unread_messages: MessagesSquare,
   notifications: Bell,
@@ -67,7 +63,6 @@ export const widgetSpan: Partial<Record<WidgetKey, string>> = {
   notifications: 'md:col-span-2 xl:col-span-1',
   account_setup: 'md:col-span-2 xl:col-span-1',
   chambers: 'md:col-span-2 xl:col-span-1',
-  court_tracker: 'md:col-span-2',
   ai_shortcuts: 'md:col-span-2 xl:col-span-1',
   my_cases: 'md:col-span-2',
   next_hearing: 'md:col-span-2 xl:col-span-1',
@@ -122,17 +117,6 @@ export function renderAdvocateWidget(key: WidgetKey, data: AdvocateDashboardData
           renderData={(chambers) => <ChambersWidgetBody data={chambers} />}
         />
       ) : null
-    case 'court_tracker':
-      return (
-        <ModuleWidgetCard<CourtTrackerWidgetData>
-          widget={w.court_tracker as Widget<CourtTrackerWidgetData>}
-          copyKey="court_tracker"
-          icon={Landmark}
-          className={span}
-          action={<ViewAll to={paths.advocate.courts()} />}
-          renderData={(court) => <CourtTrackerWidget data={court} />}
-        />
-      )
     case 'ai_shortcuts':
       return (
         <ModuleWidgetCard widget={w.legal_ai} copyKey="legal_ai" icon={Sparkles} tone="accent" className={span} action={<ViewAll to={paths.advocate.ai} />} renderData={(ai) => <LegalAiWidgetBody data={ai} />} />

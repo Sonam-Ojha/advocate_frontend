@@ -57,11 +57,11 @@ describe('search helpers (D5)', () => {
     expect(advocate({ type: 'chat', conversation: 'v' })).toBe('/advocate/chat/v')
     expect(advocate({ type: 'conversation', conversation: 'v' })).toBe('/advocate/chat/v')
     expect(advocate({ type: 'library', source: 's' })).toBe('/advocate/ai/library/s')
-    expect(advocate({ type: 'advocate', advocate: 'a' })).not.toBeNull()
-    expect(advocate({ type: 'referral', referral: 'r' })).not.toBeNull()
     expect(advocate({ type: 'group', group: 'g' })).not.toBeNull()
     expect(advocate({ type: 'post', post: 'p' })).not.toBeNull()
     expect(advocate({ type: 'unknown' })).toBeNull()
+    expect(advocate({ type: 'advocate', advocate: 'a' })).toBeNull()
+    expect(advocate({ type: 'referral', referral: 'r' })).toBeNull()
   })
 })
 

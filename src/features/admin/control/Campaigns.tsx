@@ -29,6 +29,7 @@ import { useAdminAccess } from '@/features/admin/access'
 import { fieldErrors, formError } from '@/features/auth/formErrors'
 import { useDebouncedValue } from '@/features/practice/hooks'
 import { CAMPAIGN_AUDIENCES, CAMPAIGN_CHANNELS, MAX_SELECTED } from './constants'
+import { PhonePreview } from './PhonePreview'
 import { useAudienceCounts, useCampaignPeople, useControlWrite, useNotificationTemplates } from './queries'
 import type { CampaignAudience, CampaignChannel, CampaignDetail, CampaignPerson, CampaignReport as Report, CampaignStatus, NotificationTemplate } from './types'
 
@@ -136,82 +137,87 @@ export function CampaignForm({ initial, availableChannels, submitLabel, pending,
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="campaign-form">
-      {failure ? (
-        <Alert tone="danger" role="alert">
-          {failure}
-        </Alert>
-      ) : null}
-      <FormSection id="campaign-content" columns={1} title={t(`${c}.content`)}>
-        {!initial && (templates.data?.items.length ?? 0) > 0 ? (
-          <Select label={t(`${c}.template`)} value={template} onChange={(event) => applyTemplate(event.target.value)}>
-            <option value="">{t(`${c}.noTemplate`)}</option>
-            {templates.data?.items.map((item) => (
-              <option key={item.uuid} value={item.uuid}>
-                {item.name}
+    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <form onSubmit={submit} noValidate className="flex min-w-0 flex-col gap-6" data-testid="campaign-form">
+        {failure ? (
+          <Alert tone="danger" role="alert">
+            {failure}
+          </Alert>
+        ) : null}
+        <FormSection id="campaign-content" columns={1} title={t(`${c}.content`)}>
+          {!initial && (templates.data?.items.length ?? 0) > 0 ? (
+            <Select label={t(`${c}.template`)} value={template} onChange={(event) => applyTemplate(event.target.value)}>
+              <option value="">{t(`${c}.noTemplate`)}</option>
+              {templates.data?.items.map((item) => (
+                <option key={item.uuid} value={item.uuid}>
+                  {item.name}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Input label={t(`${c}.titleEn`)} value={titleEn} maxLength={150} onChange={(event) => setTitleEn(event.target.value)} error={errors.title_en} required />
+            <Input label={t(`${c}.titleHi`)} value={titleHi} maxLength={150} lang="hi" onChange={(event) => setTitleHi(event.target.value)} error={errors.title_hi} />
+            <Textarea label={t(`${c}.bodyEn`)} value={bodyEn} rows={4} maxLength={1000} onChange={(event) => setBodyEn(event.target.value)} error={errors.body_en} required />
+            <Textarea label={t(`${c}.bodyHi`)} value={bodyHi} rows={4} maxLength={1000} lang="hi" onChange={(event) => setBodyHi(event.target.value)} error={errors.body_hi} />
+          </div>
+        </FormSection>
+
+        <FormSection id="campaign-audience" columns={1} title={t(`${c}.audience`)}>
+          <Select label={t(`${c}.audienceLabel`)} hint={t('consoleAudience.appOnly')} value={audience} onChange={(event) => setAudience(event.target.value as CampaignAudience)} error={errors.audience}>
+            {CAMPAIGN_AUDIENCES.map((value) => (
+              <option key={value} value={value}>
+                {t(`adminControl.campaigns.audiences.${value}`)}
               </option>
             ))}
           </Select>
-        ) : null}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Input label={t(`${c}.titleEn`)} value={titleEn} maxLength={150} onChange={(event) => setTitleEn(event.target.value)} error={errors.title_en} required />
-          <Input label={t(`${c}.titleHi`)} value={titleHi} maxLength={150} lang="hi" onChange={(event) => setTitleHi(event.target.value)} error={errors.title_hi} />
-          <Textarea label={t(`${c}.bodyEn`)} value={bodyEn} rows={4} maxLength={1000} onChange={(event) => setBodyEn(event.target.value)} error={errors.body_en} required />
-          <Textarea label={t(`${c}.bodyHi`)} value={bodyHi} rows={4} maxLength={1000} lang="hi" onChange={(event) => setBodyHi(event.target.value)} error={errors.body_hi} />
-        </div>
-      </FormSection>
+          {audience === 'all' || audience === 'advocates' ? (
+            <div className="flex flex-col gap-1">
+              <Checkbox label={t(`${c}.verifiedOnly`)} checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} />
+              {audience === 'all' ? <p className="text-xs text-muted">{t(`${c}.verifiedOnlyHint`)}</p> : null}
+            </div>
+          ) : null}
+          {audience === 'selected' ? <PeoplePicker people={people} onChange={setPeople} error={errors.users} /> : null}
+          <p className="text-sm font-medium text-foreground" role="status" aria-live="polite" data-testid="audience-count">
+            {counts.data ? t(`${c}.count`, { ...counts.data }) : counts.isFetching ? t(`${c}.counting`) : ''}
+          </p>
+        </FormSection>
 
-      <FormSection id="campaign-audience" columns={1} title={t(`${c}.audience`)}>
-        <Select label={t(`${c}.audienceLabel`)} hint={t('consoleAudience.appOnly')} value={audience} onChange={(event) => setAudience(event.target.value as CampaignAudience)} error={errors.audience}>
-          {CAMPAIGN_AUDIENCES.map((value) => (
-            <option key={value} value={value}>
-              {t(`adminControl.campaigns.audiences.${value}`)}
-            </option>
-          ))}
-        </Select>
-        {audience === 'all' || audience === 'advocates' ? (
-          <div className="flex flex-col gap-1">
-            <Checkbox label={t(`${c}.verifiedOnly`)} checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} />
-            {audience === 'all' ? <p className="text-xs text-muted">{t(`${c}.verifiedOnlyHint`)}</p> : null}
+        <FormSection id="campaign-delivery" columns={1} title={t(`${c}.delivery`)}>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-1 text-sm font-medium text-foreground">{t(`${c}.channelsLabel`)}</legend>
+            {CAMPAIGN_CHANNELS.map((channel) => {
+              const blocked = channel === 'email' && emergency
+              return (
+                <div key={channel} className="flex flex-col gap-0.5">
+                  <Checkbox
+                    label={t(`adminControl.campaigns.channels.${channel}`)}
+                    checked={channel === 'in_app' || (!blocked && channels.includes(channel))}
+                    disabled={channel === 'in_app' || blocked}
+                    onChange={(event) => toggleChannel(channel, event.target.checked)}
+                  />
+                  {channel === 'in_app' ? <p className="text-xs text-muted">{t(`${c}.inAppAlways`)}</p> : null}
+                  {channel !== 'in_app' && availableChannels[channel] === false ? <p className="text-xs text-warning-strong">{t(`${c}.channelUnavailable`)}</p> : null}
+                </div>
+              )
+            })}
+          </fieldset>
+          <div className="flex flex-col gap-1 rounded-control border border-border p-3">
+            <Checkbox label={t(`${c}.emergency`)} checked={emergency} onChange={(event) => setEmergency(event.target.checked)} />
+            <p className="text-xs text-muted">{t(`${c}.emergencyHint`)}</p>
           </div>
-        ) : null}
-        {audience === 'selected' ? <PeoplePicker people={people} onChange={setPeople} error={errors.users} /> : null}
-        <p className="text-sm font-medium text-foreground" role="status" aria-live="polite" data-testid="audience-count">
-          {counts.data ? t(`${c}.count`, { ...counts.data }) : counts.isFetching ? t(`${c}.counting`) : ''}
-        </p>
-      </FormSection>
+        </FormSection>
 
-      <FormSection id="campaign-delivery" columns={1} title={t(`${c}.delivery`)}>
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1 text-sm font-medium text-foreground">{t(`${c}.channelsLabel`)}</legend>
-          {CAMPAIGN_CHANNELS.map((channel) => {
-            const blocked = channel === 'email' && emergency
-            return (
-              <div key={channel} className="flex flex-col gap-0.5">
-                <Checkbox
-                  label={t(`adminControl.campaigns.channels.${channel}`)}
-                  checked={channel === 'in_app' || (!blocked && channels.includes(channel))}
-                  disabled={channel === 'in_app' || blocked}
-                  onChange={(event) => toggleChannel(channel, event.target.checked)}
-                />
-                {channel === 'in_app' ? <p className="text-xs text-muted">{t(`${c}.inAppAlways`)}</p> : null}
-                {channel !== 'in_app' && availableChannels[channel] === false ? <p className="text-xs text-warning-strong">{t(`${c}.channelUnavailable`)}</p> : null}
-              </div>
-            )
-          })}
-        </fieldset>
-        <div className="flex flex-col gap-1 rounded-control border border-border p-3">
-          <Checkbox label={t(`${c}.emergency`)} checked={emergency} onChange={(event) => setEmergency(event.target.checked)} />
-          <p className="text-xs text-muted">{t(`${c}.emergencyHint`)}</p>
-        </div>
-      </FormSection>
-
-      <FormActions>
-        <Button type="submit" loading={pending} disabled={titleEn.trim().length < 3 || bodyEn.trim().length < 3 || (initial !== undefined && !dirty)}>
-          {submitLabel}
-        </Button>
-      </FormActions>
-    </form>
+        <FormActions>
+          <Button type="submit" loading={pending} disabled={titleEn.trim().length < 3 || bodyEn.trim().length < 3 || (initial !== undefined && !dirty)}>
+            {submitLabel}
+          </Button>
+        </FormActions>
+      </form>
+      <aside className="xl:sticky xl:top-24">
+        <PhonePreview titleEn={titleEn} titleHi={titleHi} bodyEn={bodyEn} bodyHi={bodyHi} emergency={emergency} />
+      </aside>
+    </div>
   )
 }
 

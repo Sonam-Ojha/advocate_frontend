@@ -121,7 +121,7 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
           <BrandMark to={home} subtitle={t(portal.titleKey)} tone="sidebar" className={cn('hidden', wide && 'lg:flex')} />
           <BrandMark to={home} tone="sidebar" compact className={cn(wide && 'lg:hidden')} />
         </div>
-        <nav aria-label={t('nav.mainNavigation')} className={cn('flex-1 overflow-y-auto px-2 pb-4', wide && 'lg:px-4')} onScroll={hideTip}>
+        <nav aria-label={t('nav.mainNavigation')} className={cn('no-scrollbar flex-1 overflow-y-auto px-2 pb-4', wide && 'lg:px-4')} onScroll={hideTip}>
           {portal.grouped ? (
             <GroupedNav items={items} wide={wide} badges={badges} showTip={showTip} hideTip={hideTip} />
           ) : null}

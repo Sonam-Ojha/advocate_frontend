@@ -87,7 +87,7 @@ export function AiHubPage() {
   return (
     <TabHub
       testId="admin-ai-hub"
-      label={t('adminNav.ai')}
+      label={t('adminNav.aiTitle')}
       tabs={[
         { value: 'providers', label: t('nav.aiProviders'), show: ai, render: () => <AiProvidersPage /> },
         { value: 'settings', label: t('nav.aiSettings'), show: ai, render: () => <AiSettingsPage /> },

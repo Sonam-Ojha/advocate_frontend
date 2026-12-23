@@ -12,7 +12,6 @@
     "rangeNote": "{{from}} – {{to}} · updated {{time}}",
     "sections": {
       "people": "People",
-      "locations": "Where advocates practise",
       "queues": "Waiting for action",
       "business": "Subscriptions and AI",
       "usage": "App usage"
@@ -28,10 +27,6 @@
     "newInRange_other": "{{count}} new in the period",
     "registrations": "New accounts per day",
     "registrationsHelp": "Accounts created on each day (platform time zone).",
-    "locationsHelp_one": "From the city and state in network profiles ({{count}} advocate has one). District is not collected.",
-    "locationsHelp_other": "From the city and state in network profiles ({{count}} advocates have one). District is not collected.",
-    "byState": "Advocates by state",
-    "byCity": "Advocates by city",
     "pendingVerification": "Verification requests",
     "needsInfo_one": "{{count}} waiting for more information",
     "needsInfo_other": "{{count}} waiting for more information",
@@ -64,6 +59,26 @@
     "aiChart": "AI requests per day",
     "aiChartHelp": "Every AI request, including failed ones.",
     "aiCost": "AI cost per day",
-    "aiCostHelp": "Estimated provider cost in US dollars · {{total}} in the period."
+    "aiCostHelp": "Estimated provider cost in US dollars · {{total}} in the period.",
+    "subtitle": "Your platform at a glance.",
+    "activeUsers": "Active users",
+    "newCount": "+{{count}} new",
+    "signedInPeople": "{{count}} signed in",
+    "paymentsShort": "{{count}} payments",
+    "aiUsers": "{{count}} users",
+    "statusChart": "Accounts by status",
+    "active": "Active",
+    "suspended": "Suspended",
+    "deactivated": "Deactivated",
+    "verificationChart": "Advocate verification",
+    "verified": "Verified",
+    "notVerified": "Not verified",
+    "activityMix": "Activity mix",
+    "subscriptionMix": "Subscriptions by type",
+    "paid": "Paid",
+    "trial": "Trial",
+    "complimentaryShort": "Complimentary",
+    "inPeriod": "{{total}} in the period",
+    "accounts": "accounts"
   }
 }

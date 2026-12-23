@@ -22,8 +22,10 @@ describe('sign in', () => {
     const fetchMock = mockFetchRoutes({ 'POST /auth/login': session(makeUser(['advocate'], ['portal.advocate.access'])) })
     const { router } = renderRoute('/login')
 
-    expect(await screen.findByRole('radiogroup', { name: 'Sign-in method' })).toBeInTheDocument()
-    await userEvent.type(screen.getByLabelText('Email address'), 'asha@example.test')
+    // One field for email or mobile: no separate method tabs.
+    expect(await screen.findByLabelText('Email or mobile number')).toBeInTheDocument()
+    expect(screen.queryByRole('radiogroup', { name: 'Sign-in method' })).toBeNull()
+    await userEvent.type(screen.getByLabelText('Email or mobile number'), 'asha@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'not-a-real-password')
     await userEvent.click(screen.getByLabelText('Keep me signed in'))
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
@@ -38,7 +40,7 @@ describe('sign in', () => {
   it('returns to the requested page of the same portal only', async () => {
     mockFetchRoutes({ 'POST /auth/login': session(makeUser(['advocate'])) })
     const { router } = renderRoute('/login?redirect=%2Fadvocate%2Fdocuments')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'c@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'c@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'secret-secret')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/advocate/documents'))
@@ -47,7 +49,7 @@ describe('sign in', () => {
   it('ignores redirects to another portal or another site', async () => {
     mockFetchRoutes({ 'POST /auth/login': session(makeUser(['advocate'])) })
     const { router } = renderRoute('/login?redirect=%2F%2Fevil.example%2Fadvocate')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'c@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'c@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'secret-secret')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/advocate'))
@@ -56,12 +58,12 @@ describe('sign in', () => {
   it('shows server validation errors next to the field', async () => {
     mockFetchRoutes({ 'POST /auth/login': invalid({ email: ['These credentials do not match our records.'] }) })
     renderRoute('/login')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'x@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'x@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'wrong-password')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
     expect(await screen.findByText('These credentials do not match our records.')).toBeInTheDocument()
-    expect(screen.getByLabelText('Email address')).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText('Email or mobile number')).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('shows rate-limit and account errors as an alert', async () => {
@@ -69,7 +71,7 @@ describe('sign in', () => {
       'POST /auth/login': { status: 403, body: { success: false, message: 'This account is not active.', code: 'account_inactive' } },
     })
     renderRoute('/login')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'x@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'x@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'whatever-123')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('This account is not active.')
@@ -82,8 +84,9 @@ describe('sign in', () => {
     })
     const { router } = renderRoute('/login')
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Mobile OTP' }))
-    await userEvent.type(screen.getByLabelText('Mobile number'), '98123 45678')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), '98123 45678')
+    // A number needs no password: it gets a one-time code.
+    expect(screen.queryByLabelText('Password')).toBeNull()
     await userEvent.click(screen.getByRole('button', { name: 'Send code' }))
 
     expect(await screen.findByTestId('otp-test-code')).toHaveTextContent('482913')
@@ -125,7 +128,7 @@ describe('sign in', () => {
       },
     })
     const { router } = renderRoute('/login')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'c@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'c@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'secret-secret')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
@@ -140,7 +143,7 @@ describe('sign in', () => {
   it('never opens a client portal for a client session on the website', async () => {
     mockFetchRoutes({ 'POST /auth/login': session(makeUser(['client'])) })
     const { router } = renderRoute('/login?redirect=%2Fclient%2Fdocuments')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'c@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'c@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'secret-secret')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     // Home is sign-in: a client (app only) stays there, never in a portal.
@@ -162,7 +165,7 @@ describe('Super Admin sign in', () => {
       'POST /auth/admin/login': session(makeUser(['super_admin'])),
     })
     const { router } = renderRoute('/login')
-    await userEvent.type(await screen.findByLabelText('Email address'), 'root@example.test')
+    await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'root@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'not-a-real-password')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin'))

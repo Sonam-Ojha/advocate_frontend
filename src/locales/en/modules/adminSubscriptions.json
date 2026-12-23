@@ -110,11 +110,8 @@
       "ai_assistant": "AI assistant",
       "legal_ai": "Legal AI on cases and documents",
       "chambers": "Chambers and team members",
-      "networking": "Network and connections",
       "community": "Community",
-      "court_tracker": "Court tracker",
       "groups": "Groups",
-      "case_referrals": "Case referrals",
       "advanced_analytics": "Advanced analytics",
       "legal_knowledge": "Legal knowledge base"
     },
@@ -128,8 +125,7 @@
       "ai_monthly_tokens": "AI tokens per month",
       "chamber_members": "Chamber members",
       "junior_advocates": "Junior advocates",
-      "groups": "Groups created",
-      "case_referrals_monthly": "Case referrals per month"
+      "groups": "Groups created"
     },
     "duration": {
       "monthly": "Monthly",

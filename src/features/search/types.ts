@@ -13,8 +13,6 @@ export const ADVOCATE_SEARCH_TYPES = [
   'tasks',
   'documents',
   'notes',
-  'advocates',
-  'referrals',
   'chats',
   'groups',
   'posts',

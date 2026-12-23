@@ -10,11 +10,8 @@ export const SUBSCRIPTION_FEATURES = [
   'ai_assistant',
   'legal_ai',
   'chambers',
-  'networking',
   'community',
-  'court_tracker',
   'groups',
-  'case_referrals',
   'advanced_analytics',
   'legal_knowledge',
 ] as const
@@ -29,7 +26,6 @@ export const SUBSCRIPTION_LIMITS = [
   'chamber_members',
   'junior_advocates',
   'groups',
-  'case_referrals_monthly',
 ] as const
 export const PLAN_STATUSES = ['draft', 'active', 'inactive', 'archived'] as const
 export type PlanStatus = (typeof PLAN_STATUSES)[number]

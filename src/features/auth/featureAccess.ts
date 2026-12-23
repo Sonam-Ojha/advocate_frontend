@@ -6,7 +6,7 @@
  */
 import type { AuthUser } from './types'
 
-export const FEATURE_KEYS = ['ai_assistant', 'network', 'court_tracker', 'messaging', 'community'] as const
+export const FEATURE_KEYS = ['ai_assistant', 'messaging', 'community'] as const
 export type FeatureKey = (typeof FEATURE_KEYS)[number]
 export type FeatureReason = 'disabled' | 'restricted' | 'verification_required'
 
@@ -26,9 +26,6 @@ export function featureState(user: Pick<AuthUser, 'features'> | null | undefined
 /** Portal pages that belong to a switchable feature, by path prefix. */
 const FEATURE_PAGES: { prefix: string; feature: FeatureKey }[] = [
   { prefix: '/advocate/ai', feature: 'ai_assistant' },
-  { prefix: '/advocate/network', feature: 'network' },
-  { prefix: '/advocate/referrals', feature: 'network' },
-  { prefix: '/advocate/courts', feature: 'court_tracker' },
   { prefix: '/advocate/chat', feature: 'messaging' },
   { prefix: '/advocate/community', feature: 'community' },
 ]

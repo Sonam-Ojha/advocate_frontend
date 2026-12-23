@@ -7,7 +7,7 @@ import { advocateUser } from '@/test/fixtures'
 import { renderRoute } from '@/test/utils'
 
 const category = { uuid: 'cat-1', slug: 'criminal-law', name: 'Criminal law', name_en: 'Criminal law', name_hi: 'आपराधिक कानून', position: 1, is_active: true }
-const me = { uuid: 'me', name: 'Asha Verma', initials: 'AV', role: 'advocate' as const, presence: null, headline: null, city: 'Lucknow', verified: false, posts: 2, followers: 4, following: 1, followed_by_me: false, me: true }
+const me = { uuid: 'me', name: 'Asha Verma', initials: 'AV', role: 'advocate' as const, presence: null, verified: false, posts: 2, followers: 4, following: 1, followed_by_me: false, me: true }
 
 const overview: CommunityOverview = {
   categories: [category],
@@ -23,7 +23,7 @@ function post(overrides: Partial<CommunityPost> = {}): CommunityPost {
     body: 'How are courts treating default bail applications?',
     truncated: false,
     category,
-    author: { uuid: 'adv-2', name: 'Meera Nair', initials: 'MN', role: 'advocate', presence: null, headline: 'Criminal defence', city: 'Delhi', verified: true },
+    author: { uuid: 'adv-2', name: 'Meera Nair', initials: 'MN', role: 'advocate', presence: null, verified: true },
     mine: false,
     status: 'published',
     removed_reason: null,

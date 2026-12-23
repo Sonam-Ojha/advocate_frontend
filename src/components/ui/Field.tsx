@@ -1,5 +1,6 @@
-import { ChevronDown } from 'lucide-react'
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { ChevronDown, Eye, EyeOff } from 'lucide-react'
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/cn'
 
 const control =
@@ -54,18 +55,42 @@ function describedBy(id: string, hint: ReactNode, error: ReactNode): string | un
 
 export type InputProps = FieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> & { inputClassName?: string }
 
-export function Input({ label, hint, error, hideLabel, className, inputClassName, id: idProp, ...props }: InputProps) {
+export function Input({ label, hint, error, hideLabel, className, inputClassName, id: idProp, type, ...props }: InputProps) {
+  const { t } = useTranslation()
   const generated = useId()
   const id = idProp ?? generated
+  // A password field gets an eye button to show what was typed.
+  const [revealed, setRevealed] = useState(false)
+  const isPassword = type === 'password'
+  const input = (
+    <input
+      id={id}
+      type={isPassword && revealed ? 'text' : type}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(id, hint, error)}
+      className={cn(control, 'h-11', isPassword && 'pr-11', error ? 'border-danger' : 'border-border', inputClassName)}
+      {...props}
+    />
+  )
   return (
     <FieldFrame id={id} label={label} hint={hint} error={error} hideLabel={hideLabel} className={className}>
-      <input
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(id, hint, error)}
-        className={cn(control, 'h-11', error ? 'border-danger' : 'border-border', inputClassName)}
-        {...props}
-      />
+      {isPassword ? (
+        <div className="relative">
+          {input}
+          <button
+            type="button"
+            onClick={() => setRevealed((value) => !value)}
+            aria-label={revealed ? t('ui.hidePassword') : t('ui.showPassword')}
+            aria-pressed={revealed}
+            disabled={props.disabled}
+            className="absolute top-1/2 right-1.5 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none disabled:pointer-events-none"
+          >
+            {revealed ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
+          </button>
+        </div>
+      ) : (
+        input
+      )}
     </FieldFrame>
   )
 }

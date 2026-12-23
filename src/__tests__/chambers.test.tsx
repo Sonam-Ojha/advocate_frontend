@@ -126,7 +126,6 @@ function dashboard(chambers: ChambersWidgetData = { invitations: [], memberships
       clients: unavailable('clients'),
       documents: unavailable('documents'),
       chambers: ready(chambers),
-      court_tracker: unavailable('court_tracker'),
       legal_ai: unavailable('legal_ai'),
       notifications: ready({ unread_count: 0, items: [] }),
       account_setup: ready({ completed: 4, total: 4, items: [] }),

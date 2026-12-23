@@ -32,7 +32,7 @@ export interface Person {
   presence: Presence | null
 }
 
-export type ContactRelation = 'client' | 'connection' | 'chamber' | 'advocate'
+export type ContactRelation = 'client' | 'chamber' | 'advocate'
 
 export interface Contact extends Person {
   relation: ContactRelation

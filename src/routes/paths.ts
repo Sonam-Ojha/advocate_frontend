@@ -18,17 +18,12 @@ export const paths = {
     cases: '/advocate/cases',
     newCase: '/advocate/cases/new',
     case: (uuid: string) => `/advocate/cases/${uuid}`,
-    /** The case's "Court" tab (Phase 12): court record, hearing history, orders, cause list. */
-    caseCourt: (uuid: string) => `/advocate/cases/${uuid}?tab=court`,
     editCase: (uuid: string) => `/advocate/cases/${uuid}/edit`,
     hearings: '/advocate/hearings',
     /** Schedule a hearing; `caseUuid` preselects the case. */
     newHearing: (caseUuid?: string) => (caseUuid ? `/advocate/hearings/new?case=${caseUuid}` : '/advocate/hearings/new'),
     hearing: (uuid: string) => `/advocate/hearings/${uuid}`,
     editHearing: (uuid: string) => `/advocate/hearings/${uuid}/edit`,
-    /** Court tracker (Phase 12): live court room board, my cause list, court directory (`tab` = list | courts). */
-    courts: (tab?: string) => (tab ? `/advocate/courts?tab=${tab}` : '/advocate/courts'),
-    courtRoom: (uuid: string) => `/advocate/courts/rooms/${uuid}`,
     tasks: '/advocate/tasks',
     /** New task; `caseUuid` preselects the case. */
     newTask: (caseUuid?: string) => (caseUuid ? `/advocate/tasks/new?case=${caseUuid}` : '/advocate/tasks/new'),
@@ -62,21 +57,6 @@ export const paths = {
     subscription: (tab?: string) => (tab ? `/advocate/subscription?tab=${tab}` : '/advocate/subscription'),
     subscriptionPayment: (uuid: string) => `/advocate/subscription/payments/${uuid}`,
     subscriptionInvoice: (uuid: string) => `/advocate/subscription/invoices/${uuid}`,
-    /** Advocate network (Phase 13): find advocates, connections and requests (`tab` = connections | requests). */
-    network: (tab?: string) => (tab ? `/advocate/network?tab=${tab}` : '/advocate/network'),
-    networkProfile: '/advocate/network/profile',
-    networkAdvocate: (uuid: string) => `/advocate/network/advocates/${uuid}`,
-    /** Case referrals (Phase 13); `box` = sent (received when omitted). */
-    referrals: (box?: string) => (box ? `/advocate/referrals?box=${box}` : '/advocate/referrals'),
-    /** New referral; `advocate` preselects the recipient, `caseUuid` links one of the practice's cases. */
-    newReferral: (options: { advocate?: string; caseUuid?: string } = {}) => {
-      const query = new URLSearchParams()
-      if (options.advocate) query.set('advocate', options.advocate)
-      if (options.caseUuid) query.set('case', options.caseUuid)
-      const text = query.toString()
-      return text ? `/advocate/referrals/new?${text}` : '/advocate/referrals/new'
-    },
-    referral: (uuid: string) => `/advocate/referrals/${uuid}`,
     /** Client fees, income and expenses (Phase 13). */
     /** Messages (Phase 14): inbox (`tab` = groups | community), one conversation, groups. */
     chat: '/advocate/chat',
@@ -116,8 +96,6 @@ export const paths = {
     /** Subscriptions and billing (Phase 11), a tab of Subscriptions; `view` = subscribers | plans | payments | audit | settings. */
     billing: (view?: string) => (view ? `/admin/subscriptions?tab=billing&view=${view}` : '/admin/subscriptions?tab=billing'),
     billingSubscriber: (uuid: string) => `/admin/billing/subscribers/${uuid}`,
-    /** Court tracker console (Phase 12); `tab` = providers | directory | reporters | reports | settings. */
-    courts: (tab?: string) => (tab ? `/admin/courts?tab=${tab}` : '/admin/courts'),
     settings: '/admin/settings',
     notifications: '/admin/notifications',
     // Phase 16: Super Admin console modules.

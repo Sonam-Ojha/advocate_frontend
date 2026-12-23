@@ -17,7 +17,6 @@ export const FALLBACK_LAYOUT: Record<'advocate' | 'client', WidgetKey[]> = {
     'recent_clients',
     'recent_documents',
     'chambers',
-    'court_tracker',
     'ai_shortcuts',
   ],
   client: ['my_cases', 'next_hearing', 'case_status', 'my_advocate', 'notifications', 'shared_documents', 'account_setup'],

@@ -14,9 +14,9 @@ afterEach(async () => {
 describe('feature access (website)', () => {
   it('counts a missing key as enabled and maps pages to features', () => {
     expect(featureState({ features: undefined }, 'ai_assistant')).toEqual({ enabled: true, reason: null })
-    expect(featureState({ features: { network: off(null) } }, 'network')).toEqual({ enabled: false, reason: 'disabled' })
+    expect(featureState({ features: { community: off(null) } }, 'community')).toEqual({ enabled: false, reason: 'disabled' })
     expect(featureForPath('/advocate/ai/new')).toBe('ai_assistant')
-    expect(featureForPath('/advocate/referrals/x')).toBe('network')
+    expect(featureForPath('/advocate/network/profile')).toBeNull()
     expect(featureForPath('/advocate/chat')).toBe('messaging')
     expect(featureForPath('/advocate/aide')).toBeNull()
     expect(featureForPath('/advocate/cases')).toBeNull()

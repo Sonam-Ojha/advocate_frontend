@@ -7,8 +7,6 @@ import { CaseTeamCard } from '@/features/chambers/Assignment'
 import { CaseChatButton } from '@/features/chat/CaseChatButton'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { CaseDocumentsPanel } from '@/features/documents/CaseDocumentsPanel'
-import { ReferCaseCard } from '@/features/network/ReferCaseCard'
-import { CaseCourtPanel } from '@/features/courts/CaseCourtPanel'
 import { CaseHearingsPanel } from '@/features/hearings/CaseHearingsPanel'
 import { ArchivedBadge, CaseStatusBadge, ConfirmAction, DetailList, PriorityBadge, QueryState } from '@/features/practice/components'
 import { daysUntil, formatDate, relativeDay } from '@/features/practice/format'
@@ -19,8 +17,8 @@ import { CaseTasksPanel } from '@/features/tasks/CaseTasksPanel'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 
-type Tab = 'overview' | 'hearings' | 'court' | 'tasks' | 'documents' | 'notes' | 'timeline'
-const TABS: Tab[] = ['overview', 'hearings', 'court', 'tasks', 'documents', 'notes', 'timeline']
+type Tab = 'overview' | 'hearings' | 'tasks' | 'documents' | 'notes' | 'timeline'
+const TABS: Tab[] = ['overview', 'hearings', 'tasks', 'documents', 'notes', 'timeline']
 
 /** Advocate: case details, hearings, tasks, documents, notes and timeline. The tab is kept in the URL (?tab=documents). */
 export function CaseDetailPage() {
@@ -129,7 +127,6 @@ export function CaseDetailPage() {
         items={[
           { value: 'overview', label: t('practice.cases.tabOverview') },
           { value: 'hearings', label: t('hearings.case.tab'), count: data.counts.hearings },
-          { value: 'court', label: t('courts.record.tab') },
           { value: 'tasks', label: t('tasks.case.tab'), count: data.counts.tasks },
           { value: 'documents', label: t('documents.case.tab'), count: data.counts.documents },
           { value: 'notes', label: t('practice.cases.tabNotes'), count: data.counts.notes },
@@ -184,7 +181,6 @@ export function CaseDetailPage() {
             </div>
             <div className="flex flex-col gap-6">
               <CaseTeamCard record={record} />
-              <ReferCaseCard caseUuid={record.uuid} archived={record.archived} />
               <Card data-testid="case-clients">
                 <CardHeader title={t('practice.cases.sectionClients')} />
                 <CardBody>
@@ -221,7 +217,6 @@ export function CaseDetailPage() {
           </div>
         ) : null}
         {tab === 'hearings' ? <CaseHearingsPanel caseUuid={record.uuid} readOnly={record.archived || !can('hearings.manage')} /> : null}
-        {tab === 'court' ? <CaseCourtPanel caseUuid={record.uuid} /> : null}
         {tab === 'tasks' ? <CaseTasksPanel caseUuid={record.uuid} readOnly={record.archived} /> : null}
         {tab === 'documents' ? (
           <CaseDocumentsPanel caseUuid={record.uuid} readOnly={record.archived || !can('documents.upload')} total={data.counts.documents} />

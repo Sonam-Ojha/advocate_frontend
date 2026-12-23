@@ -27,15 +27,13 @@ export type PostKind = (typeof POST_KINDS)[number]
 export type FeedScope = 'all' | 'following' | 'bookmarked' | 'mine'
 export type FeedSort = 'latest' | 'trending' | 'top'
 
-/** Name, headline, city and the platform's verified badge (never a phone or email). */
+/** Name and the platform's verified badge (never a phone or email). */
 export interface CommunityAuthor {
   uuid: string
   name: string
   initials: string
   role: 'advocate' | 'client' | 'other'
   presence: null | { online: boolean; last_seen_at: string | null }
-  headline: string | null
-  city: string | null
   /** Only from the platform's advocate verification. */
   verified: boolean
 }

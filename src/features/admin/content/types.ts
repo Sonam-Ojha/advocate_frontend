@@ -10,7 +10,7 @@ export interface PersonRef {
 
 // ── Support tickets ──
 
-export const SUPPORT_CATEGORIES = ['account', 'billing', 'technical', 'verification', 'ai', 'courts', 'other'] as const
+export const SUPPORT_CATEGORIES = ['account', 'billing', 'technical', 'verification', 'ai', 'other'] as const
 export type SupportCategory = (typeof SUPPORT_CATEGORIES)[number]
 export const SUPPORT_STATUSES = ['open', 'assigned', 'in_progress', 'waiting_for_user', 'resolved', 'closed'] as const
 export type SupportStatus = (typeof SUPPORT_STATUSES)[number]

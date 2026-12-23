@@ -121,7 +121,7 @@ describe('Super Admin: AI providers', () => {
     const nav = await screen.findByRole('navigation', { name: 'Main navigation' })
     expect(within(nav).getByRole('link', { name: 'AI' })).toHaveAttribute('href', '/admin/ai')
     expect(within(nav).queryByRole('link', { name: 'AI providers' })).toBeNull()
-    expect(await screen.findByRole('heading', { level: 1, name: 'AI' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Artificial Intelligence' })).toBeInTheDocument()
     for (const name of ['AI providers', 'AI settings', 'AI usage']) expect(screen.getByRole('tab', { name })).toBeInTheDocument()
   })
 

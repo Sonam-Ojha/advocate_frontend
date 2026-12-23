@@ -99,7 +99,8 @@ export const i18nReady = i18n
     load: 'languageOnly',
     interpolation: { escapeValue: false },
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      // English unless the user picked another language: the browser's language is not used.
+      order: ['localStorage'],
       lookupLocalStorage: LOCALE_STORAGE_KEY,
       caches: ['localStorage'],
     },

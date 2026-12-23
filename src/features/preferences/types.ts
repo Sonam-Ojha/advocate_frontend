@@ -15,7 +15,6 @@ export const ADVOCATE_WIDGETS = [
   'active_cases',
   'pending_tasks',
   'recent_clients',
-  'court_tracker',
   'recent_documents',
   'unread_messages',
   'notifications',

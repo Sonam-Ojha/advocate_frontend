@@ -3,8 +3,6 @@
     "title": "{{feature}} is not available",
     "features": {
       "ai_assistant": "Legal AI",
-      "network": "Advocate network",
-      "court_tracker": "Court tracker",
       "messaging": "Messages",
       "community": "Community"
     },

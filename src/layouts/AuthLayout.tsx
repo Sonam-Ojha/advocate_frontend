@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
 import { BrandMark } from '@/components/BrandMark'
-import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { useBranding } from '@/features/branding/context'
 import { cn } from '@/lib/cn'
 
@@ -93,10 +92,6 @@ export function AuthLayout() {
           <Backdrop />
           <BrandMark tone="sidebar" className="relative" />
           <h2 className="relative mt-8 text-3xl leading-tight font-bold tracking-tight text-sidebar-active-foreground sm:text-4xl">{t('auth.brand.headline')}</h2>
-        </div>
-
-        <div className="absolute top-5 right-5 z-10 sm:right-8 lg:static lg:flex lg:justify-end lg:px-10 lg:pt-8">
-          <LanguageSwitcher />
         </div>
 
         <div className="relative -mt-10 flex flex-1 flex-col items-center px-4 pb-8 sm:px-8 lg:mt-0 lg:justify-center lg:px-12 lg:py-10 xl:px-16">

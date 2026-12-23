@@ -29,7 +29,6 @@ const NO_LIMITS = {
   chamber_members: null,
   junior_advocates: null,
   groups: null,
-  case_referrals_monthly: null,
 }
 
 const plan = (overrides: Partial<AdminSubscriptionPlan> = {}): AdminSubscriptionPlan => ({
@@ -50,7 +49,7 @@ const plan = (overrides: Partial<AdminSubscriptionPlan> = {}): AdminSubscription
   tax_minor: 0,
   payable_minor: 89910,
   currency: 'INR',
-  features: ['ai_assistant', 'court_tracker'],
+  features: ['ai_assistant', 'chambers'],
   limits: { ...NO_LIMITS, active_cases: 200 },
   is_active: true,
   sort_order: 1,
@@ -104,7 +103,7 @@ const detailOf = (item: AdminSubscriptionPlan): PlanDetail => ({
   },
   quote: null,
   versions: [
-    { uuid: 'v-2', version: 2, billing_cycle: 'monthly', duration_unit: 'months', duration_months: 1, duration_days: null, price_minor: 99900, discount_percent: 10, fixed_discount_minor: 0, net_minor: 89910, currency: 'INR', features: ['ai_assistant', 'court_tracker'], limits: {}, grace_days: 7, created_at: '2026-12-05T00:00:00+00:00', subscribers: 1 },
+    { uuid: 'v-2', version: 2, billing_cycle: 'monthly', duration_unit: 'months', duration_months: 1, duration_days: null, price_minor: 99900, discount_percent: 10, fixed_discount_minor: 0, net_minor: 89910, currency: 'INR', features: ['ai_assistant', 'chambers'], limits: {}, grace_days: 7, created_at: '2026-12-05T00:00:00+00:00', subscribers: 1 },
     { uuid: 'v-1', version: 1, billing_cycle: 'monthly', duration_unit: 'months', duration_months: 1, duration_days: null, price_minor: 79900, discount_percent: 0, fixed_discount_minor: 0, net_minor: 79900, currency: 'INR', features: ['ai_assistant'], limits: {}, grace_days: 7, created_at: '2026-12-01T00:00:00+00:00', subscribers: 2 },
   ],
   invitations: 0,
@@ -219,14 +218,14 @@ describe('Super Admin: subscription plans (Phase 17)', () => {
     expect(within(builder).getByTestId('plan-net-price')).toHaveTextContent('450.00')
     await userEvent.selectOptions(within(builder).getByLabelText('Billing duration'), 'days')
     await userEvent.type(within(builder).getByLabelText('Days'), '45')
-    await userEvent.click(within(builder).getByLabelText('Court tracker'))
+    await userEvent.click(within(builder).getByLabelText('Chambers and team members'))
     await userEvent.click(within(builder).getByRole('checkbox', { name: 'Unlimited: Active cases' }))
     await userEvent.type(within(builder).getByRole('textbox', { name: 'Active cases' }), '25')
     await userEvent.click(within(builder).getByRole('button', { name: 'Create plan' }))
 
     await waitFor(() => expect(calls(fetchMock, 'POST', '/admin/plans')).toHaveLength(1))
     const body = bodyOf(calls(fetchMock, 'POST', '/admin/plans')[0])
-    expect(body).toMatchObject({ code: 'starter', name: 'Starter', price_minor: 49950, discount_minor: 4950, discount_percent: 0, duration_unit: 'days', duration_days: 45, features: ['court_tracker'] })
+    expect(body).toMatchObject({ code: 'starter', name: 'Starter', price_minor: 49950, discount_minor: 4950, discount_percent: 0, duration_unit: 'days', duration_days: 45, features: ['chambers'] })
     expect(body.limits).toEqual({ ...NO_LIMITS, active_cases: 25 })
     expect(await screen.findByTestId('plan-detail')).toBeInTheDocument()
     expect(screen.getByText('Plan saved.')).toBeInTheDocument()
@@ -254,7 +253,7 @@ describe('Super Admin: subscription plans (Phase 17)', () => {
     await waitFor(() => expect(calls(fetchMock, 'PATCH', '/admin/plans/plan-1')).toHaveLength(1))
     const body = bodyOf(calls(fetchMock, 'PATCH', '/admin/plans/plan-1')[0])
     expect(body).not.toHaveProperty('code')
-    expect(body).toMatchObject({ price_minor: 119900, discount_percent: 10, billing_cycle: 'monthly', duration_months: 1, grace_days: 7, trial_days: null, features: ['ai_assistant', 'court_tracker'] })
+    expect(body).toMatchObject({ price_minor: 119900, discount_percent: 10, billing_cycle: 'monthly', duration_months: 1, grace_days: 7, trial_days: null, features: ['ai_assistant', 'chambers'] })
     expect(body.limits).toEqual({ ...NO_LIMITS, active_cases: 200 })
     expect(await screen.findByText(/new purchases use version 3/)).toBeInTheDocument()
   })

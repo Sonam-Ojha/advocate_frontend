@@ -15,7 +15,7 @@ export function searchPagePath(portal: SearchPortal, q: string, type: SearchType
 
 /**
  * Where a search result leads (Phase 15): the API sends a `type` and uuids, mapped like notification
- * links (`notificationHref` covers case, client, hearing, task, document, note, advocate, referral,
+ * links (`notificationHref` covers case, client, hearing, task, document, note,
  * chat / conversation, group, post and library). Unknown types give null (shown, not clickable).
  */
 export function searchHref(link: NotificationLink | null | undefined, portal: SearchPortal): string | null {

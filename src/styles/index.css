@@ -67,6 +67,7 @@
   --animate-slide-in-left: slide-in-left 200ms ease-out;
   --animate-slide-in-up: slide-in-up 200ms ease-out;
   --animate-pop-in: pop-in 120ms ease-out;
+  --animate-notification-in: notification-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1.1);
 
   @keyframes fade-in {
     from {
@@ -92,6 +93,13 @@
     from {
       opacity: 0;
       transform: translateY(0.5rem) scale(0.98);
+    }
+  }
+  /* A push notification dropping onto the lock screen (campaign phone preview). */
+  @keyframes notification-in {
+    from {
+      opacity: 0;
+      transform: translateY(-2.5rem) scale(0.94);
     }
   }
 }
@@ -202,5 +210,14 @@
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+/* Scrolls by wheel, touch and keyboard without showing a scrollbar (the portal sidebar). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

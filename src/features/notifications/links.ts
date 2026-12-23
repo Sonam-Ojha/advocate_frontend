@@ -39,13 +39,8 @@ export function notificationHref(link: NotificationLink | null | undefined, port
       return paths.advocate.discoverGroups
     case 'post':
       return id('post') ? paths.advocate.communityPost(id('post')!) : null
-    case 'advocate':
-    case 'connection':
-      return id('advocate') ? paths.advocate.networkAdvocate(id('advocate')!) : null
     case 'case':
       return id('case') ? paths.advocate.case(id('case')!) : null
-    case 'court':
-      return id('courtroom') ? paths.advocate.courtRoom(id('courtroom')!) : id('case') ? paths.advocate.caseCourt(id('case')!) : null
     case 'hearing':
       return id('hearing') ? paths.advocate.hearing(id('hearing')!) : id('case') ? paths.advocate.case(id('case')!) : null
     case 'client':
@@ -60,8 +55,6 @@ export function notificationHref(link: NotificationLink | null | undefined, port
       return id('source') ? paths.advocate.aiLibraryEntry(id('source')!, id('section')) : null
     case 'chamber':
       return id('chamber') ? paths.advocate.chamber(id('chamber')!) : null
-    case 'referral':
-      return id('referral') ? paths.advocate.referral(id('referral')!) : null
     // Phase 16: extra AI allowance (`ai_usage.extra_day|extra_month`) opens the assistant, which shows what is left.
     case 'ai_usage':
       return paths.advocate.ai

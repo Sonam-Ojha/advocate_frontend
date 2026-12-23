@@ -42,7 +42,6 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
   ai: ['view', 'edit'],
   support: ['view', 'edit'],
   legal: ['view', 'create', 'edit', 'approve'],
-  courts: ['view', 'create', 'edit'],
   cms: ['view', 'edit', 'approve'],
   audit: ['view', 'export'],
   billing: ['view', 'edit'],
@@ -65,7 +64,6 @@ export const ALL_ADMIN_PERMISSIONS = Object.entries({
 const LEGACY_ADMIN: Record<string, string[]> = {
   'admin.ai.manage': ['ai', 'legal'],
   'admin.billing.manage': ['billing', 'complimentary'],
-  'admin.courts.manage': ['courts'],
 }
 
 /**

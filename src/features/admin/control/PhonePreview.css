@@ -1,0 +1,79 @@
+/*
+ * Campaign phone preview (PhonePreview.tsx): a device mockup, so its colours are the phone's own and stay the same
+ * in light and dark themes. Kept here because component files use design tokens only.
+ */
+.phone-side-button {
+  background: linear-gradient(180deg, #a1a1aa, #52525b);
+}
+.phone-rim {
+  background: linear-gradient(135deg, #d4d4d8 0%, #71717a 50%, #3f3f46 100%);
+  box-shadow:
+    0 40px 80px -20px rgb(15 23 42 / 0.55),
+    0 18px 36px -18px rgb(15 23 42 / 0.5);
+}
+.phone-bezel {
+  background: #0a0a0a;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.phone-screen {
+  color: #fff;
+  font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', 'Inter Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgb(167 139 250 / 0.95) 0%, rgb(124 58 237 / 0) 60%),
+    radial-gradient(90% 60% at 100% 35%, rgb(236 72 153 / 0.75) 0%, rgb(236 72 153 / 0) 60%),
+    radial-gradient(110% 70% at 0% 100%, rgb(56 189 248 / 0.55) 0%, rgb(56 189 248 / 0) 60%),
+    linear-gradient(180deg, #312e81 0%, #1e1b4b 55%, #0b1026 100%);
+}
+.phone-sheen {
+  background: radial-gradient(80% 40% at 50% 0%, rgb(255 255 255 / 0.18), transparent);
+}
+.phone-island {
+  background: #000;
+}
+.phone-lens {
+  background: radial-gradient(circle at 35% 35%, #3b4a6b, #0b0f1a 70%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.phone-clock {
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.2);
+}
+.phone-glass {
+  background: rgb(0 0 0 / 0.25);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(24px);
+}
+.phone-stack-back {
+  background: rgb(255 255 255 / 0.25);
+  backdrop-filter: blur(24px);
+}
+.phone-stack-middle {
+  background: rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(24px);
+}
+.phone-notification {
+  color: #111;
+  background: rgb(255 255 255 / 0.72);
+  box-shadow:
+    0 8px 30px rgb(0 0 0 / 0.18),
+    0 0 0 1px rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(40px) saturate(1.5);
+}
+.phone-app-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #4338ca);
+}
+.phone-urgent {
+  color: #dc2626;
+}
+.phone-placeholder {
+  color: rgb(0 0 0 / 0.35);
+}
+.phone-body {
+  color: rgb(0 0 0 / 0.85);
+}
+.phone-meta {
+  color: rgb(0 0 0 / 0.45);
+}
+.phone-home-indicator {
+  background: rgb(255 255 255 / 0.9);
+}

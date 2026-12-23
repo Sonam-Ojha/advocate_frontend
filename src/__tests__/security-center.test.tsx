@@ -23,7 +23,7 @@ function admin(summary: Partial<AdminSummary> = {}): AuthUser {
 const failure = (status: number, code: string, message = 'Refused.') => ({ status, body: { success: false, code, message } })
 
 async function signInWithPassword() {
-  await userEvent.type(await screen.findByLabelText('Email address'), 'root@example.test')
+  await userEvent.type(await screen.findByLabelText('Email or mobile number'), 'root@example.test')
   await userEvent.type(screen.getByLabelText('Password'), 'not-a-real-password')
   await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 }

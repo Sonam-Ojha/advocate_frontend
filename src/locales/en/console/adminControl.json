@@ -179,7 +179,20 @@
         "emergencyHint": "Sent to everyone in the audience even if they turned this kind of notification off. Email is not used for emergencies.",
         "saveDraft": "Save draft",
         "saveChanges": "Save changes",
-        "created": "Campaign saved as a draft."
+        "created": "Campaign saved as a draft.",
+        "preview": {
+          "title": "Phone preview",
+          "hint": "How the notification looks on a phone's lock screen. It updates as you type.",
+          "language": "Preview language",
+          "english": "English",
+          "hindi": "Hindi",
+          "hindiFallback": "No Hindi text yet: the phone shows the English text.",
+          "placeholderTitle": "Notification title",
+          "placeholderBody": "Your message will appear here.",
+          "now": "now",
+          "urgent": "Urgent",
+          "replay": "Replay the notification"
+        }
       },
       "send": {
         "title": "Send",

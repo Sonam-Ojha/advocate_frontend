@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react'
+import { Check, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { IconTile } from './IconTile'
 import type { Tone } from './tones'
@@ -14,7 +14,7 @@ export interface CardChoice<T extends string> {
 
 /**
  * A row of cards that work as one choice (a filter or a section switch): four to a row on large screens, two on
- * phones; the chosen card has a primary border (`aria-pressed`).
+ * phones; the chosen card has a primary border and a tick in its corner (`aria-pressed`).
  */
 export function CardChoices<T extends string>({ label, value, items, onChange }: { label: string; value: T; items: CardChoice<T>[]; onChange: (value: T) => void }) {
   return (
@@ -26,10 +26,19 @@ export function CardChoices<T extends string>({ label, value, items, onChange }:
           aria-pressed={value === item.value}
           onClick={() => onChange(item.value)}
           className={cn(
-            'flex items-center gap-3 rounded-card border bg-surface p-4 text-left shadow-card transition hover:shadow-raised focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none',
+            'relative flex items-center gap-3 rounded-card border bg-surface p-4 text-left shadow-card transition hover:shadow-raised focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none',
             value === item.value ? 'border-primary ring-1 ring-primary' : 'border-border',
           )}
         >
+          {value === item.value ? (
+            <span
+              aria-hidden
+              data-testid="card-choice-tick"
+              className="absolute top-3 right-3 inline-flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground"
+            >
+              <Check size={13} strokeWidth={3} />
+            </span>
+          ) : null}
           <IconTile icon={item.icon} tone={item.tone ?? 'primary'} />
           {item.count === undefined ? (
             <span className="min-w-0 text-sm font-semibold text-foreground">{item.label}</span>

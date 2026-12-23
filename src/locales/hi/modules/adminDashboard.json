@@ -12,7 +12,6 @@
     "rangeNote": "{{from}} – {{to}} · {{time}} को अपडेट",
     "sections": {
       "people": "लोग",
-      "locations": "अधिवक्ता कहाँ प्रैक्टिस करते हैं",
       "queues": "कार्रवाई की प्रतीक्षा में",
       "business": "सदस्यता और AI",
       "usage": "ऐप का उपयोग"
@@ -28,10 +27,6 @@
     "newInRange_other": "अवधि में {{count}} नए",
     "registrations": "प्रति दिन नए खाते",
     "registrationsHelp": "हर दिन बनाए गए खाते (प्लेटफ़ॉर्म समय क्षेत्र)।",
-    "locationsHelp_one": "नेटवर्क प्रोफ़ाइल के शहर और राज्य से ({{count}} अधिवक्ता की प्रोफ़ाइल में है)। ज़िला एकत्र नहीं किया जाता।",
-    "locationsHelp_other": "नेटवर्क प्रोफ़ाइल के शहर और राज्य से ({{count}} अधिवक्ताओं की प्रोफ़ाइल में है)। ज़िला एकत्र नहीं किया जाता।",
-    "byState": "राज्य के अनुसार अधिवक्ता",
-    "byCity": "शहर के अनुसार अधिवक्ता",
     "pendingVerification": "सत्यापन अनुरोध",
     "needsInfo_one": "{{count}} अधिक जानकारी की प्रतीक्षा में",
     "needsInfo_other": "{{count}} अधिक जानकारी की प्रतीक्षा में",
@@ -64,6 +59,26 @@
     "aiChart": "रोज़ के AI अनुरोध",
     "aiChartHelp": "हर AI अनुरोध, असफल वाले भी।",
     "aiCost": "रोज़ का AI खर्च",
-    "aiCostHelp": "प्रदाता का अनुमानित खर्च अमेरिकी डॉलर में · इस अवधि में {{total}}।"
+    "aiCostHelp": "प्रदाता का अनुमानित खर्च अमेरिकी डॉलर में · इस अवधि में {{total}}।",
+    "subtitle": "आपके प्लेटफ़ॉर्म की झलक।",
+    "activeUsers": "सक्रिय उपयोगकर्ता",
+    "newCount": "+{{count}} नए",
+    "signedInPeople": "{{count}} ने साइन इन किया",
+    "paymentsShort": "{{count}} भुगतान",
+    "aiUsers": "{{count}} उपयोगकर्ता",
+    "statusChart": "स्थिति के अनुसार खाते",
+    "active": "सक्रिय",
+    "suspended": "निलंबित",
+    "deactivated": "निष्क्रिय",
+    "verificationChart": "अधिवक्ता सत्यापन",
+    "verified": "सत्यापित",
+    "notVerified": "असत्यापित",
+    "activityMix": "गतिविधि का मिश्रण",
+    "subscriptionMix": "प्रकार के अनुसार सदस्यताएँ",
+    "paid": "सशुल्क",
+    "trial": "ट्रायल",
+    "complimentaryShort": "निःशुल्क",
+    "inPeriod": "इस अवधि में {{total}}",
+    "accounts": "खाते"
   }
 }
