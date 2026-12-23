@@ -108,7 +108,6 @@ function HearingForm({ hearing, initialCase = null }: { hearing?: Hearing; initi
     <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="hearing-form">
       <PageHeader
         title={hearing ? t('hearings.form.editTitle') : t('hearings.form.newTitle')}
-        description={hearing ? t('hearings.form.editDescription') : t('hearings.form.newDescription')}
         actions={
           <ButtonLink to={back} variant="ghost" icon={ArrowLeft}>
             {t('practice.back')}

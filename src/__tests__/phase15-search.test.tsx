@@ -74,8 +74,8 @@ describe('search dialog (D5/D8)', () => {
       if (path === '/cases/case-1') return { status: 404, body: { success: false, message: 'Not found' } }
       return undefined
     })
-    const { router } = renderRoute('/advocate/help', user)
-    await screen.findByRole('heading', { level: 1, name: 'Help and support' })
+    const { router } = renderRoute('/advocate/support', user)
+    await screen.findByRole('heading', { level: 1, name: 'Support' })
 
     await userEvent.keyboard('{Control>}k{/Control}')
     const dialog = await screen.findByTestId('search-dialog')
@@ -105,7 +105,7 @@ describe('search dialog (D5/D8)', () => {
       if (path !== '/search') return undefined
       return fail ? { status: 500, body: { success: false, message: 'Server error' } } : ok({ query: 'zzz', groups: [] })
     })
-    renderRoute('/advocate/help', user)
+    renderRoute('/advocate/support', user)
     await userEvent.click(await screen.findByTestId('header-search'))
     const dialog = await screen.findByTestId('search-dialog')
     await userEvent.type(within(dialog).getByRole('combobox'), 'zzz')
@@ -119,7 +119,7 @@ describe('search dialog (D5/D8)', () => {
   it('lists recent searches and clears them', async () => {
     addRecentSearch(user.uuid, 'bail application')
     mockApi(() => undefined)
-    renderRoute('/advocate/help', user)
+    renderRoute('/advocate/support', user)
     await userEvent.click(await screen.findByTestId('header-search'))
     const recent = await screen.findByTestId('recent-searches')
     expect(recent).toHaveTextContent('bail application')

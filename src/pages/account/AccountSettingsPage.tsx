@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BadgeCheck, Globe, KeyRound, LifeBuoy, LogOut, RotateCcw, Save, Smartphone } from 'lucide-react'
+import { BadgeCheck, Globe, KeyRound, LifeBuoy, LogOut, Save, Smartphone } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -16,7 +16,6 @@ import { ReminderSettingsCard } from '@/features/hearings/ReminderSettingsCard'
 import { DeliveryHistoryCard, NotificationPreferencesCard } from '@/features/notifications/SettingsCards'
 import type { AuthUser } from '@/features/auth/types'
 import { usePublicConfig } from '@/features/system/queries'
-import { ReplayOnboardingButton } from '@/features/onboarding/ReplayOnboarding'
 import { paths } from '@/routes/paths'
 
 const devicesKey = ['account', 'devices'] as const
@@ -35,7 +34,7 @@ export function AccountSettingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={t('account.title')} description={t('account.description')} />
+      <PageHeader title={t('account.title')} />
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
         <div className="flex flex-col gap-6">
           <ProfileCard key={`profile-${user.uuid}-${user.locale}`} user={user} />
@@ -46,7 +45,7 @@ export function AccountSettingsPage() {
         </div>
         <div className="flex flex-col gap-6">
           <FontSizeCard />
-          {advocate ? <OnboardingCard portal="advocate" /> : null}
+          {advocate ? <SupportCard portal="advocate" /> : null}
           <PasswordCard user={user} />
           <DevicesCard />
           <SessionCard />
@@ -68,16 +67,15 @@ export function AccountSettingsPage() {
   )
 }
 
-/** Phase 15 (D6/D13): replay the getting-started guide and open help and support. */
-function OnboardingCard({ portal }: { portal: 'advocate' }) {
+/** Support tickets (2026-12-23: no help centre or setup guide on the website, as in the app). */
+function SupportCard({ portal }: { portal: 'advocate' }) {
   const { t } = useTranslation()
   return (
-    <Card role="region" aria-labelledby="onboarding-settings-heading">
-      <CardHeader id="onboarding-settings-heading" title={t('onboarding.replayTitle')} />
+    <Card role="region" aria-labelledby="support-settings-heading">
+      <CardHeader id="support-settings-heading" title={t('supportCenter.title')} />
       <CardBody className="flex flex-wrap gap-2">
-        <ReplayOnboardingButton portal={portal} icon={RotateCcw} />
-        <ButtonLink to={paths[portal].help} variant="ghost" icon={LifeBuoy}>
-          {t('help.title')}
+        <ButtonLink to={paths[portal].support} variant="secondary" icon={LifeBuoy}>
+          {t('supportCenter.title')}
         </ButtonLink>
       </CardBody>
     </Card>

@@ -157,7 +157,7 @@ export function CitationsList({ message }: { message: AiMessage }) {
   return (
     <section aria-label={t('ai.citations.title')} className="flex flex-col gap-2 rounded-control border border-border bg-surface p-3 text-sm" data-testid="ai-citations">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h4 className="text-xs font-semibold tracking-wide text-muted uppercase">{t('ai.citations.title')}</h4>
+        <h4 className="text-sm font-semibold text-foreground">{t('ai.citations.title')}</h4>
         <p className="text-xs text-muted" data-testid="ai-verification">
           {t('ai.citations.summary', { verified, notVerified })}
         </p>
@@ -198,7 +198,8 @@ export function SourcesList({ sources }: { sources: AiSource[] }) {
   return (
     <details className="group rounded-control border border-border bg-surface text-sm" data-testid="ai-sources">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-muted focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none">
-        {t('ai.sources.title', { count: sources.length })}
+        <span className="group-open:hidden">{t('ai.sources.title', { count: sources.length })}</span>
+        <span className="hidden group-open:inline">{t('ai.sources.hide')}</span>
         <ChevronDown size={14} aria-hidden className="transition-transform group-open:rotate-180" />
       </summary>
       <ul className="flex flex-col divide-y divide-border border-t border-border px-3">

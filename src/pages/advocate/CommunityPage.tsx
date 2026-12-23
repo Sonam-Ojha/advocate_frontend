@@ -1,7 +1,7 @@
-import { Newspaper, PenSquare, UserCheck, UserPlus, X } from 'lucide-react'
+import { Newspaper, PenSquare, SearchX, UserCheck, UserPlus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, ButtonLink, Card, EmptyState, ErrorState, FilterBar, PageHeader, Pagination, SearchField, Select, Skeleton, Tabs } from '@/components/ui'
+import { Button, ButtonLink, Card, EmptyState, ErrorState, FilterBar, PageHeader, Pagination, SearchField, Select, Skeleton, Tabs, useFilterPanel } from '@/components/ui'
 import { FilterChips } from '@/features/chat/components'
 import { errorText } from '@/features/chat/format'
 import { AuthorLine, PostCard, PostCardSkeleton } from '@/features/community/components'
@@ -15,6 +15,7 @@ const KEYS = ['category', 'kind', 'sort', 'scope', 'q', 'author'] as const
 /** Advocate community feed: categories, kinds, sort, scope, search, an author's posts. */
 export function CommunityPage() {
   const { t } = useTranslation()
+  const filterPanel = useFilterPanel('community-filters')
   const { values, page, set, setPage } = useListParams(KEYS, { sort: 'latest', scope: 'all' })
   const overview = useCommunityOverview()
   const [q, setQ] = useState(values.q)
@@ -40,31 +41,34 @@ export function CommunityPage() {
     <div className="flex flex-col gap-6" data-testid="community-page">
       <PageHeader
         title={t('community.title')}
-        description={t('community.description')}
         actions={
-          <ButtonLink to={paths.advocate.newCommunityPost} icon={PenSquare}>
-            {t('community.newPost')}
-          </ButtonLink>
+          <>
+            {filterPanel.button}
+            <ButtonLink to={paths.advocate.newCommunityPost} icon={PenSquare}>
+              {t('community.newPost')}
+            </ButtonLink>
+          </>
         }
       />
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <Tabs
-            label={scopeLabel}
-            value={(values.scope as FeedScope) || 'all'}
-            onChange={(value) => set('scope', value)}
-            items={(['all', 'following', 'bookmarked', 'mine'] as FeedScope[]).map((value) => ({ value, label: t(`community.scope.${value}`) }))}
+      <div className="flex min-w-0 flex-col gap-4">
+        <Tabs
+          label={scopeLabel}
+          value={(values.scope as FeedScope) || 'all'}
+          onChange={(value) => set('scope', value)}
+          items={(['all', 'following', 'bookmarked', 'mine'] as FeedScope[]).map((value) => ({ value, label: t(`community.scope.${value}`) }))}
+        />
+        {overview.data ? (
+          <FilterChips
+            scroll
+            label={t('community.categories')}
+            value={values.category || ''}
+            onChange={(value) => set('category', value)}
+            options={[{ value: '', label: t('community.allCategories') }, ...overview.data.categories.map((category) => ({ value: category.slug, label: category.name }))]}
           />
-          {overview.data ? (
-            <FilterChips
-              label={t('community.categories')}
-              value={values.category || ''}
-              onChange={(value) => set('category', value)}
-              options={[{ value: '', label: t('community.allCategories') }, ...overview.data.categories.map((category) => ({ value: category.slug, label: category.name }))]}
-            />
-          ) : (
-            <Skeleton className="h-8 w-full" />
-          )}
+        ) : (
+          <Skeleton className="h-8 w-full" />
+        )}
+        {filterPanel.wrap(
           <FilterBar>
             <SearchField label={t('community.search')} placeholder={t('community.search')} value={q} onChange={setQ} className="sm:col-span-2 lg:min-w-64 lg:flex-1" />
             <Select label={t('community.kind')} hideLabel value={values.kind} onChange={(event) => set('kind', event.target.value)} className="lg:w-48">
@@ -84,50 +88,36 @@ export function CommunityPage() {
               ))}
             </Select>
           </FilterBar>
-          {values.author ? <AuthorCard uuid={values.author} onClear={() => set('author', '')} /> : null}
-          {feed.isPending ? (
-            <div className="flex flex-col gap-4" role="status" aria-label={t('chat.loading')}>
-              <PostCardSkeleton />
-              <PostCardSkeleton />
-              <PostCardSkeleton />
-            </div>
-          ) : feed.isError ? (
-            <ErrorState description={errorText(feed.error, t) ?? t('chat.errors.load')} onRetry={() => void feed.refetch()} retrying={feed.isFetching} />
-          ) : items.length === 0 ? (
-            <Card>
-              <EmptyState
-                icon={Newspaper}
-                title={t('community.emptyTitle')}
-                description={filtered ? t('community.emptyFiltered') : t('community.emptyHint')}
-                action={
-                  filtered ? undefined : (
-                    <ButtonLink to={paths.advocate.newCommunityPost} variant="secondary" icon={PenSquare}>
-                      {t('community.newPost')}
-                    </ButtonLink>
-                  )
-                }
-              />
-            </Card>
-          ) : (
-            <ul className="flex flex-col gap-4">
-              {items.map((post) => (
-                <li key={post.uuid}>
-                  <PostCard post={post} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {feed.data && feed.data.pagination.last_page > 1 ? (
-            <Pagination page={feed.data.pagination.page} lastPage={feed.data.pagination.last_page} total={feed.data.pagination.total} perPage={feed.data.pagination.per_page} onChange={setPage} />
-          ) : null}
-        </div>
-        <aside className="flex flex-col gap-4">
-          {overview.data ? (
-            <Card className="p-4">
-              <p className="text-sm text-muted-strong">{t('community.myStats', { posts: overview.data.me.posts, followers: overview.data.me.followers, following: overview.data.me.following })}</p>
-            </Card>
-          ) : null}
-        </aside>
+        )}
+        {values.author ? <AuthorCard uuid={values.author} onClear={() => set('author', '')} /> : null}
+        {feed.isPending ? (
+          <div className="flex flex-col gap-4" role="status" aria-label={t('chat.loading')}>
+            <PostCardSkeleton />
+            <PostCardSkeleton />
+            <PostCardSkeleton />
+          </div>
+        ) : feed.isError ? (
+          <ErrorState description={errorText(feed.error, t) ?? t('chat.errors.load')} onRetry={() => void feed.refetch()} retrying={feed.isFetching} />
+        ) : items.length === 0 ? (
+          <Card>
+            <EmptyState
+              icon={filtered ? SearchX : Newspaper}
+              title={filtered ? t('community.emptyFilteredTitle') : t('community.emptyTitle')}
+              description={filtered ? t('community.emptyFiltered') : t('community.emptyHint')}
+            />
+          </Card>
+        ) : (
+          <ul className="flex flex-col gap-4">
+            {items.map((post) => (
+              <li key={post.uuid}>
+                <PostCard post={post} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {feed.data && feed.data.pagination.last_page > 1 ? (
+          <Pagination page={feed.data.pagination.page} lastPage={feed.data.pagination.last_page} total={feed.data.pagination.total} perPage={feed.data.pagination.per_page} onChange={setPage} />
+        ) : null}
       </div>
     </div>
   )

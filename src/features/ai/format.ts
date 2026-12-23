@@ -1,13 +1,27 @@
 import type { TFunction } from 'i18next'
+import { getLocale } from '@/config/locales'
 import { formError } from '@/features/auth/formErrors'
 import { formatDateTime, intlLocale } from '@/features/dashboard/format'
 import { ApiError } from '@/lib/api/client'
 import { AiTurnFailed, AiTurnStopped } from './stream'
 import type { AiAction, AiActionParams, AiLanguage, AiLimitKey, AiMessage } from './types'
 
-/** New conversations start in the UI language when the assistant supports it. */
-export function defaultAiLanguage(language: string | undefined): AiLanguage {
+/** New conversations answer in the language of each question (Hindi question → Hindi answer). */
+export const DEFAULT_AI_LANGUAGE: AiLanguage = 'auto'
+
+/** The UI language as an answer language (Hindi → `hi`, everything else → `en`). */
+export function uiAiLanguage(language: string | undefined): AiLanguage {
   return (language ?? 'en').startsWith('hi') ? 'hi' : 'en'
+}
+
+/** The `lang` attribute of text in an answer language (none for `auto`: it varies by answer). */
+export function aiLang(language: AiLanguage): string | undefined {
+  return language === 'auto' ? undefined : language
+}
+
+/** The name of an answer language ("Auto", "English", "हिन्दी"). */
+export function aiLanguageName(language: AiLanguage, t: TFunction): string {
+  return language === 'auto' ? t('ai.languageAuto') : getLocale(language).nativeName
 }
 
 /** Translated text for a failed assistant message or connection test (`error_code`). */

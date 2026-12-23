@@ -20,7 +20,6 @@ export function ChambersPage() {
     <div className="flex flex-col gap-6" data-testid="chambers-page">
       <PageHeader
         title={t('chambers.title')}
-        description={t('chambers.description')}
         actions={
           <ButtonLink to={paths.advocate.newChamber} icon={Plus}>
             {t('chambers.create')}

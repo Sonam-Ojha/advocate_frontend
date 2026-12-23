@@ -30,7 +30,6 @@ export function NotificationCentre({ portal }: { portal: 'advocate' | 'admin' })
     <div className="flex flex-col gap-6" data-testid="notification-centre">
       <PageHeader
         title={t('notificationCentre.title')}
-        description={unread > 0 ? t('notificationCentre.unreadSummary', { count: unread }) : t('notificationCentre.description')}
         actions={
           unread > 0 ? (
             <Button variant="secondary" icon={CheckCheck} loading={markAll.isPending} onClick={() => markAll.mutate()}>

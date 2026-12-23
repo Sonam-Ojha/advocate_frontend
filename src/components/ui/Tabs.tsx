@@ -17,13 +17,15 @@ interface TabsProps<T extends string> {
   items: TabItem<T>[]
   onChange: (value: T) => void
   className?: string
+  /** Stretch the bar to its container and share the width equally between the tabs (narrow panels). */
+  fill?: boolean
 }
 
 /**
  * Pill tab list on a white bar; the selected tab sits on a soft grey pill (WAI-ARIA tabs: arrow keys move between tabs). Render
  * the active panel with `<TabPanel>` using the same id prefix.
  */
-export function Tabs<T extends string>({ label, value, items, onChange, className }: TabsProps<T>) {
+export function Tabs<T extends string>({ label, value, items, onChange, className, fill = false }: TabsProps<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   const listRef = useRef<HTMLDivElement>(null)
   const prefix = useTabsPrefix(label)
@@ -52,7 +54,7 @@ export function Tabs<T extends string>({ label, value, items, onChange, classNam
   }
 
   return (
-    <div ref={listRef} role="tablist" aria-label={label} className={cn('flex w-fit max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-card border border-border bg-surface p-1.5 shadow-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', className)}>
+    <div ref={listRef} role="tablist" aria-label={label} className={cn('flex max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-card border border-border bg-surface p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', !fill && 'w-fit shadow-card', className)}>
       {items.map((item, index) => {
         const selected = item.value === value
         const Icon = item.icon
@@ -72,6 +74,7 @@ export function Tabs<T extends string>({ label, value, items, onChange, classNam
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
               'flex h-10 shrink-0 items-center gap-2 rounded-control px-4 text-sm whitespace-nowrap transition-colors sm:px-5',
+              fill && 'flex-1 justify-center sm:px-3',
               'focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none',
               selected ? 'bg-console font-semibold text-foreground' : 'font-medium text-muted hover:text-foreground',
             )}

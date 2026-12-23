@@ -77,12 +77,17 @@ export interface MessagesWidgetData {
 
 export type CaseStatus = 'active' | 'pending' | 'closed'
 
+/** One value per calendar day of the practice, oldest first (2026-12-23 dashboard charts). */
+export type DaySeries = { date: string; value: number }[]
+
 /** Advocate: case counts (not archived) and recently updated cases (Phase 05). */
 export interface CasesWidgetData {
   total: number
   active: number
   pending: number
   closed: number
+  /** Cases added on each of the last 30 days (absent from older APIs). */
+  trend?: DaySeries
   recent: { uuid: string; title: string; case_number: string | null; status: CaseStatus; next_hearing_date: string | null; clients: string[] }[]
 }
 
@@ -91,6 +96,8 @@ export interface HearingsWidgetData {
   today: number
   this_week: number
   overdue: number
+  /** Scheduled hearings on each of the next 14 days, today first (absent from older APIs). */
+  ahead?: DaySeries
   items: {
     uuid: string
     hearing_uuid: string
@@ -111,6 +118,8 @@ export interface TasksWidgetData {
   due_today: number
   overdue: number
   urgent: number
+  /** Open tasks without a due date (absent from older APIs). */
+  no_due_date?: number
   items: {
     uuid: string
     title: string
@@ -126,6 +135,8 @@ export interface TasksWidgetData {
 export interface ClientsWidgetData {
   total: number
   with_portal: number
+  /** Clients added on each of the last 30 days (absent from older APIs). */
+  trend?: DaySeries
   recent: { uuid: string; name: string; phone: string | null; portal_status: 'none' | 'invited' | 'expired' | 'linked' }[]
 }
 
@@ -134,6 +145,8 @@ export interface DocumentsWidgetData {
   total: number
   this_week: number
   shared: number
+  /** Documents added on each of the last 30 days (absent from older APIs). */
+  trend?: DaySeries
   recent: { uuid: string; title: string; category: string; extension: string | null; case: { uuid: string; title: string }; created_at: string | null }[]
 }
 

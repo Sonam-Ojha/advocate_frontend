@@ -1,58 +1,44 @@
 import { useTranslation } from 'react-i18next'
-import { useMatch, useParams } from 'react-router'
-import { ErrorState, PageHeader } from '@/components/ui'
+import { useLocation, useMatch, useParams } from 'react-router'
+import { Card } from '@/components/ui'
 import { ConversationList } from '@/features/ai/ConversationList'
 import { ConversationPanel, NewConversationPanel } from '@/features/ai/ConversationPanel'
 import { useAiStatus } from '@/features/ai/queries'
-import { AiAvailabilityNotice, AiConsentCard, AiDisclaimer, AiUsagePanel } from '@/features/ai/StatusPanels'
+import { cn } from '@/lib/cn'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import { paths } from '@/routes/paths'
 
 /**
- * Advocate: Legal AI assistant (Phase 09). General legal questions in
- * personal conversations; no case, client or document data is sent.
- *
- * From 1024 px the conversation list and the open conversation sit side by
- * side; below that one pane is shown at a time (/advocate/ai = list,
- * /advocate/ai/new and /advocate/ai/:uuid = conversation with a back link).
+ * Advocate: Legal AI assistant, one chat card like Messages. From 1024 px the chat history sits next to
+ * the chat; below that /advocate/ai (and /new, ?case=, ?document=) opens a new chat, /advocate/ai/history
+ * shows the history on its own and /advocate/ai/:uuid one conversation with a way back to the history.
  */
 export function AiAssistantPage() {
   const { t } = useTranslation()
   const { uuid = null } = useParams()
-  const isNew = useMatch(paths.advocate.newAiConversation) !== null
+  const location = useLocation()
   const desktop = useMediaQuery('(min-width: 1024px)')
+  const isHistory = Boolean(useMatch(paths.advocate.aiHistory))
   const status = useAiStatus()
-
-  const conversationPane = uuid ? (
-    <ConversationPanel key={uuid} uuid={uuid} status={status.data} showBack={!desktop} />
-  ) : (
-    <NewConversationPanel key="new" status={status.data} showBack={!desktop} />
-  )
-  const listPane = (
-    <div className="flex min-w-0 flex-col gap-6">
-      <ConversationList activeUuid={uuid} />
-      {status.data ? <AiUsagePanel status={status.data} /> : null}
-    </div>
-  )
-  const showList = desktop || (!uuid && !isNew)
-  const showConversation = desktop || uuid !== null || isNew
+  const showRail = desktop || isHistory
+  const showChat = desktop || !isHistory
 
   return (
-    <div className="flex flex-col gap-6" data-testid="ai-page">
-      <PageHeader title={t('ai.title')} description={t('ai.description')} />
-
-      {status.isError ? (
-        <ErrorState title={t('ai.statusError')} onRetry={() => void status.refetch()} retrying={status.isFetching} />
-      ) : null}
-      {status.data ? <AiAvailabilityNotice status={status.data} /> : null}
-      {status.data ? <AiConsentCard status={status.data} /> : null}
-
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        {showList ? listPane : null}
-        {showConversation ? conversationPane : null}
-      </div>
-
-      {showList && !desktop ? <AiDisclaimer /> : null}
+    <div className="flex flex-col gap-4" data-testid="ai-page">
+      <h1 className="sr-only">{t('ai.title')}</h1>
+      <Card
+        className={cn(
+          'grid min-h-[28rem] grid-cols-1 overflow-hidden p-0',
+          'h-[calc(100dvh-12.5rem)] md:h-[calc(100dvh-8rem)] lg:h-[calc(100dvh-8.5rem)] lg:grid-cols-[22rem_minmax(0,1fr)] xl:grid-cols-[24rem_minmax(0,1fr)]',
+        )}
+      >
+        {showRail ? <ConversationList activeUuid={uuid} newChatActive={desktop && !uuid} status={status} className="lg:border-r lg:border-border" /> : null}
+        {showChat ? (
+          <div className="min-h-0 min-w-0">
+            {uuid ? <ConversationPanel key={uuid} uuid={uuid} status={status} /> : <NewConversationPanel key={location.key} status={status} />}
+          </div>
+        ) : null}
+      </Card>
     </div>
   )
 }

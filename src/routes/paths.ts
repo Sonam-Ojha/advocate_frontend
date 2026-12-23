@@ -44,10 +44,12 @@ export const paths = {
     chamber: (uuid: string, tab?: string) => (tab ? `/advocate/chambers/${uuid}?tab=${tab}` : `/advocate/chambers/${uuid}`),
     editChamber: (uuid: string) => `/advocate/chambers/${uuid}/edit`,
     chamberMember: (uuid: string, userUuid: string) => `/advocate/chambers/${uuid}/members/${userUuid}`,
-    /** Legal AI assistant (Phase 09): conversation list, new conversation, one conversation. */
+    /** Legal AI assistant (Phase 09): a new chat, the chat history (on its own below 1024 px), one conversation. */
     ai: '/advocate/ai',
     newAiConversation: '/advocate/ai/new',
-    aiConversation: (uuid: string) => `/advocate/ai/${uuid}`,
+    aiHistory: '/advocate/ai/history',
+    /** `notice: 'stopped'`: a first answer was stopped while it streamed (the conversation offers to reload). */
+    aiConversation: (uuid: string, notice?: 'stopped') => `/advocate/ai/${uuid}${notice ? `?notice=${notice}` : ''}`,
     /** Phase 15: a legal library entry opened from search (read-only; `section` = one section of an act). */
     aiLibraryEntry: (uuid: string, section?: string | null) => `/advocate/ai/library/${uuid}${section ? `?section=${encodeURIComponent(section)}` : ''}`,
     /** New conversation about a case / a document (Phase 10 deep links). */
@@ -77,9 +79,7 @@ export const paths = {
     search: '/advocate/search',
     /** Phase 15: notification centre (all in-app notifications, read / unread filter). */
     notifications: '/advocate/notifications',
-    /** Phase 15: help and support. */
-    help: '/advocate/help',
-    /** Phase 16: my support tickets (linked from Help). */
+    /** Phase 16: my support tickets (linked from Settings, as in the app). */
     support: '/advocate/support',
     newSupportTicket: '/advocate/support/new',
     supportTicket: (uuid: string) => `/advocate/support/${uuid}`,

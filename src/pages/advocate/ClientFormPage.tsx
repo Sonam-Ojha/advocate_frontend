@@ -83,7 +83,6 @@ function ClientForm({ client }: { client?: Client }) {
     <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="client-form">
       <PageHeader
         title={client ? t('practice.clients.editTitle') : t('practice.clients.newTitle')}
-        description={t('practice.clients.formDescription')}
         actions={
           <ButtonLink to={back} variant="ghost" icon={ArrowLeft}>
             {t('practice.back')}

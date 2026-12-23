@@ -1,8 +1,8 @@
 import { AlertTriangle, CalendarClock, CalendarPlus, ChevronLeft, ChevronRight, Search } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
-import { Alert, Button, ButtonLink, Card, CardHeader, EmptyState, IconButton, PageHeader, Pagination, SegmentedControl, Select, SearchField } from '@/components/ui'
+import { Alert, Button, ButtonLink, Card, CardHeader, EmptyState, IconButton, PageHeader, Pagination, SegmentedControl, Select, SearchField, useFilterPanel } from '@/components/ui'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { HearingRow } from '@/features/hearings/components'
 import { isIsoDate, periodLabel, rangeFor, shift, type CalendarView } from '@/features/hearings/format'
@@ -47,6 +47,8 @@ export function HearingsPage() {
     )
 
   const calendar = view !== 'list'
+  // The list's search and scope sit behind a Filters button (as on the Super Admin pages); the calendar has none.
+  const filterPanel = useFilterPanel('hearings-filters')
   const range = rangeFor(calendar ? view : 'day', date)
   const hearings = useHearingRange(range.from, range.to, calendar)
   const tasks = useTaskRange(range.from, range.to, calendar)
@@ -56,13 +58,15 @@ export function HearingsPage() {
     <div className="flex flex-col gap-6" data-testid="hearings-page">
       <PageHeader
         title={t('hearings.title')}
-        description={t('hearings.description')}
         actions={
-          can('hearings.manage') ? (
-            <ButtonLink to={paths.advocate.newHearing()} icon={CalendarPlus}>
-              {t('hearings.schedule')}
-            </ButtonLink>
-          ) : undefined
+          <>
+            {calendar ? null : filterPanel.button}
+            {can('hearings.manage') ? (
+              <ButtonLink to={paths.advocate.newHearing()} icon={CalendarPlus}>
+                {t('hearings.schedule')}
+              </ButtonLink>
+            ) : null}
+          </>
         }
       />
 
@@ -153,6 +157,7 @@ export function HearingsPage() {
           page={Math.max(1, Number(params.get('page') ?? '1') || 1)}
           onChange={update}
           today={today}
+          wrapFilters={filterPanel.wrap}
         />
       )}
     </div>
@@ -166,12 +171,14 @@ function HearingList({
   page,
   today,
   onChange,
+  wrapFilters,
 }: {
   scope: HearingScope
   q: string
   page: number
   today: string
   onChange: (changes: Record<string, string | null>) => void
+  wrapFilters: (children: ReactNode) => ReactNode
 }) {
   const { t } = useTranslation()
   const [search, setSearch] = useState(q)
@@ -185,23 +192,25 @@ function HearingList({
 
   return (
     <div className="flex flex-col gap-4">
-      <ListToolbar>
-        <SearchField
-          showLabel
-          label={t('hearings.list.search')}
-          placeholder={t('hearings.list.searchPlaceholder')}
-          value={search}
-          onChange={setSearch}
-          className="sm:col-span-2 lg:min-w-72 lg:flex-1"
-        />
-        <Select label={t('hearings.list.scope')} value={scope} onChange={(e) => onChange({ scope: e.target.value === 'upcoming' ? null : e.target.value, page: null })}>
-          {HEARING_SCOPES.map((s) => (
-            <option key={s} value={s}>
-              {t(`hearings.list.scopes.${s}`)}
-            </option>
-          ))}
-        </Select>
-      </ListToolbar>
+      {wrapFilters(
+        <ListToolbar>
+          <SearchField
+            showLabel
+            label={t('hearings.list.search')}
+            placeholder={t('hearings.list.searchPlaceholder')}
+            value={search}
+            onChange={setSearch}
+            className="sm:col-span-2 lg:min-w-72 lg:flex-1"
+          />
+          <Select label={t('hearings.list.scope')} value={scope} onChange={(e) => onChange({ scope: e.target.value === 'upcoming' ? null : e.target.value, page: null })}>
+            {HEARING_SCOPES.map((s) => (
+              <option key={s} value={s}>
+                {t(`hearings.list.scopes.${s}`)}
+              </option>
+            ))}
+          </Select>
+        </ListToolbar>
+      )}
       <QueryState isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
       {data ? (
         <Card className="overflow-hidden">

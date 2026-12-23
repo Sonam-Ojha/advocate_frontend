@@ -1,14 +1,27 @@
 import { Fragment, type ReactNode } from 'react'
 
-type Block = { kind: 'p'; lines: string[] } | { kind: 'ul' | 'ol'; items: string[] }
+type Block = { kind: 'p'; lines: string[] } | { kind: 'h'; text: string } | { kind: 'ul' | 'ol'; items: string[] }
 
 const BULLET = /^\s*[-*•]\s+(.*)$/
 const NUMBERED = /^\s*\d+[.)]\s+(.*)$/
+/** A Markdown heading (`## Title`); its level is not kept: answers only need a bold line. */
+const HEADING = /^\s*#{1,6}\s+(.*?)\s*#*\s*$/
+/** A Markdown rule (`---`, `***`): dropped, the gap between blocks is enough. */
+const RULE = /^\s*([-*_])(\s*\1){2,}\s*$/
 
-/** Splits plain text into paragraphs and simple bullet / numbered lists. */
+/** Splits plain text into paragraphs, headings and simple bullet / numbered lists. */
 function blocks(text: string): Block[] {
   const result: Block[] = []
   for (const line of text.replace(/\r\n?/g, '\n').split('\n')) {
+    const heading = HEADING.exec(line)
+    if (heading) {
+      result.push({ kind: 'h', text: heading[1] })
+      continue
+    }
+    if (RULE.test(line)) {
+      result.push({ kind: 'p', lines: [] })
+      continue
+    }
     const bullet = BULLET.exec(line)
     const numbered = bullet ? null : NUMBERED.exec(line)
     const last = result.at(-1)
@@ -25,7 +38,7 @@ function blocks(text: string): Block[] {
       result.push({ kind: 'p', lines: [line] })
     }
   }
-  return result.filter((block) => (block.kind === 'p' ? block.lines.length > 0 : block.items.length > 0))
+  return result.filter((block) => (block.kind === 'p' ? block.lines.length > 0 : block.kind === 'h' ? block.text !== '' : block.items.length > 0))
 }
 
 /** `**bold**` as <strong>; everything else stays plain text. */
@@ -44,12 +57,19 @@ function inline(text: string): ReactNode {
 
 /**
  * Renders assistant text safely: React text nodes only (never HTML), line
- * breaks preserved, with simple bullet / numbered lists and bold.
+ * breaks preserved, with headings, simple bullet / numbered lists and bold.
  */
 export function RichText({ text }: { text: string }) {
   return (
     <div className="flex flex-col gap-2 break-words">
       {blocks(text).map((block, index) => {
+        if (block.kind === 'h') {
+          return (
+            <p key={index} className="mt-1 font-semibold text-foreground first:mt-0">
+              {inline(block.text)}
+            </p>
+          )
+        }
         if (block.kind === 'p') {
           return (
             <p key={index} className="whitespace-pre-wrap">

@@ -4,11 +4,11 @@ import { describe, expect, it } from 'vitest'
 import { makeUser, renderRoute } from '@/test/utils'
 
 describe('portal shell (sidebar + bottom navigation)', () => {
-  it('groups sidebar items under Main menu and Manage and marks the active page', async () => {
+  it('lists the sidebar items without section headings (as in the console) and marks the active page', async () => {
     renderRoute('/advocate/cases', makeUser(['advocate']))
     const sidebar = await screen.findByRole('navigation', { name: 'Main navigation' })
-    expect(sidebar).toHaveTextContent('Main menu')
-    expect(sidebar).toHaveTextContent('Manage')
+    expect(sidebar).not.toHaveTextContent('Main menu')
+    expect(sidebar).not.toHaveTextContent('Manage')
     const active = within(sidebar).getByRole('link', { name: 'Cases' })
     expect(active).toHaveAttribute('aria-current', 'page')
     expect(active).toHaveClass('bg-sidebar-active')

@@ -2,7 +2,7 @@ import { ChevronRight, Search, UserPlus, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Avatar, ButtonLink, Card, EmptyState, PageHeader, Pagination, Select, SearchField } from '@/components/ui'
+import { Avatar, ButtonLink, Card, EmptyState, PageHeader, Pagination, Select, SearchField, useFilterPanel } from '@/components/ui'
 import { useCurrentPractice } from '@/features/chambers/practice'
 import { ArchivedBadge, ListToolbar, PortalBadge, QueryState } from '@/features/practice/components'
 import { useDebouncedValue, useListParams } from '@/features/practice/hooks'
@@ -14,6 +14,7 @@ const KEYS = ['q', 'state', 'portal', 'sort'] as const
 /** Advocate: client list with search, filters and pagination (phones: stacked rows; tablet/desktop: columns). */
 export function ClientsPage() {
   const { t } = useTranslation()
+  const filterPanel = useFilterPanel('clients-filters')
   const { can } = useCurrentPractice()
   const { values, page, set, setPage } = useListParams(KEYS, { state: 'active', sort: 'name' })
   const [search, setSearch] = useState(values.q)
@@ -31,42 +32,46 @@ export function ClientsPage() {
     <div className="flex flex-col gap-6" data-testid="clients-page">
       <PageHeader
         title={t('practice.clients.title')}
-        description={t('practice.clients.description')}
         actions={
-          can('cases.manage') ? (
-            <ButtonLink to={paths.advocate.newClient} icon={UserPlus}>
-              {t('practice.clients.add')}
-            </ButtonLink>
-          ) : undefined
+          <>
+            {filterPanel.button}
+            {can('cases.manage') ? (
+              <ButtonLink to={paths.advocate.newClient} icon={UserPlus}>
+                {t('practice.clients.add')}
+              </ButtonLink>
+            ) : null}
+          </>
         }
       />
 
-      <ListToolbar>
-        <SearchField
-          showLabel
-          label={t('practice.clients.search')}
-          placeholder={t('practice.clients.searchPlaceholder')}
-          value={search}
-          onChange={setSearch}
-          className="sm:col-span-2 lg:min-w-72 lg:flex-1"
-        />
-        <Select label={t('practice.filters.state')} value={values.state} onChange={(e) => set('state', e.target.value)}>
-          <option value="active">{t('practice.filters.stateActive')}</option>
-          <option value="archived">{t('practice.filters.stateArchived')}</option>
-          <option value="all">{t('practice.filters.stateAll')}</option>
-        </Select>
-        <Select label={t('practice.filters.portal')} value={values.portal} onChange={(e) => set('portal', e.target.value)}>
-          <option value="">{t('practice.filters.any')}</option>
-          <option value="linked">{t('practice.portal.linked')}</option>
-          <option value="invited">{t('practice.portal.invited')}</option>
-          <option value="none">{t('practice.portal.none')}</option>
-        </Select>
-        <Select label={t('practice.filters.sort')} value={values.sort} onChange={(e) => set('sort', e.target.value)}>
-          <option value="name">{t('practice.filters.sortName')}</option>
-          <option value="recent">{t('practice.filters.sortRecent')}</option>
-          <option value="created">{t('practice.filters.sortCreated')}</option>
-        </Select>
-      </ListToolbar>
+      {filterPanel.wrap(
+        <ListToolbar>
+          <SearchField
+            showLabel
+            label={t('practice.clients.search')}
+            placeholder={t('practice.clients.searchPlaceholder')}
+            value={search}
+            onChange={setSearch}
+            className="sm:col-span-2 lg:min-w-72 lg:flex-1"
+          />
+          <Select label={t('practice.filters.state')} value={values.state} onChange={(e) => set('state', e.target.value)}>
+            <option value="active">{t('practice.filters.stateActive')}</option>
+            <option value="archived">{t('practice.filters.stateArchived')}</option>
+            <option value="all">{t('practice.filters.stateAll')}</option>
+          </Select>
+          <Select label={t('practice.filters.portal')} value={values.portal} onChange={(e) => set('portal', e.target.value)}>
+            <option value="">{t('practice.filters.any')}</option>
+            <option value="linked">{t('practice.portal.linked')}</option>
+            <option value="invited">{t('practice.portal.invited')}</option>
+            <option value="none">{t('practice.portal.none')}</option>
+          </Select>
+          <Select label={t('practice.filters.sort')} value={values.sort} onChange={(e) => set('sort', e.target.value)}>
+            <option value="name">{t('practice.filters.sortName')}</option>
+            <option value="recent">{t('practice.filters.sortRecent')}</option>
+            <option value="created">{t('practice.filters.sortCreated')}</option>
+          </Select>
+        </ListToolbar>
+      )}
 
       <QueryState isPending={query.isPending} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} />
 

@@ -28,7 +28,6 @@ export function GroupDiscoverPage() {
           { label: t('chat.tabs.groups'), to: paths.advocate.chatTab('groups') },
         ]}
         title={t('chat.groups.discoverTitle')}
-        description={t('chat.groups.discoverDescription')}
         actions={
           <ButtonLink to={paths.advocate.newGroup} icon={Plus}>
             {t('chat.groups.create')}

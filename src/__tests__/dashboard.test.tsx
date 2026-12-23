@@ -133,7 +133,6 @@ describe('advocate dashboard', () => {
     renderRoute('/advocate', advocate())
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Welcome, Asha Verma' })).toBeInTheDocument()
-    expect(screen.getByText(/Practice: Verma Chambers/)).toBeInTheDocument()
     expect(screen.getByTestId('verification-badge')).toHaveTextContent('Not verified')
 
     const notifications = screen.getByRole('region', { name: 'Notifications' })
@@ -162,15 +161,21 @@ describe('advocate dashboard', () => {
     mockFetchRoutes({ '/dashboard/advocate': ok(advocateDashboard()) })
     renderRoute('/advocate', advocate())
 
-    const cases = await screen.findByRole('region', { name: 'Cases' })
-    expect(within(cases).getByText('Total').nextElementSibling).toHaveTextContent('3')
-    expect(within(cases).getByText('Active', { selector: 'dt' }).nextElementSibling).toHaveTextContent('2')
+    // 2026-12-23: figure cards with trend lines on top, charts inside the cards.
+    expect(await screen.findByTestId('kpi-cases')).toHaveTextContent('Cases3')
+    expect(screen.getByTestId('kpi-cases')).toHaveTextContent('2 active')
+    expect(screen.getByTestId('kpi-cases')).toHaveAttribute('href', '/advocate/cases')
+    expect(screen.getByTestId('kpi-clients')).toHaveTextContent('1 with portal access')
+
+    const cases = screen.getByRole('region', { name: 'Cases' })
+    const status = within(cases).getByRole('figure', { name: 'Cases by status' })
+    expect(within(status).getByText('Active', { selector: 'span' }).nextElementSibling).toHaveTextContent('2')
     expect(within(cases).getByRole('link', { name: /Sharma v. State of UP/ })).toHaveAttribute('href', '/advocate/cases/case-1')
     expect(within(cases).getByRole('link', { name: 'View all' })).toHaveAttribute('href', '/advocate/cases')
     expect(within(cases).queryByText('Coming in a later phase')).toBeNull()
 
     const hearings = screen.getByRole('region', { name: 'Hearings' })
-    expect(within(hearings).getByText('Date passed').nextElementSibling).toHaveTextContent('1')
+    expect(within(hearings).getByText('1 hearing date passed without an outcome')).toBeInTheDocument()
     expect(within(hearings).getByText('10:30 am · In 2 days')).toBeInTheDocument()
     const hearing = within(hearings).getByRole('link', { name: /Sharma v. State of UP/ })
     expect(hearing).toHaveAttribute('href', '/advocate/hearings/hearing-1')
@@ -178,12 +183,11 @@ describe('advocate dashboard', () => {
     expect(within(hearings).getByRole('link', { name: 'View all' })).toHaveAttribute('href', '/advocate/hearings')
 
     const clients = screen.getByRole('region', { name: 'Recent clients' })
-    expect(within(clients).getByText('4 clients · 1 with portal access')).toBeInTheDocument()
     expect(within(clients).getByRole('link', { name: /Ravi Kumar/ })).toHaveAttribute('href', '/advocate/clients/client-1')
 
     const documents = screen.getByRole('region', { name: 'Recent documents' })
-    expect(within(documents).getByText('Total').nextElementSibling).toHaveTextContent('5')
-    expect(within(documents).getByText('Last 7 days').nextElementSibling).toHaveTextContent('2')
+    expect(documents).toHaveTextContent('Total: 5')
+    expect(documents).toHaveTextContent('Last 7 days: 2')
     expect(within(documents).getByRole('link', { name: /Vakalatnama signed/ })).toHaveAttribute('href', '/advocate/documents/doc-1')
     expect(within(documents).getByRole('link', { name: 'View all' })).toHaveAttribute('href', '/advocate/documents')
     expect(within(documents).queryByText('Coming in a later phase')).toBeNull()
@@ -302,7 +306,7 @@ describe('advocate dashboard', () => {
     expect(within(ai).getByText('Questions today').nextElementSibling).toHaveTextContent('3 / 50')
     expect(within(ai).getByRole('link', { name: /Limitation for money recovery/ })).toHaveAttribute('href', '/advocate/ai/conv-1')
     expect(within(ai).getByRole('link', { name: 'Ask Legal AI' })).toHaveAttribute('href', '/advocate/ai/new')
-    expect(within(ai).getByRole('link', { name: 'View all' })).toHaveAttribute('href', '/advocate/ai')
+    expect(within(ai).getByRole('link', { name: 'View all' })).toHaveAttribute('href', '/advocate/ai/history')
     expect(within(ai).queryByText('Coming in a later phase')).toBeNull()
 
     const actions = screen.getByRole('region', { name: 'Quick actions' })
@@ -325,16 +329,43 @@ describe('advocate dashboard', () => {
     expect(within(ai).queryByRole('link', { name: 'Ask Legal AI' })).toBeNull()
   })
 
+  it('draws the next 14 days of hearings and the 30-day additions when the API sends them', async () => {
+    const day = (start: number, i: number) => `2026-12-${String(start + i).padStart(2, '0')}`
+    const ahead = Array.from({ length: 14 }, (_, i) => ({ date: day(8, i), value: i === 2 ? 3 : 0 }))
+    const trend = Array.from({ length: 30 }, (_, i) => ({ date: i < 9 ? `2026-11-${String(22 + i).padStart(2, '0')}` : day(1, i - 9), value: i % 10 === 0 ? 1 : 0 }))
+    mockFetchRoutes({
+      '/dashboard/advocate': ok(
+        advocateDashboard({
+          hearings: ready({ today: 0, this_week: 3, overdue: 0, ahead, items: [] }),
+          clients: ready({ total: 3, with_portal: 0, trend, recent: [] }),
+        }),
+      ),
+    })
+    renderRoute('/advocate', advocate())
+
+    const hearings = await screen.findByRole('region', { name: 'Hearings' })
+    const days = within(hearings).getByRole('figure', { name: 'Next 14 days' })
+    expect(within(days).getByRole('row', { name: /Thu, 10 Dec/ })).toHaveTextContent('3 hearings')
+    expect(within(hearings).getByText('3 hearings', { selector: 'span' })).toBeInTheDocument()
+
+    const clients = screen.getByRole('region', { name: 'Recent clients' })
+    expect(within(clients).getByText('3 added')).toBeInTheDocument()
+    expect(within(clients).getByRole('figure', { name: 'Clients added so far' })).toBeInTheDocument()
+    expect(within(screen.getByTestId('kpi-clients')).getByTestId('sparkline')).toBeInTheDocument()
+  })
+
   it('shows the real tasks widget with counts and open tasks', async () => {
     mockFetchRoutes({ '/dashboard/advocate': ok(advocateDashboard()) })
     renderRoute('/advocate', advocate())
 
     const tasks = await screen.findByRole('region', { name: 'Tasks and deadlines' })
     expect(within(tasks).queryByText('Coming in a later phase')).toBeNull()
-    expect(within(tasks).getByText('Open').nextElementSibling).toHaveTextContent('3')
-    expect(within(tasks).getByText('Due today').nextElementSibling).toHaveTextContent('1')
-    expect(within(tasks).getByText('Date passed').nextElementSibling).toHaveTextContent('1')
-    expect(within(tasks).getByText('High priority').nextElementSibling).toHaveTextContent('2')
+    expect(screen.getByTestId('kpi-tasks')).toHaveTextContent('Open tasks3')
+    expect(screen.getByTestId('kpi-tasks')).toHaveTextContent('1 overdue')
+    const deadlines = within(tasks).getByRole('figure', { name: 'Tasks by deadline' })
+    expect(within(deadlines).getByText('Due today', { selector: 'span' }).nextElementSibling).toHaveTextContent('1')
+    expect(within(deadlines).getByText('Date passed', { selector: 'span' }).nextElementSibling).toHaveTextContent('1')
+    expect(within(tasks).getByText('2 high priority')).toBeInTheDocument()
     const task = within(tasks).getByRole('link', { name: /File vakalatnama/ })
     expect(task).toHaveAttribute('href', '/advocate/tasks/task-1/edit')
     expect(within(task).getByText('Urgent')).toBeInTheDocument()
@@ -372,7 +403,7 @@ describe('advocate dashboard', () => {
     await userEvent.click(within(region).getByRole('button', { name: 'Mark all as read' }))
 
     await waitFor(() => expect(within(region).queryByRole('button', { name: 'Mark all as read' })).toBeNull())
-    expect(within(region).getByText('Updates about your account')).toBeInTheDocument()
+    expect(within(region).queryByText('1 unread')).toBeNull()
     expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/dashboard/advocate'))).toHaveLength(2)
   })
 

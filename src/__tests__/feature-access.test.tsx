@@ -16,6 +16,7 @@ describe('feature access (website)', () => {
     expect(featureState({ features: undefined }, 'ai_assistant')).toEqual({ enabled: true, reason: null })
     expect(featureState({ features: { community: off(null) } }, 'community')).toEqual({ enabled: false, reason: 'disabled' })
     expect(featureForPath('/advocate/ai/new')).toBe('ai_assistant')
+    expect(featureForPath('/advocate/ai/history')).toBe('ai_assistant')
     expect(featureForPath('/advocate/network/profile')).toBeNull()
     expect(featureForPath('/advocate/chat')).toBe('messaging')
     expect(featureForPath('/advocate/aide')).toBeNull()

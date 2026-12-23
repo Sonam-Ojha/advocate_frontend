@@ -18,8 +18,6 @@
     "skipToContent": "Skip to content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mainMenu": "Main menu",
-    "manage": "Manage",
     "mobileNavigation": "Bottom navigation",
     "more": "More",
     "account": "Account",
@@ -366,6 +364,36 @@
       "total": "Total",
       "thisWeek": "Next 7 days",
       "overdue": "Date passed"
+    },
+    "kpi": {
+      "open": "Open",
+      "cases": "Cases",
+      "casesCaption": "{{count}} active",
+      "hearings": "Hearings this week",
+      "hearingsCaption": "{{count}} today",
+      "tasks": "Open tasks",
+      "tasksCaption": "{{count}} overdue",
+      "clients": "Clients",
+      "clientsCaption": "{{count}} with portal access"
+    },
+    "charts": {
+      "casesByStatus": "Cases by status",
+      "cases": "cases",
+      "recentlyUpdated": "Recently updated",
+      "next14": "Next 14 days",
+      "hearingsCount_one": "{{count}} hearing",
+      "hearingsCount_other": "{{count}} hearings",
+      "overdueHearings_one": "{{count}} hearing date passed without an outcome",
+      "overdueHearings_other": "{{count}} hearing dates passed without an outcome",
+      "tasksByDeadline": "Tasks by deadline",
+      "openTasks": "open tasks",
+      "upcoming": "Upcoming",
+      "highPriority": "{{count}} high priority",
+      "last30": "Last 30 days",
+      "added_one": "{{count}} added",
+      "added_other": "{{count}} added",
+      "clientsSoFar": "Clients added so far",
+      "documentsSoFar": "Documents added so far"
     }
   },
   "errors": {
@@ -1708,43 +1736,40 @@
   },
   "ai": {
     "title": "Legal AI",
-    "description": "Ask legal questions in English or Hindi, or ask about one of your cases or documents. Case and document data is processed only by the local AI model.",
     "statusError": "The assistant's status could not be loaded.",
     "notFound": "This conversation could not be loaded.",
-    "back": "All conversations",
-    "language": "Answer language",
+    "checkConnection": "Check your connection and try again.",
+    "language": "Answer in",
+    "languageAuto": "Auto",
     "thinking": "Thinking…",
     "external": "External",
     "local": "Local",
-    "disclaimer": "AI answers can be wrong and are general information, not legal advice. Verify them against primary sources (statutes, rules, judgments); references marked “not verified” were not found in the reference library. For general questions the assistant cannot see your cases, clients or documents.",
+    "disclaimer": "AI can be wrong and is not legal advice. Verify with primary sources.",
     "reason": {
       "disabled": {
-        "title": "Legal AI is turned off",
-        "body": "The AI assistant is turned off for this workspace.",
+        "body": "The Legal AI assistant is turned off on this platform for now.",
         "short": "The AI assistant is turned off."
       },
       "not_configured": {
-        "title": "No AI provider is set up",
-        "body": "An administrator needs to set up an AI provider before the assistant can answer questions.",
+        "body": "No AI provider is set up yet. The platform administrator needs to configure one.",
         "short": "An administrator needs to set up an AI provider."
       },
       "consent_required": {
-        "title": "Confirmation needed",
-        "body": "Confirm that you understand your messages are sent to an external AI provider.",
+        "body": "Confirm the notice about external AI providers to start asking questions.",
         "short": "Open Legal AI and confirm how your messages are handled to start."
       }
     },
     "consent": {
-      "title": "Before you use an external AI provider",
-      "external": "Your messages are sent to an external AI provider: {{providers}}.",
+      "title": "Your questions go to an external AI provider",
+      "external": "Messages you send here are processed by: {{providers}}.",
       "noCaseData": "No case, client or document data is sent automatically — only what you type.",
-      "noConfidential": "Do not paste confidential client information unless you are authorised to share it.",
-      "withdraw": "You can withdraw this confirmation at any time.",
-      "checkbox": "I understand how my messages are handled",
-      "accept": "I understand",
-      "given": "You confirmed on {{date}} that your messages may be sent to an external AI provider.",
+      "noConfidential": "Do not paste confidential client information unless you are authorised to share it with these providers.",
+      "checkbox": "I understand that my messages are sent to the providers above.",
+      "accept": "I understand, continue",
+      "given": "You confirmed the external-provider notice on {{date}} ({{providers}}).",
       "withdrawAction": "Withdraw confirmation",
-      "withdrawConfirm": "Stop sending your messages to external AI providers?"
+      "withdrawConfirm": "Stop sending your messages to external AI providers? Only local providers will answer until you confirm again.",
+      "withdrawButton": "Withdraw"
     },
     "usage": {
       "title": "Usage and privacy",
@@ -1753,55 +1778,59 @@
       "requests": "Questions",
       "tokens": "Tokens",
       "resets": "Resets {{time}}",
-      "providers": "Providers in use",
-      "noProviders": "No provider is available.",
       "noLimitValue": "{{used}} · no limit",
-      "ofLimit": "{{used}} / {{limit}}"
+      "ofLimit": "{{used}} / {{limit}}",
+      "summary": "Today: {{count}} of {{limit}} questions",
+      "summaryNoLimit_one": "Today: {{count}} question",
+      "summaryNoLimit_other": "Today: {{count}} questions",
+      "questionsOf": "{{count}} of {{limit}} questions",
+      "questionsNoLimit_one": "{{count}} question · no limit",
+      "questionsNoLimit_other": "{{count}} questions · no limit",
+      "tokensOf": "{{used}} of {{limit}} tokens",
+      "left_one": "{{count}} question left",
+      "left_other": "{{count}} questions left",
+      "extra_one": "Includes {{count}} extra question from the platform team",
+      "extra_other": "Includes {{count}} extra questions from the platform team"
     },
     "list": {
-      "title": "Conversations",
-      "new": "New",
       "search": "Search conversations",
-      "noMatches": "No conversations match your search.",
+      "noMatches": "No matching conversations",
       "emptyTitle": "No conversations yet",
-      "empty": "Your conversations appear here.",
+      "empty": "Your chats appear here.",
       "messages_one": "{{count}} message",
       "messages_other": "{{count}} messages",
       "kind": "Conversation type",
-      "allKinds": "All types"
+      "allKinds": "All",
+      "newChat": "New chat",
+      "searchPlaceholder": "Conversation title",
+      "noMatchesHint": "Try a different word.",
+      "clearFilters": "Clear filters"
     },
     "new": {
-      "title": "New conversation",
-      "description": "Choose what to ask about. Your first question or task starts the conversation.",
-      "emptyTitle": "Ask a legal question",
-      "empty": "For example: the limitation period for a money recovery suit, or what a vakalatnama must contain.",
-      "modeLabel": "What do you want to ask about?",
+      "modeLabel": "What is your question about?",
       "modes": {
         "general": {
-          "title": "General question",
-          "description": "Any legal question; no case data is used."
+          "title": "General question"
         },
         "case": {
-          "title": "About a case",
-          "description": "Summaries, court questions and hearing preparation from the case record."
+          "title": "About a case"
         },
         "document": {
-          "title": "About a document",
-          "description": "Summary, analysis or questions about one document's text."
+          "title": "About a document"
         },
         "explain_law": {
-          "title": "Explain a law section",
-          "description": "An act and section, e.g. BNS 103 or IPC 302."
+          "title": "Explain a law section"
         }
       },
       "case": "Case",
       "document": "Document",
       "documentSearch": "Search this case's documents",
       "documentResults": "Documents of the case",
-      "noDocuments": "No documents found in this case.",
+      "noDocuments": "No matching documents in this case.",
       "noTextYet": "Text not extracted yet",
-      "documentNoText": "This document has no extracted text yet, so the assistant cannot read it. Try again after its text has been read.",
-      "linkUnavailable": "The linked case or document could not be opened in the selected practice. Choose another one below."
+      "documentNoText": "This document has no readable text yet, so the assistant cannot read it.",
+      "linkUnavailable": "This case or document could not be opened. Choose another one.",
+      "documentCase": "Case the document belongs to"
     },
     "message": {
       "you": "You:",
@@ -1812,7 +1841,10 @@
       "answeredByLibrary": "Answered by the reference library (not written by AI)",
       "fallback": "Fallback provider used",
       "listLabel": "Messages",
-      "partial": "Only the first part of this long document was read. The answer may miss later pages."
+      "partial": "Only the first part of this long document was read. The answer may miss later pages.",
+      "copy": "Copy answer",
+      "copied": "Answer copied",
+      "copyFailed": "The answer could not be copied."
     },
     "composer": {
       "label": "Your question",
@@ -1820,16 +1852,23 @@
       "hint": "Enter to send, Shift+Enter for a new line",
       "send": "Send",
       "placeholderCase": "Ask about this case…",
-      "placeholderDocument": "Ask about this document…"
+      "placeholderDocument": "Ask about this document…",
+      "placeholderPickCase": "Choose a case above to ask about it",
+      "placeholderPickDocument": "Choose a document above to ask about it",
+      "placeholderNoText": "This document has no readable text yet",
+      "placeholderBlocked": "Legal AI cannot answer right now",
+      "placeholderConsent": "Confirm the notice above to start",
+      "length": "{{count}} / {{max}} characters",
+      "stop": "Stop the answer"
     },
     "rename": {
       "label": "Conversation title",
-      "save": "Save title",
       "action": "Rename"
     },
     "delete": {
-      "action": "Delete",
-      "confirm": "Delete this conversation? This cannot be undone."
+      "action": "Delete conversation",
+      "confirm": "Delete this conversation and all its messages? This cannot be undone.",
+      "confirmButton": "Delete"
     },
     "errors": {
       "not_configured": "The AI provider is not set up.",
@@ -1852,7 +1891,7 @@
     "requestErrors": {
       "ai_disabled": "The AI assistant is turned off.",
       "ai_unavailable": "The AI assistant is not available right now. An administrator needs to set up an AI provider.",
-      "ai_consent_required": "Confirm above that you understand your messages go to an external AI provider, then send again.",
+      "ai_consent_required": "Confirm the notice about external AI providers before asking.",
       "too_many_requests": "You are sending questions too quickly. Wait a minute and try again.",
       "ai_limit_reached": "You have reached your limit ({{limit}}). You can ask again after {{time}}.",
       "soon": "it resets",
@@ -1864,18 +1903,18 @@
       "monthly_requests": "questions per month",
       "monthly_tokens": "tokens per month"
     },
-    "disclaimerCase": "AI answers can be wrong and are not legal advice. Check every citation against its source: references marked “not verified” were not found in the reference library or this case's documents. Case and document data is processed only by the local AI model and is never sent to external providers.",
+    "disclaimerCase": "AI can be wrong and is not legal advice. Case and document data is processed only by the local AI model.",
     "kinds": {
       "general": "General",
       "case": "Case",
       "document": "Document"
     },
     "caseAi": {
-      "unavailableTitle": "Case and document questions are not available",
-      "unavailable": "Case and document data is only ever processed by the local AI model (Ollama), and no local model is available right now. An administrator needs to set it up. General questions still work.",
+      "unavailable": "Case and document questions are off: case data never goes to external providers, and the local AI model is not running.",
       "search": {
-        "semantic": "Relevant passages are found by meaning (local embeddings).",
-        "keyword": "Relevant passages are found by keywords (the local embedding model is not available)."
+        "semantic": "Relevant passages are found by meaning.",
+        "keyword": "Relevant passages are found by keywords.",
+        "unavailable": "Document search is not available right now."
       }
     },
     "tasks": {
@@ -1886,28 +1925,26 @@
       "explain_law_of": "Explain Section {{section}} of {{act}}",
       "case_summary": "Summarise the case",
       "court_questions": "Questions the court may ask",
-      "case_preparation": "Prepare for the hearing",
+      "case_preparation": "Hearing preparation checklist",
       "document_summary": "Summarise the document",
       "document_analysis": "Analyse the document"
     },
     "explain": {
       "act": "Act",
-      "actHint": "Name or short name, e.g. BNS, IPC, CrPC, Constitution.",
       "section": "Section",
-      "sectionHint": "e.g. 103, 438 or 21.",
-      "submit": "Explain"
+      "submit": "Explain",
+      "actPlaceholder": "e.g. BNS, Indian Contract Act",
+      "sectionPlaceholder": "e.g. 103"
     },
     "stream": {
       "reading_one": "Reading {{count}} source…",
       "reading_other": "Reading {{count}} sources…",
-      "writing": "Writing the answer…",
-      "stop": "Stop",
-      "stopped": "You stopped reading the answer. The assistant still finishes and saves it; refresh to see it.",
-      "refresh": "Refresh",
-      "openConversation": "Open the conversation"
+      "writing": "Writing…",
+      "stopped": "You stopped the answer. The assistant still finishes and saves it — reload in a moment to see it.",
+      "refresh": "Reload conversation"
     },
     "citations": {
-      "title": "Citations",
+      "title": "Legal references in this answer",
       "summary": "{{verified}} verified · {{notVerified}} not verified",
       "verified": "Verified",
       "notVerified": "Not verified — check the source",
@@ -1919,15 +1956,16 @@
       "openDocument": "Open document"
     },
     "sources": {
-      "title_one": "{{count}} source used",
-      "title_other": "{{count}} sources used",
+      "title_one": "Sources used ({{count}})",
+      "title_other": "Sources used ({{count}})",
       "openDocument": "Open document",
       "openCase": "Open case",
       "type": {
         "case": "Case record",
         "document": "Document",
         "library": "Library"
-      }
+      },
+      "hide": "Hide sources"
     },
     "library": {
       "loading": "Loading…",
@@ -1962,6 +2000,25 @@
       "showMore": "Show the full text",
       "showLess": "Show less",
       "bodyTruncated": "This is the beginning of the judgment. Read the rest at the official source."
+    },
+    "history": {
+      "title": "Chat history"
+    },
+    "welcome": {
+      "greeting": "Hi, {{name}}",
+      "greetingNoName": "Hi there"
+    },
+    "suggestions": {
+      "label": "Suggested questions",
+      "s1": "What is the limitation period for a money recovery suit?",
+      "s2": "How does anticipatory bail work under the BNSS?",
+      "s3": "What is the procedure in a cheque bounce case under Section 138?"
+    },
+    "unavailableTitle": "The assistant cannot answer right now",
+    "languageChanged": "New answers will be in {{language}}.",
+    "languageAutoChanged": "New answers will be in the language of your question.",
+    "options": {
+      "title": "Conversation options"
     }
   },
   "adminAi": {
@@ -2979,7 +3036,7 @@
   "chat": {
     "title": "Messages",
     "selectTitle": "Pick a conversation",
-    "selectHint": "Choose a chat on the left, or start a new one.",
+    "selectHint": "Pick a chat on the left to read and reply.",
     "caseButton": "Message about this case",
     "loading": "Loading",
     "retry": "Try again",
@@ -3026,7 +3083,7 @@
       "noMatch": "No conversations match.",
       "emptyTitle": "No conversations yet",
       "emptyHint": {
-        "advocate": "Start a chat with a client, a connection or a chamber colleague.",
+        "advocate": "Start a chat with a client or a chamber colleague.",
         "client": "Start a chat with your advocate, or open one from a case."
       },
       "label": "Conversations",
@@ -3354,10 +3411,10 @@
     "search": "Search posts",
     "kind": "Post type",
     "allKinds": "All types",
-    "emptyTitle": "No posts here yet",
-    "emptyFiltered": "No posts match these filters.",
-    "emptyHint": "Start the first discussion.",
-    "myStats": "Your posts: {{posts}} · Followers: {{followers}} · Following: {{following}}",
+    "emptyTitle": "No posts yet",
+    "emptyFiltered": "Try another filter or search.",
+    "emptyHint": "Start a discussion or ask a question.",
+    "emptyFilteredTitle": "No posts found",
     "authorStats": "Posts: {{posts}} · Followers: {{followers}}",
     "follow": "Follow",
     "following": "Following",
@@ -3469,155 +3526,7 @@
     "limitNote": "Showing your 30 most recent notifications.",
     "viewAll": "View all notifications"
   },
-  "help": {
-    "title": "Help and support",
-    "description": "Short guides to {{app}} and how to reach us.",
-    "topicsTitle": "Help topics",
-    "supportTitle": "Contact support",
-    "supportBody": "Write to us and include what you were doing. Never send passwords or one-time codes.",
-    "noSupportEmail": "A support email has not been set up on this installation yet.",
-    "noTickets": "Support requests inside the app are planned for a later phase.",
-    "guidelinesTitle": "Community guidelines",
-    "guidelinesLink": "Open the community",
-    "topics": {
-      "gettingStarted": {
-        "title": "Getting started",
-        "body": "Complete your profile, add your first client and case, then schedule the next hearing. The setup guide on your dashboard walks you through each step."
-      },
-      "casesClients": {
-        "title": "Cases and clients",
-        "body": "Add clients, then open cases for them. Invite a client by email or phone so they can follow their case in their own portal."
-      },
-      "hearings": {
-        "title": "Hearings, tasks and reminders",
-        "body": "Schedule hearings from a case or the calendar. Reminders are sent to you and to linked clients by the channels you choose in settings."
-      },
-      "documents": {
-        "title": "Documents",
-        "body": "Upload documents to a case. Files stay private; share a document with the client only when you choose to."
-      },
-      "legalAi": {
-        "title": "Legal AI",
-        "body": "Ask questions, draft and summarise. Every reference is checked against the legal library or your documents; anything not verified is marked or removed."
-      },
-      "chat": {
-        "title": "Messages and groups",
-        "body": "Chat with your clients, connections and chamber colleagues. Messages are private to the people in the conversation."
-      },
-      "subscription": {
-        "title": "Subscription",
-        "body": "See your plan, access and invoices under Subscription. Your data is never deleted because a subscription ends."
-      },
-      "privacy": {
-        "title": "Privacy and security",
-        "body": "Sign out of devices you do not use, keep your password private and never share one-time codes. Recent searches stay on this device."
-      },
-      "accessibility": {
-        "title": "Accessibility",
-        "body": "Change the theme and text size from the account menu or settings. Every screen works with a keyboard and screen reader."
-      },
-      "clientStart": {
-        "title": "Getting started",
-        "body": "Accept your advocate's invitation to see your cases. The setup guide on your dashboard shows what to do next."
-      },
-      "clientCases": {
-        "title": "Your cases and hearings",
-        "body": "Open a case to see its status, the next hearing date and updates your advocate shares with you."
-      },
-      "clientDocuments": {
-        "title": "Documents",
-        "body": "Documents your advocate shares appear under Documents and on the case."
-      },
-      "clientChat": {
-        "title": "Talking to your advocate",
-        "body": "Use Chat to message your advocate. Only you and your advocate's team can read it."
-      },
-      "clientFees": {
-        "title": "Fees",
-        "body": "See what you owe, invoices and receipts under Fees."
-      }
-    }
-  },
   "onboarding": {
-    "title": {
-      "advocate": "Set up your practice",
-      "client": "Get started"
-    },
-    "description": "A few steps to get the most out of the app. Each one opens the real page.",
-    "progressLabel": "Setup progress",
-    "progress": "{{done}} of {{total}} done",
-    "stepDone": "Done",
-    "stepTodo": "To do",
-    "realActions": "Steps are marked done when you do them, not when you open them.",
-    "skip": "Skip for now",
-    "finish": "Finish",
-    "doneTitle": "You are all set",
-    "doneBody": "Every step is done. You can replay the guide from settings at any time.",
-    "replayTitle": "Getting-started guide",
-    "replay": "Replay the guide",
-    "resume": "Resume the guide",
-    "replayed": "The guide is back on your dashboard.",
-    "resumed": "The guide is back on your dashboard.",
-    "actionFailed": "That did not work. Try again.",
-    "unavailable": "The getting-started guide is not available right now.",
-    "steps": {
-      "welcome": {
-        "title": "Welcome",
-        "hint": "See what the app can do."
-      },
-      "profile": {
-        "title": "Complete your profile",
-        "hint": "Name, email and language."
-      },
-      "dashboard_tour": {
-        "title": "Take the dashboard tour",
-        "hint": "A short tour of search, customising and more."
-      },
-      "first_client": {
-        "title": "Add your first client",
-        "hint": "Name and contact details."
-      },
-      "first_case": {
-        "title": "Open your first case",
-        "hint": "Court, case number and parties."
-      },
-      "first_hearing": {
-        "title": "Schedule a hearing",
-        "hint": "Reminders follow automatically."
-      },
-      "first_document": {
-        "title": "Upload a document",
-        "hint": "Files stay private to your practice."
-      },
-      "ai_intro": {
-        "title": "Meet Legal AI",
-        "hint": "Ask, draft and summarise with checked references."
-      },
-      "chat_intro": {
-        "title": "Try messages",
-        "hint": "Talk to clients and colleagues."
-      },
-      "notification_settings": {
-        "title": "Choose your notifications",
-        "hint": "Email, SMS, push and quiet hours."
-      },
-      "case_access": {
-        "title": "Open your case",
-        "hint": "Accept your advocate's invitation."
-      },
-      "hearing_info": {
-        "title": "Check your next hearing",
-        "hint": "Date, court and time."
-      },
-      "advocate_chat": {
-        "title": "Message your advocate",
-        "hint": "Ask questions in Chat."
-      },
-      "documents_notifications": {
-        "title": "Documents and alerts",
-        "hint": "See shared files and choose your notifications."
-      }
-    },
     "tour": {
       "counter": "{{current}} of {{total}}",
       "skip": "Skip tour",

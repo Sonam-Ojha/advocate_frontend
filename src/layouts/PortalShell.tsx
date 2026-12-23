@@ -3,12 +3,11 @@ import { useEffect, useId, useState, type FocusEvent, type MouseEvent, type Reac
 import { useTranslation } from 'react-i18next'
 import { matchPath, NavLink, useLocation } from 'react-router'
 import { BrandMark } from '@/components/BrandMark'
-import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { Avatar } from '@/components/ui'
 import type { AuthUser } from '@/features/auth/types'
 import { cn } from '@/lib/cn'
 import { useMediaQuery } from '@/lib/useMediaQuery'
-import { ADMIN_NAV_GROUPS, type NavItem, type NavSection, type PortalDefinition } from '@/routes/navigation'
+import { ADMIN_NAV_GROUPS, type NavItem, type PortalDefinition } from '@/routes/navigation'
 import { ThemeToggle } from './ThemeToggle'
 import { UserMenu, type UserMenuExtra } from './UserMenu'
 
@@ -30,8 +29,6 @@ interface PortalShellProps {
   badges?: Partial<Record<NonNullable<NavItem['badge']>, number>>
   /** Phase 15: header search (advocate and client portals). */
   searchSlot?: ReactNode
-  /** Phase 15: help and support page for the account menu. */
-  helpTo?: string
   /** Phase 16: extra account-menu entries. */
   menuExtras?: UserMenuExtra[]
   children: ReactNode
@@ -75,13 +72,16 @@ function NavBadge({ count, label, className }: { count: number | undefined; labe
  * Presentational portal frame shared by the advocate, client and Super Admin
  * areas (guards live in PortalLayout):
  *
- * - desktop (≥1024px): full dark sidebar with section labels; Phase 15: it can be collapsed to the
+ * - desktop (≥1024px): full dark sidebar, one list of modules; Phase 15: it can be collapsed to the
  *   icon rail (remembered on this device), with a tooltip naming each icon;
  * - tablet (768–1023px): collapsed icon rail with short labels and tooltips;
  * - phone (<768px): top bar + bottom navigation (overflow under "More").
  */
-export function PortalShell({ portal, items, user, settingsTo, onSignOut, headerSlot, actionsSlot, badges, searchSlot, helpTo, menuExtras, children }: PortalShellProps) {
+export function PortalShell({ portal, items, user, settingsTo, onSignOut, headerSlot, actionsSlot, badges, searchSlot, menuExtras, children }: PortalShellProps) {
   const { t, i18n } = useTranslation()
+  // One flat list of modules for every portal (2026-12-23: the advocate sidebar follows the console, no section headings);
+  // the console keeps its module order.
+  const navItems = portal.grouped ? ADMIN_NAV_GROUPS.flatMap((group) => items.filter((item) => (item.group ?? 'overview') === group)) : items
   const home = items[0]?.to ?? '/'
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const desktop = useMediaQuery('(min-width: 1024px)')
@@ -104,7 +104,7 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
   const hideTip = () => setTip(null)
 
   return (
-    <div className={cn('min-h-dvh', portal.key === 'admin' ? 'bg-console' : 'bg-background')} data-layout={`portal-${portal.key}`}>
+    <div className="min-h-dvh bg-console" data-layout={`portal-${portal.key}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-surface focus:p-2"
@@ -122,35 +122,20 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
           <BrandMark to={home} tone="sidebar" compact className={cn(wide && 'lg:hidden')} />
         </div>
         <nav aria-label={t('nav.mainNavigation')} className={cn('no-scrollbar flex-1 overflow-y-auto px-2 pb-4', wide && 'lg:px-4')} onScroll={hideTip}>
-          {portal.grouped ? (
-            <GroupedNav items={items} wide={wide} badges={badges} showTip={showTip} hideTip={hideTip} />
-          ) : null}
-          {(portal.grouped ? [] : (['main', 'manage'] as NavSection[])).map((section) => {
-            const sectionItems = items.filter((item) => item.section === section)
-            if (sectionItems.length === 0) return null
-            return (
-              <div key={section} className={cn('mt-4 first:mt-2', wide && 'lg:mt-6')}>
-                <p className={cn('mb-2 hidden px-3 text-[11px] font-semibold tracking-wider text-sidebar-muted uppercase', wide && 'lg:block')}>
-                  {t(section === 'main' ? 'nav.mainMenu' : 'nav.manage')}
-                </p>
-                {section === 'manage' ? <hr className={cn('mx-2 mb-4 border-sidebar-border', wide && 'lg:hidden')} /> : null}
-                <ul className="flex flex-col gap-1">
-                  {sectionItems.map((item) => (
-                    <li key={item.to}>
-                      <SidebarLink
-                        item={item}
-                        label={t(item.labelKey)}
-                        count={item.badge ? badges?.[item.badge] : undefined}
-                        wide={wide}
-                        onShowTip={showTip(t(item.labelKey))}
-                        onHideTip={hideTip}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
+          <ul className={cn('mt-2 flex flex-col gap-1', wide && 'lg:mt-4')}>
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <SidebarLink
+                  item={item}
+                  label={t(item.labelKey)}
+                  count={item.badge ? badges?.[item.badge] : undefined}
+                  wide={wide}
+                  onShowTip={showTip(t(item.labelKey))}
+                  onHideTip={hideTip}
+                />
+              </li>
+            ))}
+          </ul>
         </nav>
         {user ? (
           <div className={cn('border-t border-sidebar-border p-3', wide && 'lg:p-4')}>
@@ -210,55 +195,17 @@ export function PortalShell({ portal, items, user, settingsTo, onSignOut, header
           )}
           <div className="flex min-w-0 flex-1 items-center justify-end gap-2 md:justify-start">{headerSlot}</div>
           {searchSlot}
-          {/* Phase 18 (D1): the Super Admin console is English-only. */}
-          {portal.key === 'admin' ? null : <LanguageSwitcher className="hidden xl:flex" />}
           {actionsSlot}
           {user ? <ThemeToggle /> : null}
-          {user ? <UserMenu user={user} settingsTo={settingsTo} helpTo={helpTo} onSignOut={onSignOut} extras={menuExtras} hideLanguage={portal.key === 'admin'} /> : null}
+          {user ? <UserMenu user={user} settingsTo={settingsTo} onSignOut={onSignOut} extras={menuExtras} /> : null}
         </header>
         <main id="main" className="mx-auto w-full max-w-[1920px] flex-1 px-4 pt-6 pb-28 md:px-6 md:pb-10 lg:px-8 lg:pt-8">
           {children}
         </main>
       </div>
 
-      <BottomNav items={items} badges={badges} />
+      <BottomNav items={navItems} badges={badges} />
     </div>
-  )
-}
-
-/**
- * The Super Admin console sidebar: one flat list of modules (no group headings), in the order of `ADMIN_NAV_GROUPS`.
- */
-function GroupedNav({
-  items,
-  wide,
-  badges,
-  showTip,
-  hideTip,
-}: {
-  items: NavItem[]
-  wide: boolean
-  badges?: PortalShellProps['badges']
-  showTip: (label: string) => (event: MouseEvent<HTMLElement> | FocusEvent<HTMLElement>) => void
-  hideTip: () => void
-}) {
-  const { t } = useTranslation()
-  const ordered = ADMIN_NAV_GROUPS.flatMap((group) => items.filter((item) => (item.group ?? 'overview') === group))
-  return (
-    <ul className={cn('mt-2 flex flex-col gap-1', wide && 'lg:mt-4')}>
-      {ordered.map((item) => (
-        <li key={item.to}>
-          <SidebarLink
-            item={item}
-            label={t(item.labelKey)}
-            count={item.badge ? badges?.[item.badge] : undefined}
-            wide={wide}
-            onShowTip={showTip(t(item.labelKey))}
-            onHideTip={hideTip}
-          />
-        </li>
-      ))}
-    </ul>
   )
 }
 

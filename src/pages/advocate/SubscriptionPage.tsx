@@ -25,7 +25,7 @@ export function SubscriptionPage() {
 
   return (
     <div className="flex flex-col gap-6" data-testid="subscription-page">
-      <PageHeader title={t('billing.title')} description={t('billing.description')} />
+      <PageHeader title={t('billing.title')} />
       <Tabs
         label={label}
         value={tab}

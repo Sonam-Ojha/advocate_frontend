@@ -56,9 +56,8 @@ function SupportListPage({ portal }: { portal: ContentPortal }) {
   return (
     <div className="flex flex-col gap-6" data-testid="support-page">
       <PageHeader
-        breadcrumbs={[{ label: t('help.title'), to: p.help }]}
+        breadcrumbs={[{ label: t('nav.settings'), to: p.settings }]}
         title={t('supportCenter.title')}
-        description={t('supportCenter.description')}
         actions={
           <ButtonLink to={p.newSupportTicket} icon={Plus}>
             {t('supportCenter.newTicket')}
@@ -163,11 +162,10 @@ function NewTicketPage({ portal }: { portal: ContentPortal }) {
     <div className="flex flex-col gap-6">
       <PageHeader
         breadcrumbs={[
-          { label: t('help.title'), to: p.help },
+          { label: t('nav.settings'), to: p.settings },
           { label: t('supportCenter.title'), to: p.support },
         ]}
         title={t('supportCenter.newTicket')}
-        description={t('supportCenter.newTicketHelp')}
       />
       <form onSubmit={submit} noValidate className="flex flex-col gap-6" data-testid="new-ticket-form">
         {failure && Object.keys(errors).length === 0 ? (
@@ -235,7 +233,7 @@ function TicketPage({ portal }: { portal: ContentPortal }) {
   const ticket = query.data
   const p = paths[portal]
   const crumbs = [
-    { label: t('help.title'), to: p.help },
+    { label: t('nav.settings'), to: p.settings },
     { label: t('supportCenter.title'), to: p.support },
   ]
   if (!ticket) {
