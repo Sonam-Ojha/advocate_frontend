@@ -593,6 +593,9 @@
       "emailFailed": "The invitation email could not be sent. Share the link instead.",
       "smsPending": "SMS invitations start once an SMS provider is connected; until then, share the link (e.g. on WhatsApp).",
       "shareHint": "The client signs in or registers with this mobile number or email, then accepts.",
+      "phoneHint": "The client just opens the app, taps Sign in and enters {{phone}}. The code comes by SMS; no link needed.",
+      "whatsapp": "Invite on WhatsApp",
+      "whatsappMessage": "Hello {{name}}, {{advocate}} has invited you to follow your case in the AdvocateMate app.\n\nOpen the app, tap Sign in and enter your mobile number {{phone}}. You will get a code by SMS; no password needed.\n\n{{link}}",
       "history": "Invitation history",
       "status": {
         "pending": "Open",

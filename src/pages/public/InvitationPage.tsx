@@ -65,14 +65,21 @@ export function InvitationPage() {
               ) : null}
               <li className="text-xs text-muted">{t('practice.invitation.expires', { date: formatDateTime(data.expires_at, i18n.resolvedLanguage) })}</li>
             </ul>
-            <p className="text-sm text-muted">{t('practice.invitation.matchHint')}</p>
+            {data.phone_hint ? null : <p className="text-sm text-muted">{t('practice.invitation.matchHint')}</p>}
 
             <div className="border-t border-border pt-5" data-testid="invitation-app-steps">
               <ClientAppNotice headingLevel="h2" title={t('clientApp.invitationTitle')} body={t('clientApp.invitationBody')}>
                 <ol className="list-decimal space-y-1 pl-5 text-sm text-foreground">
                   <li>{t('clientApp.steps.install')}</li>
-                  <li>{t('clientApp.invitationSteps.existing')}</li>
-                  <li>{t('clientApp.invitationSteps.new')}</li>
+                  {/* A mobile number: just sign in with it (2026-12-23). An email invitation still needs the link. */}
+                  {data.phone_hint ? (
+                    <li>{t('clientApp.invitationSteps.phone')}</li>
+                  ) : (
+                    <>
+                      <li>{t('clientApp.invitationSteps.existing')}</li>
+                      <li>{t('clientApp.invitationSteps.new')}</li>
+                    </>
+                  )}
                 </ol>
               </ClientAppNotice>
             </div>

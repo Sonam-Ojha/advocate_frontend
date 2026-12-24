@@ -1,20 +1,29 @@
-import { Copy, Link2, MailCheck, Send, XCircle } from 'lucide-react'
+import { Copy, Link2, MailCheck, MessageCircle, Send, XCircle } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert, Button, Card, CardBody, CardHeader, Input } from '@/components/ui'
+import { useAuth } from '@/features/auth/context'
 import { formError } from '@/features/auth/formErrors'
 import { formatDateTime } from '@/features/dashboard/format'
 import { ConfirmAction, PortalBadge } from './components'
 import { useInviteClient, useRevokeInvitation } from './queries'
 import type { Client, Invitation } from './types'
 
+/** A WhatsApp chat with this number and the message typed in (wa.me takes the number in digits only). */
+function whatsAppUrl(phone: string, message: string): string {
+  return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
+}
+
 /**
  * Client portal access for one client: invite (link shown once, emailed when
  * the client has an email; SMS waits for the SMS provider), revoke, and the
- * invitation history.
+ * invitation history. With a mobile number the client just signs in with it in
+ * the app (2026-12-23): "Invite on WhatsApp" makes the invitation and opens
+ * WhatsApp with a message in the client's language.
  */
 export function InvitationPanel({ client, invitations }: { client: Client; invitations: Invitation[] }) {
   const { t, i18n } = useTranslation()
+  const { user } = useAuth()
   const invite = useInviteClient(client.uuid)
   const revoke = useRevokeInvitation(client.uuid)
   const [copied, setCopied] = useState(false)
@@ -22,6 +31,22 @@ export function InvitationPanel({ client, invitations }: { client: Client; invit
   const created = invite.data
   const error = formError(invite.error ?? revoke.error, t('practice.saveError'), t('auth.networkError'))
   const canInvite = !client.archived && status !== 'linked' && Boolean(client.phone || client.email)
+  const phone = client.phone
+
+  const inviteOnWhatsApp = (number: string) => {
+    // Opened on the click itself (a tab opened after the request would be blocked), then pointed at WhatsApp.
+    const tab = window.open('about:blank', '_blank')
+    if (tab) tab.opener = null
+    invite.mutate(undefined, {
+      onSuccess: ({ link }) => {
+        const inClientLanguage = i18n.getFixedT(client.preferred_locale === 'hi' ? 'hi' : 'en')
+        const message = inClientLanguage('practice.invite.whatsappMessage', { name: client.name, advocate: user?.name ?? '', phone: number, link })
+        if (tab) tab.location.href = whatsAppUrl(number, message)
+        else window.open(whatsAppUrl(number, message), '_blank', 'noopener')
+      },
+      onError: () => tab?.close(),
+    })
+  }
 
   const copy = async (link: string) => {
     try {
@@ -71,15 +96,25 @@ export function InvitationPanel({ client, invitations }: { client: Client; invit
                     : t('practice.invite.emailFailed')}
                 </li>
               ) : null}
-              {created.invitation.phone ? <li>{t('practice.invite.smsPending')}</li> : null}
-              <li>{t('practice.invite.shareHint')}</li>
+              <li>{created.invitation.phone ? t('practice.invite.phoneHint', { phone: created.invitation.phone }) : t('practice.invite.shareHint')}</li>
             </ul>
           </div>
         ) : null}
 
+        {canInvite && phone && !created ? <p className="text-sm text-muted">{t('practice.invite.phoneHint', { phone })}</p> : null}
         <div className="flex flex-wrap gap-2">
+          {canInvite && phone ? (
+            <Button icon={MessageCircle} loading={invite.isPending} onClick={() => inviteOnWhatsApp(phone)} data-testid="invite-whatsapp">
+              {t('practice.invite.whatsapp')}
+            </Button>
+          ) : null}
           {canInvite ? (
-            <Button icon={status === 'invited' || status === 'expired' ? Link2 : Send} loading={invite.isPending} onClick={() => invite.mutate()}>
+            <Button
+              variant={phone ? 'secondary' : 'primary'}
+              icon={status === 'invited' || status === 'expired' ? Link2 : Send}
+              loading={invite.isPending}
+              onClick={() => invite.mutate()}
+            >
               {status === 'none' ? t('practice.invite.send') : t('practice.invite.newLink')}
             </Button>
           ) : null}

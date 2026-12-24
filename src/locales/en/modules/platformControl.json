@@ -23,7 +23,7 @@
     "steps": {
       "install": "Install the mobile app on your phone.",
       "signIn": "Sign in with the same mobile number or email address.",
-      "invitation": "Got an invitation link from your advocate? In the app, open More → \"Accept an invitation\", or paste the link when you register.",
+      "invitation": "Invited by your advocate? Sign in to the app with the mobile number they invited; no link needed. Invited by email? Paste the link when you register.",
       "password": "Forgot your password? In the app, tap \"Forgot password?\" on the sign-in screen: we email you a code to enter there."
     },
     "signOut": "Sign out of the website",
@@ -36,6 +36,7 @@
     "invitationTitle": "Accept in the mobile app",
     "invitationBody": "Invitations are accepted in the mobile app; the website has no client portal.",
     "invitationSteps": {
+      "phone": "Open the app, tap Sign in and enter the mobile number above. A code comes by SMS, and your cases open. No link needed.",
       "existing": "Already have an account? Sign in, open More → \"Accept an invitation\" and paste this link.",
       "new": "New here? Register as a client in the app and paste this link in the \"Invitation link\" field. Use the mobile number or email address the invitation was sent to."
     }

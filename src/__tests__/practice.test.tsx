@@ -204,8 +204,46 @@ describe('advocate: clients', () => {
     const panel = screen.getByTestId('invitation-panel')
     await userEvent.click(within(panel).getByRole('button', { name: 'Create invitation link' }))
     expect(await within(panel).findByDisplayValue('http://localhost:5173/invite/abc123')).toBeInTheDocument()
-    expect(within(panel).getByText(/SMS invitations start once an SMS provider is connected/)).toBeInTheDocument()
+    // With a mobile number no link is needed: the client signs in with it.
+    expect(within(panel).getByText(/taps Sign in and enters \+919000000002/)).toBeInTheDocument()
     expect(calls(fetchMock, 'POST', '/clients/client-1/invitation')).toHaveLength(1)
+  })
+
+  it('invites on WhatsApp with a ready message in the client\'s language', async () => {
+    const tab = { opener: {} as unknown, location: { href: '' }, close: vi.fn() }
+    const open = vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window)
+    const invitation: Invitation = {
+      uuid: 'inv-1',
+      status: 'pending',
+      phone: '+919000000002',
+      email: null,
+      email_status: 'not_sent',
+      sms_status: 'pending_provider',
+      sent_at: '2026-12-08T10:00:00+00:00',
+      expires_at: '2026-12-15T10:00:00+00:00',
+      accepted_at: null,
+      revoked_at: null,
+    }
+    const fetchMock = mockApi(({ method, path }) => {
+      if (method === 'GET' && path === '/clients/client-1') return ok({ client: makeClient({ preferred_locale: 'hi' }), cases: [], invitations: [] })
+      if (method === 'POST' && path === '/clients/client-1/invitation') return { status: 201, body: { success: true, data: { invitation, link: 'http://localhost:5173/invite/abc123' } } }
+    })
+    renderRoute('/advocate/clients/client-1', advocate())
+
+    const panel = await screen.findByTestId('invitation-panel')
+    expect(within(panel).getByText(/taps Sign in and enters \+919000000002/)).toBeInTheDocument()
+    await userEvent.click(within(panel).getByRole('button', { name: 'Invite on WhatsApp' }))
+    await waitFor(() => expect(tab.location.href).not.toBe(''))
+    expect(open).toHaveBeenCalledWith('about:blank', '_blank')
+    expect(tab.opener).toBeNull()
+    const url = new URL(tab.location.href)
+    expect(`${url.origin}${url.pathname}`).toBe('https://wa.me/919000000002')
+    const message = url.searchParams.get('text') ?? ''
+    expect(message).toContain('साइन इन')
+    expect(message).toContain('+919000000002')
+    expect(message).toContain('http://localhost:5173/invite/abc123')
+    expect(calls(fetchMock, 'POST', '/clients/client-1/invitation')).toHaveLength(1)
+    open.mockRestore()
   })
 
   it('archives a client after confirmation', async () => {
@@ -386,12 +424,23 @@ describe('client invitation', () => {
     expect(screen.getByText('+91 ******0002')).toBeInTheDocument()
     const steps = screen.getByTestId('invitation-app-steps')
     expect(within(steps).getByRole('heading', { name: 'Accept in the mobile app' })).toBeInTheDocument()
-    expect(steps).toHaveTextContent('open More → "Accept an invitation" and paste this link')
-    expect(steps).toHaveTextContent('Register as a client in the app')
+    // Sent to a mobile number: the client just signs in with it, no link to paste.
+    expect(steps).toHaveTextContent('tap Sign in and enter the mobile number above')
+    expect(steps).not.toHaveTextContent('paste this link')
     const card = screen.getByTestId('invitation-page')
     expect(within(card).queryByRole('link', { name: /Sign in/ })).toBeNull()
     expect(within(card).queryByRole('button', { name: /Accept/ })).toBeNull()
     expect(calls(fetchMock, 'POST', '/invitations/tok123/accept')).toHaveLength(0)
+  })
+
+  it('still explains the link for an invitation sent only by email', async () => {
+    mockApi(({ path }) => (path === '/invitations/tok123' ? ok({ ...preview, phone_hint: null, email_hint: 'r•••@example.test' }) : undefined))
+    renderRoute('/invite/tok123')
+
+    const steps = await screen.findByTestId('invitation-app-steps')
+    expect(steps).toHaveTextContent('open More → "Accept an invitation" and paste this link')
+    expect(steps).toHaveTextContent('Register as a client in the app')
+    expect(screen.getByText('Use the account with this mobile number or email address.')).toBeInTheDocument()
   })
 
   it('shows store links only when the console set https ones', async () => {
